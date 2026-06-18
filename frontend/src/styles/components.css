@@ -69,9 +69,10 @@
     background-color: var(--base-deep);
     color: var(--color-ink-deep);
 
-    --ouline: none;
-    --scale: 1;
     --filter: none;
+    --scale: 1;
+    --ouline: none;
+    --outline-offset: none;
 
     cursor: not-allowed;
   }
