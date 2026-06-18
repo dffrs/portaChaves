@@ -3,25 +3,47 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
+	"os"
+	"path/filepath"
+
+	"portaChaves/db"
 )
 
-// App struct
 type App struct {
 	ctx context.Context
+	DB  *db.Database
 }
 
-// NewApp creates a new App application struct
 func NewApp() *App {
 	return &App{}
 }
 
-// startup is called when the app starts. The context is saved
-// so we can call the runtime methods
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+
+	cfgDir, err := os.UserConfigDir()
+	if err != nil {
+		log.Fatalf("failed to get config dir: %v", err)
+	}
+
+	dbPath := filepath.Join(cfgDir, "portaChaves", "portachaves.db")
+	database, err := db.New(dbPath)
+	if err != nil {
+		log.Fatalf("failed to initialize database: %v", err)
+	}
+
+	a.DB = database
+	log.Println("app started")
 }
 
-// Greet returns a greeting for the given name
+func (a *App) shutdown(_ context.Context) {
+	if a.DB != nil {
+		a.DB.Close()
+	}
+	log.Println("app stopped")
+}
+
 func (a *App) Greet(name string) string {
 	return fmt.Sprintf("Hello %s, It's show time!", name)
 }
