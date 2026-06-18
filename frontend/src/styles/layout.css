@@ -1,7 +1,47 @@
-.container {
-  height: 100vh;
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.d-flex {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+}
+
+.x-start {
+  justify-content: start;
+}
+
+.x-center {
   justify-content: center;
+}
+
+.x-end {
+  justify-content: end;
+}
+
+.y-start {
+  align-items: start;
+}
+
+.y-center {
+  align-items: center;
+}
+
+.y-end {
+  align-items: end;
+}
+
+.g-sm {
+  gap: var(--spacing-sm);
+}
+
+.g-md {
+  gap: var(--spacing-md);
+}
+
+.g-lg {
+  gap: var(--spacing-lg);
 }
