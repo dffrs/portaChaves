@@ -1,4 +1,4 @@
-import { FunctionComponent, HTMLAttributes, PropsWithChildren } from "react";
+import { forwardRef, HTMLAttributes, PropsWithChildren } from "react";
 import { clnames } from "../util";
 
 type Variant = "main" | "secondary";
@@ -12,14 +12,16 @@ const vari: Record<Variant, string> = {
   secondary: "base-deep ink",
 };
 
-export const Button: FunctionComponent<PropsWithChildren<Props>> = ({
-  children,
-  variant,
-  ...rest
-}) => {
-  return (
-    <button className={clnames("button", vari[variant])} {...rest}>
-      {children}
-    </button>
-  );
-};
+export const Button = forwardRef<HTMLButtonElement, PropsWithChildren<Props>>(
+  ({ children, variant, className, ...rest }, ref) => {
+    return (
+      <button
+        ref={ref}
+        className={clnames("button", className, vari[variant])}
+        {...rest}
+      >
+        {children}
+      </button>
+    );
+  },
+);
