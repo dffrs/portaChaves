@@ -46,6 +46,20 @@ func (d *Database) migrate() error {
 		name TEXT NOT NULL UNIQUE
 	);
 
+	CREATE TABLE IF NOT EXISTS zone (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+	);
+
+	CREATE TABLE IF NOT EXISTS floor_zone (
+    floor_id INTEGER NOT NULL,
+    zone_id INTEGER NOT NULL,
+    PRIMARY KEY (floor_id, zone_id),
+
+    FOREIGN KEY (floor_id) REFERENCES floor (id) ON DELETE CASCADE,
+    FOREIGN KEY (zone_id) REFERENCES zone (id) ON DELETE CASCADE
+	);
+
 	CREATE TABLE IF NOT EXISTS door (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		name TEXT NOT NULL,
@@ -65,7 +79,6 @@ func (d *Database) migrate() error {
 		FOREIGN KEY (door_id) REFERENCES door (id) ON DELETE CASCADE
 	);
 	`
-
 	_, err := d.DB.Exec(schema)
 	return err
 }
