@@ -41,11 +41,30 @@ func (d *Database) Close() error {
 
 func (d *Database) migrate() error {
 	schema := `
-	CREATE TABLE IF NOT EXISTS users (
+	CREATE TABLE IF NOT EXISTS floor (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL UNIQUE
+	);
+
+	CREATE TABLE IF NOT EXISTS door (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		name TEXT NOT NULL,
-		created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-	);`
+		description TEXT,
+		floor_id INTEGER NOT NULL,
+
+		FOREIGN KEY (floor_id) REFERENCES floor (id) ON DELETE CASCADE
+	);
+
+	CREATE TABLE IF NOT EXISTS key (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL,
+		description TEXT,
+		quantity INTEGER DEFAULT 1,
+		door_id INTEGER NOT NULL,
+
+		FOREIGN KEY (door_id) REFERENCES door (id) ON DELETE CASCADE
+	);
+	`
 
 	_, err := d.DB.Exec(schema)
 	return err
