@@ -23,3 +23,41 @@
   gap: var(--spacing-md);
   flex-direction: row;
 }
+
+.button {
+  width: fit-content;
+  height: fit-content;
+
+  max-width: 15ch;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  display: inline-block;
+
+  padding: var(--spacing-sm);
+
+  border-radius: var(--radius-lg);
+
+  cursor: pointer;
+
+  transition: all var(--duration-fast) ease-in;
+
+  &:focus,
+  &:hover {
+    /* TODO: change this */
+    filter: brightness(0.9);
+    scale: 0.98;
+  }
+
+  &:focus {
+    /* TODO: change this */
+    outline: 1px solid red;
+    outline-offset: 2px;
+  }
+
+  &:active {
+    scale: 1.1;
+  }
+}

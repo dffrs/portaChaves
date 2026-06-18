@@ -22,4 +22,7 @@
   --border-sm: 2px;
   --border-md: 3px;
   --border-lg: 4px;
+
+  --duration-fast: 0.2s;
+  --duration-slow: 0.5s;
 }
