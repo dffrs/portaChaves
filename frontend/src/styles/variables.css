@@ -1,6 +1,13 @@
 :root {
-  --color-bg: rgba(27, 38, 54, 1);
-  --color-text: white;
+  --color-base: hsl(0, 0%, 97%);
+  --color-base-muted: hsl(0, 0%, 90%);
+  --color-base-dim: hsl(0, 0%, 80%);
+  --color-base-deep: hsl(0, 0%, 68%);
+
+  --color-ink: hsl(0, 0%, 10%);
+  --color-ink-muted: hsl(0, 0%, 40%);
+  --color-ink-dim: hsl(0, 0%, 60%);
+  --color-ink-deep: hsl(0, 0%, 75%);
 
   --font-family:
     "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",

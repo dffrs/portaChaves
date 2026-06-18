@@ -1,7 +1,31 @@
-.bg-main {
-  background-color: var(--color-bg);
+.base {
+  background-color: var(--color-base);
 }
 
-.bg-secondary {
-  background-color: var(--color-bg);
+.base-muted {
+  background-color: var(--color-base-muted);
+}
+
+.base-dim {
+  background-color: var(--color-base-dim);
+}
+
+.base-deep {
+  background-color: var(--color-base-deep);
+}
+
+.ink {
+  color: var(--color-ink);
+}
+
+.ink-muted {
+  color: var(--color-ink-muted);
+}
+
+.ink-dim {
+  color: var(--color-ink-dim);
+}
+
+.ink-deep {
+  color: var(--color-ink-deep);
 }

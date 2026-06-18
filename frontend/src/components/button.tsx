@@ -8,8 +8,8 @@ type Props = HTMLAttributes<HTMLButtonElement> & {
 };
 
 const vari: Record<Variant, string> = {
-  main: "bg-main",
-  secondary: "bg-secondary",
+  main: "base ink",
+  secondary: "base-deep ink",
 };
 
 export const Button: FunctionComponent<PropsWithChildren<Props>> = ({
