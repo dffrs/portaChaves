@@ -75,8 +75,16 @@ func (d *Database) migrate() error {
 		description TEXT,
 		quantity INTEGER DEFAULT 1,
 		door_id INTEGER NOT NULL,
+		locker_id INTEGER NOT NULL,
 
-		FOREIGN KEY (door_id) REFERENCES door (id) ON DELETE CASCADE
+		FOREIGN KEY (door_id) REFERENCES door (id) ON DELETE CASCADE,
+		FOREIGN KEY (locker_id) REFERENCES locker (id) ON DELETE CASCADE
+	);
+
+	CREATE TABLE IF NOT EXISTS locker (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL UNIQUE,
+		description TEXT
 	);
 	`
 	_, err := d.DB.Exec(schema)
