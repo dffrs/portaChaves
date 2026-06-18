@@ -1,0 +1,19 @@
+:root {
+  --color-bg: rgba(27, 38, 54, 1);
+  --color-text: white;
+  --color-input-bg: rgba(240, 240, 240, 1);
+  --color-input-bg-hover: rgba(255, 255, 255, 1);
+  --color-btn-hover-bg: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+  --color-btn-hover-text: #333333;
+
+  --font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}

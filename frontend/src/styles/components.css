@@ -1,0 +1,43 @@
+.input-box {
+  display: flex;
+  align-items: center;
+}
+
+.input-box .btn {
+  width: 60px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: var(--radius-sm, 3px);
+  border: none;
+  margin: 0 0 0 20px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.input-box .btn:hover {
+  background-image: var(--color-btn-hover-bg);
+  color: var(--color-btn-hover-text);
+}
+
+.input-box .input {
+  border: none;
+  border-radius: var(--radius-sm, 3px);
+  outline: none;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 10px;
+  background-color: var(--color-input-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.input-box .input:hover,
+.input-box .input:focus {
+  border: none;
+  background-color: var(--color-input-bg-hover);
+}
+
+.result {
+  height: 20px;
+  line-height: 20px;
+  margin: var(--spacing-lg, 1.5rem) auto;
+}
