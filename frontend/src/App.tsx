@@ -1,12 +1,12 @@
-import { Layout, Nav } from "./components";
+import { Button, Layout, Nav } from "./components";
 
 function App() {
   return (
     <Layout>
       <div className="d-flex w-full h-full x-center y-center">main content</div>
       <Nav>
-        <button>button 1</button>
-        <button>button 2</button>
+        <Button variant="main">button 1</Button>
+        <Button variant="secondary">button 2</Button>
       </Nav>
     </Layout>
   );

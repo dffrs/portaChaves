@@ -51,7 +51,7 @@
     scale: 0.98;
   }
 
-  &:focus {
+  &:focus-within {
     /* TODO: change this */
     outline: 1px solid red;
     outline-offset: 2px;
