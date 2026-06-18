@@ -5,10 +5,8 @@ function App() {
     <Layout>
       <div className="d-flex w-full h-full x-center y-center">main content</div>
       <Nav>
-        <Button variant="main" disabled>
-          button 1
-        </Button>
-        <Button variant="secondary">button 2</Button>
+        <Button variant="main">button 1</Button>
+        <Button variant="main">button 2</Button>
       </Nav>
     </Layout>
   );
