@@ -58,11 +58,6 @@
     scale: var(--scale);
   }
 
-  &:focus-within {
-    outline: var(--outline);
-    outline-offset: var(--outline-offset);
-  }
-
   &:active {
     --scale: 1.1;
   }
