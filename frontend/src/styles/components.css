@@ -44,30 +44,34 @@
 
   transition: all var(--duration-fast) ease-in;
 
+  /* TODO: change this */
+  --filter: brightness(0.9);
+  --scale: 0.98;
+  --outline: 1px solid red;
+  --outline-offset: 2px;
+
   &:focus,
   &:hover {
-    /* TODO: change this */
-    filter: brightness(0.9);
-    scale: 0.98;
+    filter: var(--filter);
+    scale: var(--scale);
   }
 
   &:focus-within {
-    /* TODO: change this */
-    outline: 1px solid red;
-    outline-offset: 2px;
+    outline: var(--outline);
+    outline-offset: var(--outline-offset);
   }
 
   &:active {
-    scale: 1.1;
+    --scale: 1.1;
   }
 
   &:disabled {
     background-color: var(--base-deep);
     color: var(--color-ink-deep);
 
-    outline: none;
-    scale: 1;
-    filter: none;
+    --ouline: none;
+    --scale: 1;
+    --filter: none;
 
     cursor: not-allowed;
   }
