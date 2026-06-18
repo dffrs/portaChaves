@@ -1,9 +1,9 @@
-import { forwardRef, HTMLAttributes, PropsWithChildren } from "react";
+import { ButtonHTMLAttributes, forwardRef, PropsWithChildren } from "react";
 import { clnames } from "../util";
 
 type Variant = "main" | "secondary";
 
-type Props = HTMLAttributes<HTMLButtonElement> & {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant: Variant;
 };
 
