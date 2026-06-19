@@ -20,7 +20,7 @@ export const Button = forwardRef<HTMLButtonElement, PropsWithChildren<Props>>(
         className={clnames("button", className, vari[variant])}
         {...rest}
       >
-        {children}
+        <span className="d-flex y-center g-sm">{children}</span>
       </button>
     );
   },

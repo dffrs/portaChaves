@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, Card, Layout, Nav } from "./components";
+import { CirclePlus, Search } from "lucide-react";
 
 function App() {
   const [active, setActive] = useState<"button 1" | "button 2" | null>(
@@ -25,14 +26,16 @@ function App() {
           variant={active === "button 1" ? "secondary" : "main"}
           onClick={onClick}
         >
-          button 1
+          <CirclePlus />
+          Adicionar
         </Button>
         <Button
           id="2"
           variant={active === "button 2" ? "secondary" : "main"}
           onClick={onClick}
         >
-          button 2
+          <Search />
+          Procurar
         </Button>
       </Nav>
     </Layout>
