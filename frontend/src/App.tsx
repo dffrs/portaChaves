@@ -35,7 +35,19 @@ function App() {
           </span>
         </div>
         <div className="summary">
-          <p>Resumo</p>
+          <p className="title">RESUMO</p>
+          <span className="d-flex x-space-between y-center w-full">
+            <p>Ausentes</p>
+            <p style={{ color: "red" }}>2</p>
+          </span>
+          <span className="d-flex x-space-between y-center w-full">
+            <p>Com obs.</p>
+            <p style={{ color: "orange" }}>3</p>
+          </span>
+          <span className="d-flex x-space-between y-center w-full">
+            <p>Disponiveis</p>
+            <p style={{ color: "green" }}>10</p>
+          </span>
         </div>
       </aside>
     </Layout>
