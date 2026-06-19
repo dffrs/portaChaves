@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Layout, Nav } from "./components";
+import { Button, Card, Layout, Nav } from "./components";
 
 function App() {
   const [active, setActive] = useState<"button 1" | "button 2" | null>(
@@ -18,9 +18,7 @@ function App() {
 
   return (
     <Layout>
-      <div className="d-flex w-full h-full x-center y-center base-muted borr-lg bor-base-deep bor-sm shadow-md">
-        main content
-      </div>
+      <Card>Main Content</Card>
       <Nav>
         <Button
           id="1"
