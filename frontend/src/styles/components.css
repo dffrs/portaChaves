@@ -7,6 +7,18 @@
   align-items: center;
 }
 
+.logo {
+  width: fit-content;
+  height: 2em;
+
+  background-color: var(--color-base-black);
+  color: var(--color-ink-deep);
+
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+}
+
+/* TODO: Refactor me */
 aside {
   height: 100%;
   width: 15%;
@@ -47,9 +59,6 @@ aside {
     width: fit-content;
     height: 2em;
 
-    background-color: black;
-    color: white;
-
     border-radius: var(--radius-md);
     padding: var(--spacing-sm);
   }
@@ -61,32 +70,6 @@ aside {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-  }
-
-  & .option {
-    width: 100%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background-color: var(--color-base-muted);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: var(--radius-md);
-
-    & .icon {
-      width: fit-content;
-      height: 2em;
-
-      color: black;
-
-      background-color: transparent;
-      border-radius: var(--radius-md);
-    }
-
-    & > span {
-      font-weight: 500;
-    }
   }
 }
 
@@ -124,10 +107,7 @@ aside {
 }
 
 .button {
-  width: fit-content;
   height: fit-content;
-
-  max-width: 15ch;
 
   white-space: nowrap;
   overflow: hidden;
@@ -142,17 +122,16 @@ aside {
   cursor: pointer;
 
   transition: all var(--duration-fast) ease-in;
+  border: none;
+  font-weight: 600;
 
   /* TODO: change this */
   --filter: brightness(0.9);
   --scale: 0.98;
-  --outline: 1px solid red;
-  --outline-offset: 2px;
 
   &:focus,
   &:hover {
     filter: var(--filter);
-    scale: var(--scale);
   }
 
   &:active {
@@ -165,8 +144,6 @@ aside {
 
     --filter: none;
     --scale: 1;
-    --ouline: none;
-    --outline-offset: none;
 
     cursor: not-allowed;
   }

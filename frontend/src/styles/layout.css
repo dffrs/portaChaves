@@ -22,6 +22,10 @@
   justify-content: end;
 }
 
+.x-space-between {
+  justify-content: space-between;
+}
+
 .y-start {
   align-items: start;
 }
@@ -44,4 +48,15 @@
 
 .g-lg {
   gap: var(--spacing-lg);
+}
+
+.p-sm {
+  padding: var(--spacing-sm);
+}
+
+.p-md {
+  padding: var(--spacing-md);
+}
+.p-lg {
+  padding: var(--spacing-lg);
 }

@@ -9,7 +9,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const vari: Record<Variant, string> = {
   main: "base ink",
-  secondary: "base-deep ink",
+  secondary: "base-muted ink",
 };
 
 export const Button = forwardRef<HTMLButtonElement, PropsWithChildren<Props>>(
@@ -20,7 +20,7 @@ export const Button = forwardRef<HTMLButtonElement, PropsWithChildren<Props>>(
         className={clnames("button", className, vari[variant])}
         {...rest}
       >
-        <span className="d-flex y-center g-sm">{children}</span>
+        <span className="d-flex y-center x-space-between g-sm">{children}</span>
       </button>
     );
   },
