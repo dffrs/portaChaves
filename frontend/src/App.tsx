@@ -19,8 +19,8 @@ function App() {
 
   return (
     <Layout>
-      <Card>Main Content</Card>
-      <Nav>
+      <Card className="slideIn">Main Content</Card>
+      <Nav className="slideIn">
         <Button
           id="1"
           variant={active === "button 1" ? "secondary" : "main"}
