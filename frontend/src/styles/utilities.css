@@ -1,1 +1,41 @@
-/* Utility classes — add as needed */
+.borr-sm {
+  border-radius: var(--radius-sm);
+}
+
+.borr-md {
+  border-radius: var(--radius-md);
+}
+
+.borr-lg {
+  border-radius: var(--radius-lg);
+}
+
+.bor-sm {
+  border-width: var(--border-sm);
+  border-style: solid;
+}
+
+.bor-md {
+  border-radius: var(--border-md);
+  border-style: solid;
+}
+
+.bor-lg {
+  border-radius: var(--border-lg);
+  border-style: solid;
+}
+
+.out-sm {
+  outline-width: var(--border-sm);
+  outline-style: solid;
+}
+
+.out-md {
+  outline-width: var(--border-md);
+  outline-style: solid;
+}
+
+.out-lg {
+  outline-width: var(--border-lg);
+  outline-style: solid;
+}

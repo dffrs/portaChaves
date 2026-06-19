@@ -29,3 +29,35 @@
 .ink-deep {
   color: var(--color-ink-deep);
 }
+
+.bor-base {
+  border-color: var(--color-base);
+}
+
+.bor-base-muted {
+  border-color: var(--color-base-muted);
+}
+
+.bor-base-dim {
+  border-color: var(--color-base-dim);
+}
+
+.bor-base-deep {
+  border-color: var(--color-base-deep);
+}
+
+.outline-base {
+  outline-color: var(--color-base);
+}
+
+.outline-base-muted {
+  outline-color: var(--color-base-muted);
+}
+
+.outline-base-dim {
+  outline-color: var(--color-base-dim);
+}
+
+.outline-base-deep {
+  outline-color: var(--color-base-deep);
+}

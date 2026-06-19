@@ -18,7 +18,9 @@ function App() {
 
   return (
     <Layout>
-      <div className="d-flex w-full h-full x-center y-center">main content</div>
+      <div className="d-flex w-full h-full x-center y-center base-muted borr-lg bor-base-deep bor-sm">
+        main content
+      </div>
       <Nav>
         <Button
           id="1"
