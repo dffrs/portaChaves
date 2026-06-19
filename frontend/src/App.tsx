@@ -1,43 +1,43 @@
-import { useState } from "react";
-import { Button, Card, Layout, Nav } from "./components";
-import { CirclePlus, Search } from "lucide-react";
+import { Archive, DoorClosed, Key } from "lucide-react";
+import { Layout } from "./components";
 
 function App() {
-  const [active, setActive] = useState<"button 1" | "button 2" | null>(
-    () => null,
-  );
-
-  // NOTE: Just a test...
-  const onClick: React.MouseEventHandler<HTMLButtonElement> = (ev) => {
-    const target = ev.currentTarget;
-
-    const active =
-      target.id === "1" ? "button 1" : target.id === "2" ? "button 2" : null;
-
-    setActive(active);
-  };
-
   return (
     <Layout>
-      <Card className="slideIn">Main Content</Card>
-      <Nav className="slideIn">
-        <Button
-          id="1"
-          variant={active === "button 1" ? "secondary" : "main"}
-          onClick={onClick}
-        >
-          <CirclePlus />
-          Adicionar
-        </Button>
-        <Button
-          id="2"
-          variant={active === "button 2" ? "secondary" : "main"}
-          onClick={onClick}
-        >
-          <Search />
-          Procurar
-        </Button>
-      </Nav>
+      <aside>
+        <div className="div">
+          <span className="header">
+            <Key className="icon" />
+            <p>Porta Chaves</p>
+          </span>
+          <span className="options">
+            <span className="option">
+              <span className="d-flex y-center g-sm">
+                <Key className="icon" />
+                <p>Chaves</p>
+              </span>
+              <p>14</p>
+            </span>
+            <span className="option">
+              <span className="d-flex y-center g-sm">
+                <DoorClosed className="icon" />
+                <p>Portas</p>
+              </span>
+              <p>14</p>
+            </span>
+            <span className="option">
+              <span className="d-flex y-center g-sm">
+                <Archive className="icon" />
+                <p>Armários</p>
+              </span>
+              <p>5</p>
+            </span>
+          </span>
+        </div>
+        <div className="summary">
+          <p>Resumo</p>
+        </div>
+      </aside>
     </Layout>
   );
 }
