@@ -16,21 +16,27 @@ function App() {
                 <Key className="ink-muted borr-md" />
                 <p>Chaves</p>
               </span>
-              <p className="p-sm base-dim borr-md">14</p>
+              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
+                14
+              </p>
             </Button>
             <Button variant="main" className="w-full">
               <span className="d-flex y-center g-md">
                 <DoorClosed className="ink-muted borr-md" />
                 <p>Portas</p>
               </span>
-              <p className="p-sm base-dim borr-md">14</p>
+              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
+                14
+              </p>
             </Button>
             <Button variant="main" className="w-full">
               <span className="d-flex y-center g-md">
                 <Archive className="ink-muted borr-md" />
                 <p>Armários</p>
               </span>
-              <p className="p-sm base-dim borr-md">5</p>
+              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
+                5
+              </p>
             </Button>
           </span>
         </div>
