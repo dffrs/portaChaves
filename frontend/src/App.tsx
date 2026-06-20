@@ -2,6 +2,7 @@ import { Archive, DoorClosed, Key } from "lucide-react";
 import { Badge, Button, Layout, Sidebar } from "./components";
 import { type Pages, PAGES } from "./util";
 import { useState } from "react";
+import { PageContent } from "./pages";
 
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.HOME_PAGE);
@@ -95,6 +96,7 @@ function App() {
           </span>
         </Sidebar.Summary>
       </Sidebar>
+      <PageContent page={page}></PageContent>
     </Layout>
   );
 }
