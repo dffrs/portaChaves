@@ -51,7 +51,7 @@ function App() {
             <p style={{ color: "orange" }}>3</p>
           </span>
           <span className="d-flex x-space-between y-center w-full">
-            <p>Disponiveis</p>
+            <p>Disponíveis</p>
             <p style={{ color: "green" }}>10</p>
           </span>
         </div>
