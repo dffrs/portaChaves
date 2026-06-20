@@ -159,3 +159,16 @@
     cursor: not-allowed;
   }
 }
+
+.badge {
+  min-width: 4ch;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+
+  border-radius: var(--radius-md);
+}

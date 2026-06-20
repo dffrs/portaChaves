@@ -1,5 +1,5 @@
 import { Archive, DoorClosed, Key } from "lucide-react";
-import { Button, Layout, Sidebar } from "./components";
+import { Badge, Button, Layout, Sidebar } from "./components";
 
 function App() {
   return (
@@ -16,9 +16,9 @@ function App() {
                 <Key className="ink-muted borr-md" />
                 <p>Chaves</p>
               </span>
-              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
-                14
-              </p>
+              <Badge variant="neutral">
+                <p>14</p>
+              </Badge>
             </Button>
           </Sidebar.Option>
           <Sidebar.Option>
@@ -27,9 +27,9 @@ function App() {
                 <DoorClosed className="ink-muted borr-md" />
                 <p>Portas</p>
               </span>
-              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
-                14
-              </p>
+              <Badge variant="neutral">
+                <p>14</p>
+              </Badge>
             </Button>
           </Sidebar.Option>
           <Sidebar.Option>
@@ -38,9 +38,9 @@ function App() {
                 <Archive className="ink-muted borr-md" />
                 <p>Armários</p>
               </span>
-              <p className="p-sm base-dim borr-md" style={{ minWidth: "4ch" }}>
-                5
-              </p>
+              <Badge variant="neutral">
+                <p>5</p>
+              </Badge>
             </Button>
           </Sidebar.Option>
         </Sidebar.Options>

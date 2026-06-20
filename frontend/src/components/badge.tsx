@@ -1,0 +1,26 @@
+import { DetailedHTMLProps, forwardRef, PropsWithChildren } from "react";
+import { clnames } from "../util";
+
+type Variant = "success" | "error" | "warning" | "neutral";
+
+type Props = DetailedHTMLProps<
+  React.HTMLAttributes<HTMLSpanElement>,
+  HTMLSpanElement
+> & { variant: Variant };
+
+const vari: Record<Variant, string> = {
+  success: "",
+  error: "",
+  warning: "",
+  neutral: "base-dim ink-muted",
+};
+
+export const Badge = forwardRef<HTMLSpanElement, PropsWithChildren<Props>>(
+  ({ children, variant, className, ...rest }) => {
+    return (
+      <span className={clnames("badge", vari[variant], className)} {...rest}>
+        {children}
+      </span>
+    );
+  },
+);
