@@ -1,16 +1,16 @@
 import { Archive, DoorClosed, Key } from "lucide-react";
-import { Button, Layout } from "./components";
+import { Button, Layout, Sidebar } from "./components";
 
 function App() {
   return (
     <Layout>
-      <aside>
-        <div className="div">
-          <span className="header">
-            <Key className="logo" />
-            <p>Porta Chaves</p>
-          </span>
-          <span className="options">
+      <Sidebar>
+        <Sidebar.Header>
+          <Key className="logo" />
+          <p>Porta Chaves</p>
+        </Sidebar.Header>
+        <Sidebar.Options>
+          <Sidebar.Option>
             <Button variant="main" className="w-full">
               <span className="d-flex y-center g-md">
                 <Key className="ink-muted borr-md" />
@@ -20,6 +20,8 @@ function App() {
                 14
               </p>
             </Button>
+          </Sidebar.Option>
+          <Sidebar.Option>
             <Button variant="main" className="w-full">
               <span className="d-flex y-center g-md">
                 <DoorClosed className="ink-muted borr-md" />
@@ -29,6 +31,8 @@ function App() {
                 14
               </p>
             </Button>
+          </Sidebar.Option>
+          <Sidebar.Option>
             <Button variant="main" className="w-full">
               <span className="d-flex y-center g-md">
                 <Archive className="ink-muted borr-md" />
@@ -38,10 +42,18 @@ function App() {
                 5
               </p>
             </Button>
-          </span>
-        </div>
-        <div className="summary">
-          <p className="title">RESUMO</p>
+          </Sidebar.Option>
+        </Sidebar.Options>
+        <Sidebar.Summary>
+          <p
+            style={{
+              fontSize: "0.75rem",
+              fontWeight: "800",
+              color: "var(--color-ink-muted)",
+            }}
+          >
+            RESUMO
+          </p>
           <span className="d-flex x-space-between y-center w-full">
             <p>Ausentes</p>
             <p style={{ color: "red" }}>2</p>
@@ -54,8 +66,8 @@ function App() {
             <p>Disponíveis</p>
             <p style={{ color: "green" }}>10</p>
           </span>
-        </div>
-      </aside>
+        </Sidebar.Summary>
+      </Sidebar>
     </Layout>
   );
 }
