@@ -1,14 +1,7 @@
 import { Archive, DoorClosed, Key } from "lucide-react";
 import { Badge, Button, Layout, Sidebar } from "./components";
+import { type Pages, PAGES } from "./util";
 import { useState } from "react";
-
-const PAGES = {
-  HOME_PAGE: "home",
-  KEYS: "keys",
-  DOORS: "doors",
-  LOCKERS: "lockers",
-} as const;
-type Pages = (typeof PAGES)[keyof typeof PAGES];
 
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.HOME_PAGE);
