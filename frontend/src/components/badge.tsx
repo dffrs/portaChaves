@@ -16,9 +16,13 @@ const vari: Record<Variant, string> = {
 };
 
 export const Badge = forwardRef<HTMLSpanElement, PropsWithChildren<Props>>(
-  ({ children, variant, className, ...rest }) => {
+  ({ children, variant, className, ...rest }, ref) => {
     return (
-      <span className={clnames("badge", vari[variant], className)} {...rest}>
+      <span
+        ref={ref}
+        className={clnames("badge", vari[variant], className)}
+        {...rest}
+      >
         {children}
       </span>
     );

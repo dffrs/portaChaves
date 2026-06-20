@@ -1,7 +1,26 @@
 import { Archive, DoorClosed, Key } from "lucide-react";
 import { Badge, Button, Layout, Sidebar } from "./components";
+import { useState } from "react";
+
+const PAGES = {
+  HOME_PAGE: "home",
+  KEYS: "keys",
+  DOORS: "doors",
+  LOCKERS: "lockers",
+} as const;
+type Pages = (typeof PAGES)[keyof typeof PAGES];
 
 function App() {
+  const [page, setPage] = useState<Pages>(() => PAGES.HOME_PAGE);
+
+  const onPageSelect: React.MouseEventHandler<HTMLButtonElement> = ({
+    currentTarget,
+  }) => {
+    const id = currentTarget.id as Pages;
+
+    setPage(id);
+  };
+
   return (
     <Layout>
       <Sidebar>
@@ -11,7 +30,12 @@ function App() {
         </Sidebar.Header>
         <Sidebar.Options>
           <Sidebar.Option>
-            <Button variant="main" className="w-full">
+            <Button
+              id={PAGES.KEYS}
+              variant="main"
+              className="w-full"
+              onClick={onPageSelect}
+            >
               <span className="d-flex y-center g-md">
                 <Key className="ink-muted borr-md" />
                 <p>Chaves</p>
@@ -22,7 +46,12 @@ function App() {
             </Button>
           </Sidebar.Option>
           <Sidebar.Option>
-            <Button variant="main" className="w-full">
+            <Button
+              id={PAGES.DOORS}
+              variant="main"
+              className="w-full"
+              onClick={onPageSelect}
+            >
               <span className="d-flex y-center g-md">
                 <DoorClosed className="ink-muted borr-md" />
                 <p>Portas</p>
@@ -33,7 +62,12 @@ function App() {
             </Button>
           </Sidebar.Option>
           <Sidebar.Option>
-            <Button variant="main" className="w-full">
+            <Button
+              id={PAGES.LOCKERS}
+              variant="main"
+              className="w-full"
+              onClick={onPageSelect}
+            >
               <span className="d-flex y-center g-md">
                 <Archive className="ink-muted borr-md" />
                 <p>Armários</p>
