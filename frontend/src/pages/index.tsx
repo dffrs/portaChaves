@@ -13,7 +13,7 @@ export const PageContent: FunctionComponent<Props> = ({ page }) => {
   return (
     <section className="w-full h-full d-flex flex-column x-center y-center">
       <Nav className="d-flex x-space-between">
-        <span className="d-flex y-center g-md">
+        <span key={page} className="d-flex y-center g-md slideIn">
           <p className="ink-base" style={{ fontWeight: "bold" }}>
             {page}
           </p>
