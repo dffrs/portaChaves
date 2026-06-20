@@ -14,7 +14,11 @@ export const ArchivesPage: FunctionComponent = () => {
       }}
     >
       {Array.from({ length: 4 }, (_, i) => i + 1).map((index) => {
-        return <Card className="base p-lg">{index}</Card>;
+        return (
+          <Card key={index} className="base p-lg">
+            {index}
+          </Card>
+        );
       })}
     </div>
   );
