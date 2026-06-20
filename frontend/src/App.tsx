@@ -4,8 +4,29 @@ import { type Pages, PAGES } from "./util";
 import { useState } from "react";
 import { PageContent } from "./pages";
 
+const pageButtons = [
+  {
+    id: PAGES.KEYS,
+    name: "Chaves",
+    quantity: 14,
+    Icon: Key,
+  },
+  {
+    id: PAGES.DOORS,
+    name: "Portas",
+    quantity: 14,
+    Icon: DoorClosed,
+  },
+  {
+    id: PAGES.LOCKERS,
+    name: "Armários",
+    quantity: 5,
+    Icon: Archive,
+  },
+];
+
 function App() {
-  const [page, setPage] = useState<Pages>(() => PAGES.HOME_PAGE);
+  const [page, setPage] = useState<Pages>(() => PAGES.KEYS);
 
   const onPageSelect: React.MouseEventHandler<HTMLButtonElement> = ({
     currentTarget: { id },
@@ -21,54 +42,24 @@ function App() {
           <p>Porta Chaves</p>
         </Sidebar.Header>
         <Sidebar.Options>
-          <Sidebar.Option>
-            <Button
-              id={PAGES.KEYS}
-              variant="main"
-              className="w-full"
-              onClick={onPageSelect}
-            >
-              <span className="d-flex y-center g-md">
-                <Key className="ink-muted borr-md" />
-                <p>Chaves</p>
-              </span>
-              <Badge variant="neutral">
-                <p>14</p>
-              </Badge>
-            </Button>
-          </Sidebar.Option>
-          <Sidebar.Option>
-            <Button
-              id={PAGES.DOORS}
-              variant="main"
-              className="w-full"
-              onClick={onPageSelect}
-            >
-              <span className="d-flex y-center g-md">
-                <DoorClosed className="ink-muted borr-md" />
-                <p>Portas</p>
-              </span>
-              <Badge variant="neutral">
-                <p>14</p>
-              </Badge>
-            </Button>
-          </Sidebar.Option>
-          <Sidebar.Option>
-            <Button
-              id={PAGES.LOCKERS}
-              variant="main"
-              className="w-full"
-              onClick={onPageSelect}
-            >
-              <span className="d-flex y-center g-md">
-                <Archive className="ink-muted borr-md" />
-                <p>Armários</p>
-              </span>
-              <Badge variant="neutral">
-                <p>5</p>
-              </Badge>
-            </Button>
-          </Sidebar.Option>
+          {pageButtons.map(({ id, name, quantity, Icon }) => (
+            <Sidebar.Option key={id}>
+              <Button
+                id={id}
+                variant={id === page ? "secondary" : "main"}
+                className="w-full"
+                onClick={onPageSelect}
+              >
+                <span className="d-flex y-center g-md">
+                  <Icon className="ink-muted borr-md" />
+                  <p>{name}</p>
+                </span>
+                <Badge variant="neutral">
+                  <p>{quantity}</p>
+                </Badge>
+              </Button>
+            </Sidebar.Option>
+          ))}
         </Sidebar.Options>
         <Sidebar.Summary>
           <p
