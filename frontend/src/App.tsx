@@ -8,11 +8,9 @@ function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.HOME_PAGE);
 
   const onPageSelect: React.MouseEventHandler<HTMLButtonElement> = ({
-    currentTarget,
+    currentTarget: { id },
   }) => {
-    const id = currentTarget.id as Pages;
-
-    setPage(id);
+    setPage(id as Pages);
   };
 
   return (
