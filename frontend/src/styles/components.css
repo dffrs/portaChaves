@@ -111,8 +111,6 @@
 
   border: var(--border-sm) solid var(--color-base-deep);
   border-radius: var(--radius-lg);
-
-  box-shadow: var(--shadow-md);
 }
 
 .button {
