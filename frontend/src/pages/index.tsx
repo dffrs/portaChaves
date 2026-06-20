@@ -1,15 +1,21 @@
-import { FunctionComponent } from "react";
+import { FunctionComponent, ReactNode } from "react";
 import { type Pages } from "../util";
 import { Nav } from "../components";
 
+export * from "./keys-page.tsx";
+export * from "./doors-page.tsx";
+export * from "./archives-page.tsx";
+
 type Props = {
   page: Pages;
+  children: (args: { page: Pages }) => ReactNode;
 };
 
+// TODO: remove me
 const current = 14;
 const total = 14;
 
-export const PageContent: FunctionComponent<Props> = ({ page }) => {
+export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
   return (
     <section className="w-full h-full d-flex flex-column x-center y-center">
       <Nav className="d-flex x-space-between">
@@ -28,7 +34,9 @@ export const PageContent: FunctionComponent<Props> = ({ page }) => {
           className="p-sm borr-md bor-sm bor-base-dim base ink-muted"
         />
       </Nav>
-      <section className="w-full h-full base-success">Pagina {page}</section>
+      <section className="w-full h-full base-muted">
+        {children({ page })}
+      </section>
     </section>
   );
 };

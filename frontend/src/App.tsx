@@ -3,6 +3,9 @@ import { Badge, Button, Layout, Sidebar } from "./components";
 import { type Pages, PAGES } from "./util";
 import { useState } from "react";
 import { PageContent } from "./pages";
+import { ArchivesPage } from "./pages/archives-page";
+import { DoorsPage } from "./pages/doors-page";
+import { KeysPage } from "./pages/keys-page";
 
 const pageButtons = [
   {
@@ -85,7 +88,22 @@ function App() {
           </span>
         </Sidebar.Summary>
       </Sidebar>
-      <PageContent page={page}></PageContent>
+      <PageContent page={page}>
+        {({ page }) => {
+          switch (page) {
+            case PAGES.KEYS:
+              return <KeysPage></KeysPage>;
+            case PAGES.DOORS:
+              return <DoorsPage></DoorsPage>;
+            case PAGES.LOCKERS:
+              return <ArchivesPage></ArchivesPage>;
+            case PAGES.HOME_PAGE:
+              return <></>;
+            default:
+              throw Error(page satisfies never);
+          }
+        }}
+      </PageContent>
     </Layout>
   );
 }

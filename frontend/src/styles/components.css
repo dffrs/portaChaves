@@ -97,7 +97,6 @@
   flex-direction: row;
 
   background-color: var(--color-base);
-  box-shadow: var(--shadow-lg);
 }
 
 .card {
