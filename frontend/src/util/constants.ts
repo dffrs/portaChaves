@@ -1,7 +1,8 @@
 export const PAGES = {
   HOME_PAGE: "home",
-  KEYS: "keys",
-  DOORS: "doors",
-  LOCKERS: "lockers",
+  KEYS: "Chaves",
+  DOORS: "Portas",
+  LOCKERS: "Armários",
 } as const;
+
 export type Pages = (typeof PAGES)[keyof typeof PAGES];
