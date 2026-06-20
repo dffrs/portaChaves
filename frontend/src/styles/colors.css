@@ -66,6 +66,30 @@
   outline-color: var(--color-base-deep);
 }
 
+.base-success {
+  background-color: var(--color-base-success);
+}
+
+.ink-success {
+  color: var(--color-ink-success);
+}
+
+.base-warning {
+  background-color: var(--color-base-warning);
+}
+
+.ink-warning {
+  color: var(--color-ink-warning);
+}
+
+.base-error {
+  background-color: var(--color-base-error);
+}
+
+.ink-error {
+  color: var(--color-ink-error);
+}
+
 .shadow-sm {
   box-shadow: var(--shadow-sm);
 }

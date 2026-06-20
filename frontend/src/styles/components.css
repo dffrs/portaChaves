@@ -161,7 +161,7 @@
 }
 
 .badge {
-  min-width: 4ch;
+  min-width: 2rem;
 
   display: flex;
   justify-content: space-around;

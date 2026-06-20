@@ -56,15 +56,15 @@ function App() {
           </p>
           <span className="d-flex x-space-between y-center w-full">
             <p>Ausentes</p>
-            <p style={{ color: "red" }}>2</p>
+            <Badge variant="error">2</Badge>
           </span>
           <span className="d-flex x-space-between y-center w-full">
             <p>Com obs.</p>
-            <p style={{ color: "orange" }}>3</p>
+            <Badge variant="warning">3</Badge>
           </span>
           <span className="d-flex x-space-between y-center w-full">
             <p>Disponíveis</p>
-            <p style={{ color: "green" }}>10</p>
+            <Badge variant="success">10</Badge>
           </span>
         </Sidebar.Summary>
       </Sidebar>

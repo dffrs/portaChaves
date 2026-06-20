@@ -10,6 +10,13 @@
   --color-ink-dim: hsl(0, 0%, 60%);
   --color-ink-deep: hsl(0, 0%, 75%);
 
+  --color-base-success: hsl(120, 30%, 90%);
+  --color-ink-success: hsl(120, 55%, 30%);
+  --color-base-warning: hsl(40, 40%, 90%);
+  --color-ink-warning: hsl(35, 75%, 35%);
+  --color-base-error: hsl(0, 30%, 90%);
+  --color-ink-error: hsl(0, 60%, 35%);
+
   --font-family:
     "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",

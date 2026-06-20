@@ -9,9 +9,9 @@ type Props = DetailedHTMLProps<
 > & { variant: Variant };
 
 const vari: Record<Variant, string> = {
-  success: "",
-  error: "",
-  warning: "",
+  success: "base-success ink-success",
+  error: "base-error ink-error",
+  warning: "base-warning ink-warning",
   neutral: "base-dim ink-muted",
 };
 
