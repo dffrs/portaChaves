@@ -103,10 +103,6 @@
   width: 100%;
   height: 100%;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   background-color: var(--color-base-muted);
 
   border: var(--border-sm) solid var(--color-base-deep);
