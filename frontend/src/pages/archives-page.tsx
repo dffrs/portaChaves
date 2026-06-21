@@ -30,12 +30,8 @@ export const ArchivesPage: FunctionComponent = () => {
             </div>
             <div className="w-full d-flex x-start">
               <span className="d-flex x-start y-start flex-column g-sm">
-                <p style={{ fontWeight: "bold" }} className="ink-base">
-                  nome do chaveiro
-                </p>
-                <p style={{ fontSize: ".825rem" }} className="ink-dim">
-                  descricao
-                </p>
+                <p className="ink weight-lg font-md">nome do chaveiro</p>
+                <p className="ink-dim type-sm weight-sm">descricao</p>
               </span>
             </div>
           </Card>

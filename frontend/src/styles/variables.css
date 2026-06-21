@@ -22,6 +22,14 @@
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
 
+  --font-size-sm: 0.825rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+
+  --font-weight-sm: 400;
+  --font-weight-md: 600;
+  --font-weight-lg: 700;
+
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;

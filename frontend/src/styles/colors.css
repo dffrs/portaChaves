@@ -101,3 +101,27 @@
 .shadow-lg {
   box-shadow: var(--shadow-lg);
 }
+
+.font-sm {
+  font-size: var(--font-size-sm);
+}
+
+.font-md {
+  font-size: var(--font-size-md);
+}
+
+.font-lg {
+  font-size: var(--font-size-lg);
+}
+
+.weight-sm {
+  font-weight: var(--font-weight-sm);
+}
+
+.weight-md {
+  font-weight: var(--font-weight-md);
+}
+
+.weight-lg {
+  font-weight: var(--font-weight-lg);
+}
