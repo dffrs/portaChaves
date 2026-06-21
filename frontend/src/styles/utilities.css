@@ -39,3 +39,15 @@
   outline-width: var(--border-lg);
   outline-style: solid;
 }
+
+.cursor-default {
+  cursor: var(--cursor-default);
+}
+
+.cursor-pointer {
+  cursor: var(--cursor-pointer);
+}
+
+.cursor-not-allowed {
+  cursor: var(--cursor-not-allowed);
+}

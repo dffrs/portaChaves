@@ -41,7 +41,7 @@ export const ArchivesPage: FunctionComponent = () => {
         return (
           <Card
             key={name}
-            className="base p-lg d-flex flex-column x-space-between g-lg"
+            className="base p-lg d-flex flex-column x-space-between g-lg cursor-pointer"
           >
             <div className="w-full d-flex x-space-between">
               <Badge variant="neutral">

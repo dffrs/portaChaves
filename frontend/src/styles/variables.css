@@ -30,6 +30,10 @@
   --font-weight-md: 600;
   --font-weight-lg: 700;
 
+  --cursor-default: default;
+  --cursor-pointer: pointer;
+  --cursor-not-allowed: not-allowed;
+
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;
