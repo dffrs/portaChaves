@@ -2,6 +2,29 @@ import { FunctionComponent } from "react";
 import { Card, Badge } from "../components";
 import { Archive } from "lucide-react";
 
+const archives = [
+  {
+    keys: 2,
+    name: "Chaveiro A",
+    description: "Portaria Principal",
+  },
+  {
+    keys: 4,
+    name: "Chaveiro B",
+    description: "Segurança",
+  },
+  {
+    keys: 8,
+    name: "Chaveiro V1",
+    description: "Vigilância 1",
+  },
+  {
+    keys: 3,
+    name: "Chaveiro V2",
+    description: "Vigilância 2",
+  },
+];
+
 export const ArchivesPage: FunctionComponent = () => {
   return (
     <div
@@ -14,10 +37,10 @@ export const ArchivesPage: FunctionComponent = () => {
         padding: "var(--spacing-lg)",
       }}
     >
-      {Array.from({ length: 4 }, (_, i) => i + 1).map((index) => {
+      {archives.map(({ keys, name, description }) => {
         return (
           <Card
-            key={index}
+            key={name}
             className="base p-lg d-flex flex-column x-space-between g-lg"
           >
             <div className="w-full d-flex x-space-between">
@@ -25,13 +48,13 @@ export const ArchivesPage: FunctionComponent = () => {
                 <Archive />
               </Badge>
               <Badge variant="neutral">
-                <p>{index} chaves</p>
+                <p>{keys} chaves</p>
               </Badge>
             </div>
             <div className="w-full d-flex x-start">
               <span className="d-flex x-start y-start flex-column g-sm">
-                <p className="ink weight-lg font-md">nome do chaveiro</p>
-                <p className="ink-dim type-sm weight-sm">descricao</p>
+                <p className="ink weight-lg font-md">{name}</p>
+                <p className="ink-dim type-sm weight-sm">{description}</p>
               </span>
             </div>
           </Card>
