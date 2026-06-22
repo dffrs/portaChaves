@@ -9,6 +9,21 @@
   }
 }
 
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
 .slideIn {
+  animation: slideIn var(--duration-fast) ease-in forwards;
+}
+
+.slideFromRight {
   animation: slideIn var(--duration-fast) ease-in forwards;
 }
