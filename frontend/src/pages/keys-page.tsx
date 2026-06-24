@@ -9,7 +9,11 @@ const columns: {
     key: "keyCode",
     title: "Chave Nº",
     Renderer: ({ value }) => {
-      return <p className="weight-lg"># {String(value)}</p>;
+      return (
+        <p className="weight-lg">
+          <i>#</i> {String(value)}
+        </p>
+      );
     },
   },
   { key: "door", title: "Porta" },
