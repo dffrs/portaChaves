@@ -197,13 +197,16 @@
   .td {
     font-weight: var(--font-weight-sm);
     font-size: var(--font-size-sm);
+
     padding: var(--spacing-md);
   }
 
   & .th {
     text-transform: uppercase;
+
     background-color: var(--color-base);
     color: var(--color-ink-dim);
+
     border: var(--border-sm) solid var(--color-base);
   }
 

@@ -1,37 +1,88 @@
 import { FunctionComponent } from "react";
 
+const columns: {
+  title: string;
+  key: string;
+  Renderer?: FunctionComponent<{ value: unknown }>;
+}[] = [
+  {
+    key: "keyCode",
+    title: "Chave Nº",
+    Renderer: ({ value }) => {
+      return <p className="weight-lg"># {String(value)}</p>;
+    },
+  },
+  { key: "door", title: "Porta" },
+  { key: "cabinet", title: "Armário" },
+  { key: "quantity", title: "Qtd." },
+  { key: "status", title: "Estado" },
+];
+
+const rows: Record<string, unknown>[] = [
+  {
+    keyCode: "ZB 0.01",
+    door: "Arrecadação da administração entre piso-1 e piso 0",
+    cabinet: "Chaveiro A",
+    quantity: 1,
+    status: "Disponivel",
+  },
+  {
+    keyCode: "ZB 0.02",
+    door: "Arrecadação da administração entre piso0 e piso 2",
+    cabinet: "Chaveiro B",
+    quantity: 0,
+    status: "Ausente",
+  },
+  {
+    keyCode: "ZB 0.03",
+    door: "Sala de reuniões - piso 1",
+    cabinet: "Chaveiro C",
+    quantity: 2,
+    status: "Disponivel",
+  },
+  {
+    keyCode: "ZB 0.04",
+    door: "Depósito - piso -1",
+    cabinet: "Chaveiro A",
+    quantity: 1,
+    status: "Emprestado",
+  },
+  {
+    keyCode: "ZB 0.05",
+    door: "Escritório 4 - piso 2",
+    cabinet: "Chaveiro B",
+    quantity: 3,
+    status: "Disponivel",
+  },
+];
+
 export const KeysPage: FunctionComponent = () => {
   return (
     <div className="w-full slideIn">
       <table className="table">
         <thead className="thead">
           <tr className="thead-tr">
-            <th className="th">Chave Nº</th>
-            <th className="th">Porta</th>
-            <th className="th">Armário</th>
-            <th className="th">Qtd.</th>
-            <th className="th">Estado</th>
+            {columns.map((col) => (
+              <th className="th" key={col.key}>
+                {col.title}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody className="tbody">
-          <tr className="tbody-tr">
-            <td className="td">ZB 0.01</td>
-            <td className="td">
-              Arrecadação da administração entre piso-1 e piso 0
-            </td>
-            <td className="td">Chaveiro A</td>
-            <td className="td">1</td>
-            <td className="td">Disponivel</td>
-          </tr>
-          <tr className="tbody-tr">
-            <td className="td">ZB 0.02</td>
-            <td className="td">
-              Arrecadação da administração entre piso0 e piso 2
-            </td>
-            <td className="td">Chaveiro B</td>
-            <td className="td">0</td>
-            <td className="td">Ausente</td>
-          </tr>
+          {rows.map((row, i) => (
+            <tr className="tbody-tr" key={i}>
+              {columns.map((col) => (
+                <td className="td" key={col.key}>
+                  {col.Renderer ? (
+                    <col.Renderer value={row[col.key]} />
+                  ) : (
+                    String(row[col.key] ?? "")
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
