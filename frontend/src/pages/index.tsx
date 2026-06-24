@@ -4,7 +4,7 @@ import { Nav } from "../components";
 
 export * from "./keys-page.tsx";
 export * from "./doors-page.tsx";
-export * from "./archives-page.tsx";
+export * from "./archives-page";
 
 type Props = {
   page: Pages;

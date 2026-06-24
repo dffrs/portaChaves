@@ -1,6 +1,7 @@
 import { FunctionComponent } from "react";
-import { Card, Badge, usePopover } from "../components";
+import { Card, Badge, usePopover } from "../../components";
 import { Archive } from "lucide-react";
+import { Summary } from "./summary";
 
 const archives = [
   {
@@ -24,28 +25,6 @@ const archives = [
     description: "Vigilância 2",
   },
 ];
-
-type Props = {
-  description: string;
-  keys: number;
-};
-
-const Summary: FunctionComponent<Props> = ({ description, keys }) => {
-  return (
-    <div className="d-flex y-start flex-column w-full">
-      <span className="d-flex flex-column p-sm y-start g-sm">
-        <p className="font-lg ink-muted">Localização</p>
-        <p className="font-sm ink-dim">{description}</p>
-      </span>
-      <span className="d-flex flex-column p-sm y-start g-sm">
-        <p className="font-lg ink-muted">Total de chaves</p>
-        <p className="font-lg ink-base">
-          {keys} <span className="font-sm ink-dim">presentes</span>
-        </p>
-      </span>
-    </div>
-  );
-};
 
 export const ArchivesPage: FunctionComponent = () => {
   const { open } = usePopover();
