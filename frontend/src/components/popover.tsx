@@ -4,17 +4,25 @@ import {
   FunctionComponent,
   PropsWithChildren,
   ReactNode,
+  use,
   useCallback,
-  useContext,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { Button, Badge } from ".";
 
-const PopoverContext = createContext<{ open: (content: ReactNode) => void }>({
+const PopoverContext = createContext<{
+  open: (content: ReactNode) => void;
+  close: () => void;
+}>({
   open: () => null,
+  close: () => null,
 });
+
+const isOpen = (popover: HTMLDivElement) => {
+  return popover.matches(":popover-open");
+};
 
 export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
   children,
@@ -27,13 +35,26 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
     const popover = ref.current;
     if (!popover) return;
 
+    if (isOpen(popover)) return;
+
     setContent(content);
 
-    popover.togglePopover();
+    popover.showPopover();
+  }, []);
+
+  const close = useCallback(() => {
+    const popover = ref.current;
+    if (!popover) return;
+
+    if (!isOpen(popover)) return;
+
+    setContent(null);
+
+    popover.hidePopover();
   }, []);
 
   return (
-    <PopoverContext value={useMemo(() => ({ open }), [open])}>
+    <PopoverContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
       <div ref={ref} popover="manual" className="h-full">
         <div className="d-flex y-center g-md p-sm">
@@ -43,7 +64,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
             </Badge>
             <p className="ink font-md">{content}</p>
           </div>
-          <Button variant="secondary">
+          <Button variant="secondary" onClick={close}>
             <X></X>
           </Button>
         </div>
@@ -53,7 +74,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
 };
 
 export const usePopover = () => {
-  const ctx = useContext(PopoverContext);
+  const ctx = use(PopoverContext);
   if (ctx == null)
     throw new Error("[Error-usePopover]: no popover provider detected.");
 

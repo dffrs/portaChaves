@@ -45,7 +45,7 @@ export const ArchivesPage: FunctionComponent = () => {
             key={name}
             className="base p-lg d-flex flex-column x-space-between g-lg cursor-pointer"
             onClick={() => {
-              open(<Archive />);
+              open(<>{name}</>);
             }}
           >
             <div className="w-full d-flex x-space-between">
