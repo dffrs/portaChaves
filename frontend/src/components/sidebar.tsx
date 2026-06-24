@@ -1,8 +1,7 @@
 import { DetailedHTMLProps, PropsWithChildren } from "react";
 import { clnames } from "../util";
 
-type SidebarProps = {};
-export const Sidebar = ({ children }: PropsWithChildren<SidebarProps>) => {
+export const Sidebar = ({ children }: PropsWithChildren) => {
   return (
     <aside className="aside">
       <div className="aside-container">{children}</div>
