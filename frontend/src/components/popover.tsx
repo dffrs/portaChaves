@@ -13,7 +13,7 @@ import {
 import { Button, Badge } from ".";
 
 const PopoverContext = createContext<{
-  open: (content: ReactNode) => void;
+  open: (args: { title: string; content: ReactNode }) => void;
   close: () => void;
 }>({
   open: () => null,
@@ -27,20 +27,25 @@ const isOpen = (popover: HTMLDivElement) => {
 export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
+  const [title, setTitle] = useState<string | null>(() => null);
   const [content, setContent] = useState<ReactNode>(() => null);
 
   const ref = useRef<HTMLDivElement>(null);
 
-  const open = useCallback((content: ReactNode) => {
-    const popover = ref.current;
-    if (!popover) return;
+  const open = useCallback(
+    ({ title, content }: { title: string; content: ReactNode }) => {
+      const popover = ref.current;
+      if (!popover) return;
 
-    if (isOpen(popover)) return;
+      if (isOpen(popover)) return;
 
-    setContent(content);
+      setTitle(title);
+      setContent(content);
 
-    popover.showPopover();
-  }, []);
+      popover.showPopover();
+    },
+    [],
+  );
 
   const close = useCallback(() => {
     const popover = ref.current;
@@ -48,6 +53,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
 
     if (!isOpen(popover)) return;
 
+    setTitle(null);
     setContent(null);
 
     popover.hidePopover();
@@ -57,17 +63,21 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
     <PopoverContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
       <div ref={ref} popover="manual" className="h-full">
-        <div className="d-flex y-center g-md p-sm">
+        <div
+          className="d-flex y-center g-md p-sm"
+          style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
+        >
           <div className="d-flex y-center g-md" style={{ width: "300px" }}>
             <Badge variant="neutral">
               <Archive />
             </Badge>
-            <p className="ink font-md">{content}</p>
+            <p className="ink font-md weight-md">{title}</p>
           </div>
           <Button variant="secondary" onClick={close}>
             <X></X>
           </Button>
         </div>
+        {content}
       </div>
     </PopoverContext>
   );

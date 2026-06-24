@@ -25,6 +25,28 @@ const archives = [
   },
 ];
 
+type Props = {
+  description: string;
+  keys: number;
+};
+
+const Summary: FunctionComponent<Props> = ({ description, keys }) => {
+  return (
+    <div className="d-flex y-start flex-column w-full">
+      <span className="d-flex flex-column p-sm y-start g-sm">
+        <p className="font-lg ink-muted">Localização</p>
+        <p className="font-sm ink-dim">{description}</p>
+      </span>
+      <span className="d-flex flex-column p-sm y-start g-sm">
+        <p className="font-lg ink-muted">Total de chaves</p>
+        <p className="font-lg ink-base">
+          {keys} <span className="font-sm ink-dim">presentes</span>
+        </p>
+      </span>
+    </div>
+  );
+};
+
 export const ArchivesPage: FunctionComponent = () => {
   const { open } = usePopover();
 
@@ -45,7 +67,16 @@ export const ArchivesPage: FunctionComponent = () => {
             key={name}
             className="base p-lg d-flex flex-column x-space-between g-lg cursor-pointer"
             onClick={() => {
-              open(<>{name}</>);
+              open({
+                title: name,
+                content: (
+                  <Summary
+                    key={description}
+                    description={description}
+                    keys={keys}
+                  />
+                ),
+              });
             }}
           >
             <div className="w-full d-flex x-space-between">
