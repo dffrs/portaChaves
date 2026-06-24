@@ -25,5 +25,5 @@
 }
 
 .slideFromRight {
-  animation: slideIn var(--duration-fast) ease-in forwards;
+  animation: slideFromRight var(--duration-fast) ease-in forwards;
 }
