@@ -64,10 +64,10 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
       {children}
       <div ref={ref} popover="manual" className="h-full">
         <div
-          className="d-flex y-center g-md p-sm"
+          className="d-flex y-center x-space-between g-md p-sm"
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
         >
-          <div className="d-flex y-center g-md" style={{ width: "300px" }}>
+          <div className="d-flex y-center g-md">
             <Badge variant="neutral">
               <Archive />
             </Badge>
