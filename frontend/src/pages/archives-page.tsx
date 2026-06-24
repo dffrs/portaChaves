@@ -1,6 +1,6 @@
-import { FunctionComponent, useRef } from "react";
-import { Card, Badge, Button } from "../components";
-import { Archive, X } from "lucide-react";
+import { FunctionComponent } from "react";
+import { Card, Badge, usePopover } from "../components";
+import { Archive } from "lucide-react";
 
 const archives = [
   {
@@ -26,7 +26,7 @@ const archives = [
 ];
 
 export const ArchivesPage: FunctionComponent = () => {
-  const ref = useRef<HTMLDivElement>(null);
+  const { open } = usePopover();
 
   return (
     <div
@@ -45,10 +45,7 @@ export const ArchivesPage: FunctionComponent = () => {
             key={name}
             className="base p-lg d-flex flex-column x-space-between g-lg cursor-pointer"
             onClick={() => {
-              const popover = ref.current;
-              if (!popover) return;
-
-              popover.togglePopover();
+              open(<Archive />);
             }}
           >
             <div className="w-full d-flex x-space-between">
@@ -64,22 +61,6 @@ export const ArchivesPage: FunctionComponent = () => {
                 <p className="ink weight-lg font-md">{name}</p>
                 <p className="ink-dim type-sm weight-sm">{description}</p>
               </span>
-            </div>
-            <div ref={ref} popover="auto" id="id" className="h-full">
-              <div className="d-flex y-center g-md p-sm">
-                <div
-                  className="d-flex y-center g-md"
-                  style={{ width: "300px" }}
-                >
-                  <Badge variant="neutral">
-                    <Archive />
-                  </Badge>
-                  <p className="ink font-md">{name}</p>
-                </div>
-                <Button variant="secondary">
-                  <X></X>
-                </Button>
-              </div>
             </div>
           </Card>
         );
