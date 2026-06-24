@@ -74,7 +74,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
             <p className="ink font-md weight-md">{title}</p>
           </div>
           <Button variant="secondary" onClick={close}>
-            <X></X>
+            <X className="ink-dim"></X>
           </Button>
         </div>
         {content}
