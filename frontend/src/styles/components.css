@@ -213,6 +213,14 @@
 
   & .td {
     color: var(--color-ink-muted);
+
+    & p {
+      max-width: 60ch;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   & .tbody-tr {
@@ -224,6 +232,12 @@
     border-bottom-width: var(--border-sm);
     border-bottom-style: solid;
     border-bottom-color: var(--b-color);
+
+    transition: all var(--duration-fast) ease-in;
+
+    &:hover {
+      filter: brightness(0.9);
+    }
 
     &:nth-child(odd) {
       --bg-color: var(--color-base-muted);

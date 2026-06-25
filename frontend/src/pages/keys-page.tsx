@@ -26,7 +26,7 @@ const columns: {
       return (
         <Badge variant="neutral">
           <Archive width={15} />
-          {String(value)}
+          <p>{String(value)}</p>
         </Badge>
       );
     },
@@ -94,7 +94,7 @@ export const KeysPage: FunctionComponent = () => {
                   {col.Renderer ? (
                     <col.Renderer value={row[col.key]} />
                   ) : (
-                    String(row[col.key] ?? "")
+                    <p>{String(row[col.key] ?? "")}</p>
                   )}
                 </td>
               ))}
