@@ -1,6 +1,7 @@
 import { type FunctionComponent } from "react";
 import { Table, usePopover } from "../../components";
 import { columns, rows } from "./util";
+import { Key } from "lucide-react";
 
 export const KeysPage: FunctionComponent = () => {
   const { open } = usePopover();
@@ -13,6 +14,7 @@ export const KeysPage: FunctionComponent = () => {
         onRowClick={(row) => {
           open({
             title: String(row.keyCode),
+            icon: <Key />,
             content: (
               <ul>
                 {Object.keys(row).map((key, i) => {

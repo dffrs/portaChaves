@@ -1,4 +1,4 @@
-import { Archive, X } from "lucide-react";
+import { X } from "lucide-react";
 import {
   createContext,
   FunctionComponent,
@@ -13,7 +13,7 @@ import {
 import { Button, Badge } from ".";
 
 const PopoverContext = createContext<{
-  open: (args: { title: string; content: ReactNode }) => void;
+  open: (args: { title: string; icon: ReactNode; content: ReactNode }) => void;
   close: () => void;
 }>({
   open: () => null,
@@ -28,18 +28,28 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
   const [title, setTitle] = useState<string | null>(() => null);
+  const [icon, setIcon] = useState<ReactNode>(() => null);
   const [content, setContent] = useState<ReactNode>(() => null);
 
   const ref = useRef<HTMLDivElement>(null);
 
   const open = useCallback(
-    ({ title, content }: { title: string; content: ReactNode }) => {
+    ({
+      title,
+      icon,
+      content,
+    }: {
+      title: string;
+      icon: ReactNode;
+      content: ReactNode;
+    }) => {
       const popover = ref.current;
       if (!popover) return;
 
       if (isOpen(popover)) return;
 
       setTitle(title);
+      setIcon(icon);
       setContent(content);
 
       popover.showPopover();
@@ -54,6 +64,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
     if (!isOpen(popover)) return;
 
     setTitle(null);
+    setIcon(null);
     setContent(null);
 
     popover.hidePopover();
@@ -68,9 +79,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
         >
           <div className="d-flex y-center g-md">
-            <Badge variant="neutral">
-              <Archive />
-            </Badge>
+            <Badge variant="neutral">{icon}</Badge>
             <p className="ink font-md weight-md">{title}</p>
           </div>
           <Button variant="secondary" onClick={close}>

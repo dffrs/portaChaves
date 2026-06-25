@@ -79,6 +79,7 @@ export const ArchivesPage: FunctionComponent = () => {
             onClick={() => {
               open({
                 title: name,
+                icon: <Archive />,
                 content: <Summary description={description} keys={keys} />,
               });
             }}
