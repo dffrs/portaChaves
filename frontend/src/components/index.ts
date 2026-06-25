@@ -5,3 +5,4 @@ export * from "./card.tsx";
 export * from "./sidebar.tsx";
 export * from "./badge.tsx";
 export * from "./popover";
+export * from "./table.tsx";

@@ -1,12 +1,8 @@
 import { ComponentProps, FunctionComponent } from "react";
-import { Badge } from "../components";
+import { Badge, Table, type TableColumn, type TableRow } from "../components";
 import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
 
-const columns: {
-  title: string;
-  key: string;
-  Renderer?: FunctionComponent<{ value: unknown }>;
-}[] = [
+const columns: TableColumn[] = [
   {
     key: "keyCode",
     title: "Chave Nº",
@@ -55,6 +51,7 @@ const columns: {
           variant = "warning";
           content = "Observação";
           break;
+
         case "error":
           Icon = (props) => <CircleX {...props} />;
           variant = "error";
@@ -75,7 +72,7 @@ const columns: {
   },
 ];
 
-const rows: Record<string, unknown>[] = [
+const rows: TableRow[] = [
   {
     keyCode: "ZB 0.01",
     door: "Arrecadação da administração entre piso-1 e piso 0",
@@ -116,32 +113,7 @@ const rows: Record<string, unknown>[] = [
 export const KeysPage: FunctionComponent = () => {
   return (
     <div className="w-full slideIn">
-      <table className="table">
-        <thead className="thead">
-          <tr className="thead-tr">
-            {columns.map((col) => (
-              <th className="th" key={col.key}>
-                {col.title}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="tbody">
-          {rows.map((row, i) => (
-            <tr className="tbody-tr" key={i}>
-              {columns.map((col) => (
-                <td className="td" key={col.key}>
-                  {col.Renderer ? (
-                    <col.Renderer value={row[col.key]} />
-                  ) : (
-                    <p>{String(row[col.key] ?? "")}</p>
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Table columns={columns} rows={rows} />
     </div>
   );
 };
