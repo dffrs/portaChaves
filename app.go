@@ -33,6 +33,10 @@ func (a *App) startup(ctx context.Context) {
 		log.Fatalf("failed to initialize database: %v", err)
 	}
 
+	if err := database.Seed(); err != nil {
+		log.Fatalf("failed to seed database: %v", err)
+	}
+
 	a.DB = database
 	log.Println("app started")
 }
