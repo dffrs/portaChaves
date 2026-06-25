@@ -65,15 +65,7 @@ function App() {
           ))}
         </Sidebar.Options>
         <Sidebar.Summary>
-          <p
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: "800",
-              color: "var(--color-ink-muted)",
-            }}
-          >
-            RESUMO
-          </p>
+          <p className="font-sm weight-md ink-muted">RESUMO</p>
           <span className="d-flex x-space-between y-center w-full">
             <p>Ausentes</p>
             <Badge variant="error">2</Badge>
