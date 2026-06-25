@@ -3,7 +3,7 @@ import { type Pages } from "../util";
 import { Nav } from "../components";
 
 export * from "./keys-page";
-export * from "./doors-page.tsx";
+export * from "./doors-page";
 export * from "./archives-page";
 
 type Props = {

@@ -92,13 +92,13 @@ function App() {
         {({ page }) => {
           switch (page) {
             case PAGES.KEYS:
-              return <KeysPage></KeysPage>;
+              return <KeysPage />;
             case PAGES.DOORS:
-              return <DoorsPage></DoorsPage>;
+              return <DoorsPage />;
             case PAGES.LOCKERS:
-              return <ArchivesPage></ArchivesPage>;
+              return <ArchivesPage />;
             case PAGES.HOME_PAGE:
-              return <></>;
+              return null;
             default:
               throw Error(page satisfies never);
           }
