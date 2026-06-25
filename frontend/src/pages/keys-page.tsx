@@ -2,7 +2,7 @@ import { ComponentProps, FunctionComponent } from "react";
 import { Badge, Table, type TableColumn, type TableRow } from "../components";
 import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
 
-const columns: TableColumn[] = [
+const columns = [
   {
     key: "keyCode",
     title: "Chave Nº",
@@ -70,9 +70,9 @@ const columns: TableColumn[] = [
       );
     },
   },
-];
+] as const satisfies TableColumn[];
 
-const rows: TableRow[] = [
+const rows: TableRow<typeof columns>[] = [
   {
     keyCode: "ZB 0.01",
     door: "Arrecadação da administração entre piso-1 e piso 0",

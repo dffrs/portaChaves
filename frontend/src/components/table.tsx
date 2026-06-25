@@ -1,25 +1,24 @@
 import { FunctionComponent } from "react";
 
-export type TableRow = {
-  keyCode: string;
-  door: string;
-  cabinet: string;
-  quantity: number;
-  status: string;
-};
-
-export type TableColumn = {
+export type TableColumn<K extends string = string> = {
   title: string;
-  key: keyof TableRow & string;
-  Renderer?: FunctionComponent<{ value: TableRow[keyof TableRow] }>;
+  key: K;
+  Renderer?: FunctionComponent<{ value: unknown }>;
 };
 
-type TableProps = {
-  columns: TableColumn[];
-  rows: TableRow[];
+export type TableRow<Cols extends TableColumn[]> = {
+  [K in Cols[number]["key"]]: unknown;
 };
 
-export const Table: FunctionComponent<TableProps> = ({ columns, rows }) => {
+type TableProps<Cols extends TableColumn[]> = {
+  columns: Cols;
+  rows: TableRow<Cols>[];
+};
+
+export function Table<Cols extends TableColumn[]>({
+  columns,
+  rows,
+}: TableProps<Cols>) {
   return (
     <table className="table">
       <thead className="thead">
@@ -34,18 +33,22 @@ export const Table: FunctionComponent<TableProps> = ({ columns, rows }) => {
       <tbody className="tbody">
         {rows.map((row, i) => (
           <tr className="tbody-tr" key={i}>
-            {columns.map((col) => (
-              <td className="td" key={col.key}>
-                {col.Renderer ? (
-                  <col.Renderer value={row[col.key]} />
-                ) : (
-                  <p>{String(row[col.key] ?? "")}</p>
-                )}
-              </td>
-            ))}
+            {columns.map((col) => {
+              const key = col.key as Cols[number]["key"];
+
+              return (
+                <td className="td" key={col.key}>
+                  {col.Renderer ? (
+                    <col.Renderer value={row[key]} />
+                  ) : (
+                    <p>{String(row[key] ?? "")}</p>
+                  )}
+                </td>
+              );
+            })}
           </tr>
         ))}
       </tbody>
     </table>
   );
-};
+}
