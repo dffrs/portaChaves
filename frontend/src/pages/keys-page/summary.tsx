@@ -22,7 +22,7 @@ export const Summary: FunctionComponent<{ row: TableRow<TableColumn[]> }> = ({
         </Card>
       </span>
       <span className="d-flex flex-column p-sm y-start g-sm w-full">
-        <p className="font-md ink-muted">Localizacao</p>
+        <p className="font-md ink-muted">Localização</p>
         <Card className="base d-flex flex-column y-start g-sm p-sm">
           <p className="font-sm weight-md ink-base">{String(row.cabinet)}</p>
         </Card>
