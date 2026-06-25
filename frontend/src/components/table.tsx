@@ -1,4 +1,5 @@
 import { FunctionComponent } from "react";
+import { clnames } from "../util";
 
 export type TableColumn<K extends string = string> = {
   title: string;
@@ -13,11 +14,13 @@ export type TableRow<Cols extends TableColumn[]> = {
 type TableProps<Cols extends TableColumn[]> = {
   columns: Cols;
   rows: TableRow<Cols>[];
+  onRowClick?: (col: TableRow<Cols>) => void;
 };
 
 export function Table<Cols extends TableColumn[]>({
   columns,
   rows,
+  onRowClick,
 }: TableProps<Cols>) {
   return (
     <table className="table">
@@ -37,7 +40,11 @@ export function Table<Cols extends TableColumn[]>({
               const key = col.key as Cols[number]["key"];
 
               return (
-                <td className="td" key={col.key}>
+                <td
+                  className={clnames("td", onRowClick && "cursor-pointer")}
+                  key={col.key}
+                  onClick={() => onRowClick?.(row)}
+                >
                   {col.Renderer ? (
                     <col.Renderer value={row[key]} />
                   ) : (
