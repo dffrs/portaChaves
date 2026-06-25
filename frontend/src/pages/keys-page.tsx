@@ -1,6 +1,6 @@
-import { FunctionComponent } from "react";
+import { ComponentProps, FunctionComponent } from "react";
 import { Badge } from "../components";
-import { Archive } from "lucide-react";
+import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
 
 const columns: {
   title: string;
@@ -25,14 +25,54 @@ const columns: {
     Renderer: ({ value }) => {
       return (
         <Badge variant="neutral">
-          <Archive width={15} />
+          <Archive size={15} />
           <p>{String(value)}</p>
         </Badge>
       );
     },
   },
   { key: "quantity", title: "Qtd." },
-  { key: "status", title: "Estado" },
+  {
+    key: "status",
+    title: "Estado",
+    Renderer: ({ value }) => {
+      const valueToLower = String(value).toLowerCase();
+
+      let Icon: FunctionComponent<ComponentProps<typeof CircleAlert>> = () =>
+        null;
+      let variant: ComponentProps<typeof Badge>["variant"] = "neutral";
+      let content = value;
+
+      switch (valueToLower) {
+        case "success":
+          Icon = (props) => <CircleCheck {...props} />;
+          variant = "success";
+          content = "Disponível";
+          break;
+
+        case "warning":
+          Icon = (props) => <CircleAlert {...props} />;
+          variant = "warning";
+          content = "Observação";
+          break;
+        case "error":
+          Icon = (props) => <CircleX {...props} />;
+          variant = "error";
+          content = "Ausente";
+          break;
+
+        default:
+          break;
+      }
+
+      return (
+        <Badge variant={variant}>
+          <Icon size={15} />
+          <p>{String(content)}</p>
+        </Badge>
+      );
+    },
+  },
 ];
 
 const rows: Record<string, unknown>[] = [
@@ -41,35 +81,35 @@ const rows: Record<string, unknown>[] = [
     door: "Arrecadação da administração entre piso-1 e piso 0",
     cabinet: "Chaveiro A",
     quantity: 1,
-    status: "Disponivel",
+    status: "success",
   },
   {
     keyCode: "ZB 0.02",
     door: "Arrecadação da administração entre piso0 e piso 2",
     cabinet: "Chaveiro B",
     quantity: 0,
-    status: "Ausente",
+    status: "error",
   },
   {
     keyCode: "ZB 0.03",
     door: "Sala de reuniões - piso 1",
     cabinet: "Chaveiro C",
     quantity: 2,
-    status: "Disponivel",
+    status: "success",
   },
   {
     keyCode: "ZB 0.04",
     door: "Depósito - piso -1",
     cabinet: "Chaveiro A",
     quantity: 1,
-    status: "Emprestado",
+    status: "warning",
   },
   {
     keyCode: "ZB 0.05",
     door: "Escritório 4 - piso 2",
     cabinet: "Chaveiro B",
     quantity: 3,
-    status: "Disponivel",
+    status: "success",
   },
 ];
 
