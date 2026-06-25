@@ -1,4 +1,6 @@
 import { FunctionComponent } from "react";
+import { Badge } from "../components";
+import { Archive } from "lucide-react";
 
 const columns: {
   title: string;
@@ -17,7 +19,18 @@ const columns: {
     },
   },
   { key: "door", title: "Porta" },
-  { key: "cabinet", title: "Armário" },
+  {
+    key: "cabinet",
+    title: "Armário",
+    Renderer: ({ value }) => {
+      return (
+        <Badge variant="neutral">
+          <Archive width={15} />
+          {String(value)}
+        </Badge>
+      );
+    },
+  },
   { key: "quantity", title: "Qtd." },
   { key: "status", title: "Estado" },
 ];
