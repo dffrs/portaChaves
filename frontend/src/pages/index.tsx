@@ -2,7 +2,7 @@ import { FunctionComponent, ReactNode } from "react";
 import { type Pages } from "../util";
 import { Nav } from "../components";
 
-export * from "./keys-page.tsx";
+export * from "./keys-page";
 export * from "./doors-page.tsx";
 export * from "./archives-page";
 

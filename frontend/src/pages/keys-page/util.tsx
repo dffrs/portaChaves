@@ -1,14 +1,8 @@
-import { ComponentProps, FunctionComponent } from "react";
-import {
-  Badge,
-  Table,
-  usePopover,
-  type TableColumn,
-  type TableRow,
-} from "../components";
 import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
+import { FunctionComponent, ComponentProps } from "react";
+import { TableColumn, Badge, TableRow } from "../../components";
 
-const columns = [
+export const columns = [
   {
     key: "keyCode",
     title: "Chave Nº",
@@ -78,7 +72,7 @@ const columns = [
   },
 ] as const satisfies TableColumn[];
 
-const rows: TableRow<typeof columns>[] = [
+export const rows: TableRow<typeof columns>[] = [
   {
     keyCode: "ZB 0.01",
     door: "Arrecadação da administração entre piso-1 e piso 0",
@@ -115,30 +109,3 @@ const rows: TableRow<typeof columns>[] = [
     status: "success",
   },
 ];
-
-export const KeysPage: FunctionComponent = () => {
-  const { open } = usePopover();
-
-  return (
-    <div className="w-full slideIn">
-      <Table
-        columns={columns}
-        rows={rows}
-        onRowClick={(row) => {
-          open({
-            title: String(row.keyCode),
-            content: (
-              <ul>
-                {Object.keys(row).map((key, i) => {
-                  return (
-                    <li key={i}>{String(row[key as keyof typeof row])}</li>
-                  );
-                })}
-              </ul>
-            ),
-          });
-        }}
-      />
-    </div>
-  );
-};
