@@ -1,8 +1,14 @@
 import { Key } from "lucide-react";
-import { Badge, Button, Layout, Sidebar } from "./components";
-import { useGetPageButtons } from "./hooks";
+import {
+  Badge,
+  Layout,
+  PAGE_BUTTONS,
+  PageButton,
+  PageButtonFallback,
+  Sidebar,
+} from "./components";
 import { type Pages, PAGES } from "./util";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { PageContent } from "./pages";
 import { ArchivesPage } from "./pages/archives-page";
 import { DoorsPage } from "./pages/doors-page";
@@ -10,7 +16,6 @@ import { KeysPage } from "./pages/keys-page";
 
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.KEYS);
-  const buttons = useGetPageButtons();
 
   const onPageSelect: React.MouseEventHandler<HTMLButtonElement> = ({
     currentTarget: { id },
@@ -26,22 +31,24 @@ function App() {
           <p>Porta Chaves</p>
         </Sidebar.Header>
         <Sidebar.Options>
-          {buttons.map(({ id, name, quantity, Icon }) => (
-            <Sidebar.Option key={id}>
-              <Button
-                id={id}
-                variant={id === page ? "secondary" : "main"}
-                className="w-full"
-                onClick={onPageSelect}
+          {PAGE_BUTTONS.map((button) => (
+            <Sidebar.Option key={button.id}>
+              <Suspense
+                key={button.id}
+                fallback={
+                  <PageButtonFallback
+                    {...button}
+                    variant={page === button.id ? "secondary" : "main"}
+                    onClick={onPageSelect}
+                  />
+                }
               >
-                <span className="d-flex y-center g-md">
-                  <Icon className="ink-muted borr-md" />
-                  <p>{name}</p>
-                </span>
-                <Badge variant="neutral">
-                  <p>{quantity}</p>
-                </Badge>
-              </Button>
+                <PageButton
+                  {...button}
+                  variant={page === button.id ? "secondary" : "main"}
+                  onClick={onPageSelect}
+                />
+              </Suspense>
             </Sidebar.Option>
           ))}
         </Sidebar.Options>

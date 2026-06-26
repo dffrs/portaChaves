@@ -6,3 +6,4 @@ export * from "./sidebar.tsx";
 export * from "./badge.tsx";
 export * from "./popover";
 export * from "./table.tsx";
+export * from "./page-button.tsx";
