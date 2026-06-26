@@ -1,7 +1,8 @@
 import { Key, DoorClosed, Archive } from "lucide-react";
 import { PAGES, Pages } from "../util";
-import { ComponentProps, FunctionComponent, useEffect, useState } from "react";
+import { ComponentProps, FunctionComponent, useMemo } from "react";
 import * as DB from "./../../wailsjs/go/main/App.js";
+import { useQuery } from "../hooks";
 
 type PageButtons = {
   id: Pages;
@@ -11,36 +12,42 @@ type PageButtons = {
 };
 
 export const useGetPageButtons = (): PageButtons[] => {
-  const [buttons, setButtons] = useState<PageButtons[]>(() => []);
+  const numberOfKeys = useQuery({
+    fn: DB.GetNumberOfKeys,
+    key: "numberOfKeys",
+  });
 
-  useEffect(() => {
-    (async () => {
-      const numberOfKeys = await DB.GetNumberOfKeys();
-      const numberOfDoors = await DB.GetNumberOfDoors();
-      const numberOfLockers = await DB.GetNumberOfLockers();
+  const numberOfDoors = useQuery({
+    fn: DB.GetNumberOfDoors,
+    key: "numberOfDoors",
+  });
 
-      setButtons([
-        {
-          id: PAGES.KEYS,
-          name: "Chaves",
-          quantity: numberOfKeys,
-          Icon: Key,
-        },
-        {
-          id: PAGES.DOORS,
-          name: "Portas",
-          quantity: numberOfDoors,
-          Icon: DoorClosed,
-        },
-        {
-          id: PAGES.LOCKERS,
-          name: "Armários",
-          quantity: numberOfLockers,
-          Icon: Archive,
-        },
-      ]);
-    })();
-  }, []);
+  const numberOfLockers = useQuery({
+    fn: DB.GetNumberOfLockers,
+    key: "numberOfLockers",
+  });
 
-  return buttons;
+  return useMemo(
+    () => [
+      {
+        id: PAGES.KEYS,
+        name: "Chaves",
+        quantity: numberOfKeys,
+        Icon: Key,
+      },
+      {
+        id: PAGES.DOORS,
+        name: "Portas",
+        quantity: numberOfDoors,
+        Icon: DoorClosed,
+      },
+      {
+        id: PAGES.LOCKERS,
+        name: "Armários",
+        quantity: numberOfLockers,
+        Icon: Archive,
+      },
+    ],
+    [numberOfDoors, numberOfKeys, numberOfLockers],
+  );
 };
