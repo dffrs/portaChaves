@@ -1,47 +1,22 @@
-import { Archive, DoorClosed, Key } from "lucide-react";
+import { Key } from "lucide-react";
 import { Badge, Button, Layout, Sidebar } from "./components";
+import { useGetPageButtons } from "./hooks";
 import { type Pages, PAGES } from "./util";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PageContent } from "./pages";
 import { ArchivesPage } from "./pages/archives-page";
 import { DoorsPage } from "./pages/doors-page";
 import { KeysPage } from "./pages/keys-page";
 
-import * as F from "./../wailsjs/go/main/App.js";
-
-const pageButtons = [
-  {
-    id: PAGES.KEYS,
-    name: "Chaves",
-    quantity: 14,
-    Icon: Key,
-  },
-  {
-    id: PAGES.DOORS,
-    name: "Portas",
-    quantity: 14,
-    Icon: DoorClosed,
-  },
-  {
-    id: PAGES.LOCKERS,
-    name: "Armários",
-    quantity: 5,
-    Icon: Archive,
-  },
-];
-
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.KEYS);
+  const buttons = useGetPageButtons();
 
   const onPageSelect: React.MouseEventHandler<HTMLButtonElement> = ({
     currentTarget: { id },
   }) => {
     setPage(id as Pages);
   };
-
-  useEffect(() => {
-    F.GetNumberOfKeys().then(console.log);
-  }, []);
 
   return (
     <Layout>
@@ -51,7 +26,7 @@ function App() {
           <p>Porta Chaves</p>
         </Sidebar.Header>
         <Sidebar.Options>
-          {pageButtons.map(({ id, name, quantity, Icon }) => (
+          {buttons.map(({ id, name, quantity, Icon }) => (
             <Sidebar.Option key={id}>
               <Button
                 id={id}
