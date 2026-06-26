@@ -29,11 +29,10 @@ func main() {
 		OnShutdown: func(ctx context.Context) {
 			app.shutdown(ctx)
 		},
-		Bind: []interface{}{
+		Bind: []any{
 			app,
 		},
 	})
-
 	if err != nil {
 		println("Error:", err.Error())
 	}
