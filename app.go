@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -48,6 +47,22 @@ func (a *App) shutdown(_ context.Context) {
 	log.Println("app stopped")
 }
 
-func (a *App) Greet(name string) string {
-	return fmt.Sprintf("Hello %s, It's show time!", name)
+/*
+**********************
+*
+* PUBLIC METHODS
+*
+**********************
+**/
+
+func (a *App) GetNumberOfKeys() (int, error) {
+	return a.DB.GetNumberOfKeys()
+}
+
+func (a *App) GetNumberOfDoors() (int, error) {
+	return a.DB.GetNumberOfDoors()
+}
+
+func (a *App) GetNumberOfLockers() (int, error) {
+	return a.DB.GetNumberOfLockers()
 }

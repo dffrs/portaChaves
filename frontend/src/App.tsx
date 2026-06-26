@@ -1,11 +1,13 @@
 import { Archive, DoorClosed, Key } from "lucide-react";
 import { Badge, Button, Layout, Sidebar } from "./components";
 import { type Pages, PAGES } from "./util";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageContent } from "./pages";
 import { ArchivesPage } from "./pages/archives-page";
 import { DoorsPage } from "./pages/doors-page";
 import { KeysPage } from "./pages/keys-page";
+
+import * as F from "./../wailsjs/go/main/App.js";
 
 const pageButtons = [
   {
@@ -36,6 +38,10 @@ function App() {
   }) => {
     setPage(id as Pages);
   };
+
+  useEffect(() => {
+    F.GetNumberOfKeys().then(console.log);
+  }, []);
 
   return (
     <Layout>
