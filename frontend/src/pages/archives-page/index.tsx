@@ -43,7 +43,7 @@ export const ArchivesPage: FunctionComponent = () => {
               </Badge>
               <Badge variant="neutral">
                 <p>
-                  {keys.length} {Number(keys.length) === 1 ? "chave" : "chaves"}
+                  {keys.length} {keys.length === 1 ? "chave" : "chaves"}
                 </p>
               </Badge>
             </div>
