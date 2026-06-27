@@ -48,7 +48,9 @@ export const ArchivesPage: FunctionComponent = () => {
             <div className="w-full d-flex x-start">
               <span className="d-flex x-start y-start flex-column g-sm">
                 <p className="ink weight-lg font-md">{name}</p>
-                <p className="ink-dim type-sm weight-sm">{description}</p>
+                <p className="ink-dim type-sm weight-sm">
+                  {description || "Sem info."}
+                </p>
               </span>
             </div>
           </Card>
