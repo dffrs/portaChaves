@@ -16,8 +16,8 @@ export const Summary: FunctionComponent<Props> = ({ description, keys }) => {
       style={{ width: "250px" }}
     >
       <span className="d-flex flex-column p-sm y-start g-sm">
-        <p className="font-md ink-muted">Localização</p>
-        <p className="font-sm ink-dim">{description}</p>
+        <p className="font-md ink-muted">Descrição</p>
+        <p className="font-sm ink-dim">{description || "Sem info."}</p>
       </span>
       <span className="d-flex flex-column p-sm y-start g-sm">
         <p className="font-md ink-muted">Total de chaves</p>
@@ -35,7 +35,7 @@ export const Summary: FunctionComponent<Props> = ({ description, keys }) => {
             >
               <Card className="base d-flex flex-column y-start g-sm p-sm">
                 <p className="font-sm weight-md ink-base">{key.name}</p>
-                <p className="font-sm ink-dim">{key.description}</p>
+                <p className="font-sm ink-dim text-start">{key.description}</p>
               </Card>
             </li>
           ))}

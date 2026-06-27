@@ -1,6 +1,10 @@
 import { use, useCallback, useMemo, useSyncExternalStore } from "react";
 
-export type QueryKey = "numberOfKeys" | "numberOfDoors" | "numberOfLockers";
+export type QueryKey =
+  | "numberOfKeys"
+  | "numberOfDoors"
+  | "numberOfLockers"
+  | "getArchivesWithKeys";
 
 const createQueryCacheSystem = <K extends string>() => {
   const cache = {} as Record<K, Promise<unknown>>;

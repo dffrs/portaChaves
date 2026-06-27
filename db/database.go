@@ -13,6 +13,17 @@ type Database struct {
 	DB *sql.DB
 }
 
+type SimpleKey struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
+}
+
+type LockerKey struct {
+	Name        string      `json:"name"`
+	Description string      `json:"description"`
+	Keys        []SimpleKey `json:"keys"`
+}
+
 func New(dbPath string) (*Database, error) {
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -91,6 +102,8 @@ func (d *Database) migrate() error {
 	return err
 }
 
+// TODO: move me elsewhere
+
 func (d *Database) GetNumberOfKeys() (int, error) {
 	query := "SELECT COUNT(DISTINCT id) FROM key"
 
@@ -102,6 +115,8 @@ func (d *Database) GetNumberOfKeys() (int, error) {
 
 	return numberOfKeys, nil
 }
+
+// TODO: move me elsewhere
 
 func (d *Database) GetNumberOfDoors() (int, error) {
 	query := "SELECT COUNT(DISTINCT id) FROM door"
@@ -115,6 +130,8 @@ func (d *Database) GetNumberOfDoors() (int, error) {
 	return numberOfDoors, nil
 }
 
+// TODO: move me elsewhere
+
 func (d *Database) GetNumberOfLockers() (int, error) {
 	query := "SELECT COUNT(DISTINCT id) FROM locker"
 
@@ -125,4 +142,53 @@ func (d *Database) GetNumberOfLockers() (int, error) {
 	}
 
 	return numberOfLockers, nil
+}
+
+// TODO: move me elsewhere
+
+func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
+	query := `
+	SELECT 
+		locker.name, 
+		locker.description,
+		key.name, 
+		key.description 
+	FROM locker INNER JOIN key 
+	ON key.locker_id = locker.id;`
+
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	lockerMap := make(map[string]*LockerKey)
+
+	for rows.Next() {
+		var lockerName, keyName string
+		var lockerDesc, keyDesc sql.NullString
+
+		if err := rows.Scan(&lockerName, &lockerDesc, &keyName, &keyDesc); err != nil {
+			return nil, err
+		}
+
+		lk, ok := lockerMap[lockerName]
+		if !ok {
+			lk = &LockerKey{Name: lockerName, Description: lockerDesc.String}
+			lockerMap[lockerName] = lk
+		}
+
+		lk.Keys = append(lk.Keys, SimpleKey{Name: keyName, Description: keyDesc.String})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	var data []LockerKey
+	for _, lk := range lockerMap {
+		data = append(data, *lk)
+	}
+
+	return data, nil
 }

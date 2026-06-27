@@ -66,3 +66,7 @@ func (a *App) GetNumberOfDoors() (int, error) {
 func (a *App) GetNumberOfLockers() (int, error) {
 	return a.DB.GetNumberOfLockers()
 }
+
+func (a *App) GetArchivesWithKeys() ([]db.LockerKey, error) {
+	return a.DB.GetArchivesWithKeys()
+}
