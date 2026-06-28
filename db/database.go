@@ -27,6 +27,14 @@ type LockerKey struct {
 	Keys        []SimpleKey `json:"keys"`
 }
 
+type Result struct {
+	KeyName         string `json:"keyName"`
+	DoorDescription string `json:"doorDescription"`
+	LockerName      string `json:"locker"`
+	KeyQuantity     int    `json:"quantity"`
+	StatusName      string `json:"status"`
+}
+
 func New(dbPath string) (*Database, error) {
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -244,4 +252,42 @@ func (d *Database) GetKeysSummary() (map[string]int, error) {
 	}
 
 	return summary, nil
+}
+
+func (d *Database) GetKeys() ([]Result, error) {
+	query := `
+	SELECT 
+		k.name, d.description, l.name, k.quantity, s.name
+	FROM 
+		key as k
+	INNER JOIN door as d ON d.id = k.door_id
+	INNER JOIN locker as l ON l.id = k.locker_id
+	INNER JOIN status as s ON s.id = k.status_id
+	ORDER BY 
+		k.name;
+	`
+
+	var results []Result
+
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+
+	for rows.Next() {
+		var keyName, doorDescription, lockerName, statusName string
+		var keyQuantity int
+
+		if err := rows.Scan(&keyName, &doorDescription, &lockerName, &keyQuantity, &statusName); err != nil {
+			return nil, err
+		}
+
+		results = append(results, Result{KeyName: keyName, DoorDescription: doorDescription, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return results, nil
 }

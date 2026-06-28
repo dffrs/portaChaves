@@ -1,6 +1,6 @@
 import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
 import { FunctionComponent, ComponentProps } from "react";
-import { TableColumn, Badge, TableRow } from "../../components";
+import { TableColumn, Badge } from "../../components";
 
 export const Status: FunctionComponent<{
   value: unknown;
@@ -45,7 +45,7 @@ export const Status: FunctionComponent<{
 
 export const columns = [
   {
-    key: "keyCode",
+    key: "keyName",
     title: "Chave Nº",
     Renderer: ({ value }) => {
       return (
@@ -55,9 +55,9 @@ export const columns = [
       );
     },
   },
-  { key: "door", title: "Porta" },
+  { key: "doorDescription", title: "Porta" },
   {
-    key: "cabinet",
+    key: "locker",
     title: "Armário",
     Renderer: ({ value }) => {
       return (
@@ -75,41 +75,3 @@ export const columns = [
     Renderer: Status,
   },
 ] as const satisfies TableColumn[];
-
-export const rows: TableRow<typeof columns>[] = [
-  {
-    keyCode: "ZB 0.01",
-    door: "Arrecadação da administração entre piso-1 e piso 0",
-    cabinet: "Chaveiro A",
-    quantity: 1,
-    status: "success",
-  },
-  {
-    keyCode: "ZB 0.02",
-    door: "Arrecadação da administração entre piso0 e piso 2",
-    cabinet: "Chaveiro B",
-    quantity: 0,
-    status: "error",
-  },
-  {
-    keyCode: "ZB 0.03",
-    door: "Sala de reuniões - piso 1",
-    cabinet: "Chaveiro C",
-    quantity: 2,
-    status: "success",
-  },
-  {
-    keyCode: "ZB 0.04",
-    door: "Depósito - piso -1",
-    cabinet: "Chaveiro A",
-    quantity: 1,
-    status: "warning",
-  },
-  {
-    keyCode: "ZB 0.05",
-    door: "Escritório 4 - piso 2",
-    cabinet: "Chaveiro B",
-    quantity: 3,
-    status: "success",
-  },
-];

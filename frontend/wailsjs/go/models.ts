@@ -52,6 +52,26 @@ export namespace db {
 		    return a;
 		}
 	}
+	export class Result {
+	    keyName: string;
+	    doorDescription: string;
+	    locker: string;
+	    quantity: number;
+	    status: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Result(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.keyName = source["keyName"];
+	        this.doorDescription = source["doorDescription"];
+	        this.locker = source["locker"];
+	        this.quantity = source["quantity"];
+	        this.status = source["status"];
+	    }
+	}
 
 }
 

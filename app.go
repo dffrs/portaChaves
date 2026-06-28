@@ -74,3 +74,7 @@ func (a *App) GetArchivesWithKeys() ([]db.LockerKey, error) {
 func (a *App) GetKeysSummary() (map[string]int, error) {
 	return a.DB.GetKeysSummary()
 }
+
+func (a *App) GetKeys() ([]db.Result, error) {
+	return a.DB.GetKeys()
+}
