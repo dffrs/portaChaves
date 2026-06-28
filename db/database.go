@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"sort"
 
 	_ "modernc.org/sqlite"
 )
@@ -154,7 +155,8 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 		key.name, 
 		key.description 
 	FROM locker INNER JOIN key 
-	ON key.locker_id = locker.id;`
+	ON key.locker_id = locker.id
+	ORDER BY locker.name;`
 
 	rows, err := d.DB.Query(query)
 	if err != nil {
@@ -189,6 +191,10 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 	for _, lk := range lockerMap {
 		data = append(data, *lk)
 	}
+
+	sort.Slice(data, func(i, j int) bool {
+		return data[i].Name < data[j].Name
+	})
 
 	return data, nil
 }
