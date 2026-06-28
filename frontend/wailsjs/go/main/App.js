@@ -6,6 +6,10 @@ export function GetArchivesWithKeys() {
   return window['go']['main']['App']['GetArchivesWithKeys']();
 }
 
+export function GetKeysSummary() {
+  return window['go']['main']['App']['GetKeysSummary']();
+}
+
 export function GetNumberOfDoors() {
   return window['go']['main']['App']['GetNumberOfDoors']();
 }

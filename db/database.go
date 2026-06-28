@@ -212,3 +212,54 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 
 	return data, nil
 }
+
+func (d *Database) getAmountByStatusID(summary map[string]int, id int, status string) error {
+	query := "SELECT COUNT(DISTINCT id) FROM key WHERE key.status_id = ?"
+
+	var amount int
+	err := d.DB.QueryRow(query, id).Scan(&amount)
+	if err != nil {
+		return err
+	}
+
+	summary[status] = amount
+
+	return nil
+}
+
+func (d *Database) GetKeysSummary() (map[string]int, error) {
+	// get all statusses and append them to this slice
+	statusses := make(map[int]string)
+	query := "SELECT id, name FROM status"
+
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var id int
+		var name string
+
+		if err := rows.Scan(&id, &name); err != nil {
+			return nil, err
+		}
+
+		statusses[id] = name
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	// now that we have all status, get the amount of keys
+	summary := make(map[string]int)
+	for id, status := range statusses {
+		if err := d.getAmountByStatusID(summary, id, status); err != nil {
+			return nil, err
+		}
+	}
+
+	return summary, nil
+}

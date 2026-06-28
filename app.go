@@ -70,3 +70,7 @@ func (a *App) GetNumberOfLockers() (int, error) {
 func (a *App) GetArchivesWithKeys() ([]db.LockerKey, error) {
 	return a.DB.GetArchivesWithKeys()
 }
+
+func (a *App) GetKeysSummary() (map[string]int, error) {
+	return a.DB.GetKeysSummary()
+}
