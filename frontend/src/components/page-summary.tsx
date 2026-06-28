@@ -2,39 +2,36 @@ import { Badge } from "./";
 import { GetKeysSummary } from "../../wailsjs/go/main/App";
 import { useQuery } from "../hooks";
 
-type Summary = Record<string, number>;
+type Variant = "error" | "warning" | "success";
+type SummaryStatus = {
+  label: string;
+  variant: Variant;
+  key: Variant;
+};
+
+const SUMMARY_STATUS: SummaryStatus[] = [
+  { label: "Ausentes", variant: "error", key: "error" },
+  { label: "Com obs.", variant: "warning", key: "warning" },
+  { label: "Disponíveis", variant: "success", key: "success" },
+];
 
 type PageSummaryContentProps = {
-  summary: Summary | null;
+  summary: Record<Variant, number> | null;
 };
 
 const PageSummaryContent = ({ summary }: PageSummaryContentProps) => (
   <>
     <p className="font-sm weight-md ink-muted">RESUMO</p>
-    <span className="d-flex x-space-between y-center w-full">
-      <p>Ausentes</p>
-      <Badge variant="error">
-        <p className="slideIn">
-          {summary == null ? "..." : summary["error"] || "?"}
-        </p>
-      </Badge>
-    </span>
-    <span className="d-flex x-space-between y-center w-full">
-      <p>Com obs.</p>
-      <Badge variant="warning">
-        <p className="slideIn">
-          {summary == null ? "..." : summary["warning"] || "?"}
-        </p>
-      </Badge>
-    </span>
-    <span className="d-flex x-space-between y-center w-full">
-      <p>Disponíveis</p>
-      <Badge variant="success">
-        <p className="slideIn">
-          {summary == null ? "..." : summary["success"] || "?"}
-        </p>
-      </Badge>
-    </span>
+    {SUMMARY_STATUS.map(({ label, variant, key }) => (
+      <span key={key} className="d-flex x-space-between y-center w-full">
+        <p>{label}</p>
+        <Badge variant={variant}>
+          <p className="slideIn">
+            {summary == null ? "..." : summary[key] || "?"}
+          </p>
+        </Badge>
+      </span>
+    ))}
   </>
 );
 
@@ -44,4 +41,5 @@ export const PageSummary = () => {
   return <PageSummaryContent summary={summary} />;
 };
 
+// NOTE: 'null' means that it's still loading. I know, it's bad, but I'm too lazy to change it now...
 export const PageSummaryFallback = () => <PageSummaryContent summary={null} />;
