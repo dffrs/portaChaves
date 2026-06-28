@@ -1,10 +1,11 @@
 import { Key } from "lucide-react";
 import {
-  Badge,
   Layout,
   PAGE_BUTTONS,
   PageButton,
   PageButtonFallback,
+  PageSummary,
+  PageSummaryFallback,
   Sidebar,
 } from "./components";
 import { type Pages, PAGES } from "./util";
@@ -13,30 +14,6 @@ import { PageContent } from "./pages";
 import { ArchivesPage } from "./pages/archives-page";
 import { DoorsPage } from "./pages/doors-page";
 import { KeysPage } from "./pages/keys-page";
-import { GetKeysSummary } from "../wailsjs/go/main/App";
-import { useQuery } from "./hooks";
-
-const PageSummary = () => {
-  const summary = useQuery({ fn: GetKeysSummary, key: "getKeysSummary" });
-
-  return (
-    <>
-      <p className="font-sm weight-md ink-muted">RESUMO</p>
-      <span className="d-flex x-space-between y-center w-full">
-        <p>Ausentes</p>
-        <Badge variant="error">{summary["error"] || "?"}</Badge>
-      </span>
-      <span className="d-flex x-space-between y-center w-full">
-        <p>Com obs.</p>
-        <Badge variant="warning">{summary["warning"] || "?"}</Badge>
-      </span>
-      <span className="d-flex x-space-between y-center w-full">
-        <p>Disponíveis</p>
-        <Badge variant="success">{summary["success"] || "?"}</Badge>
-      </span>
-    </>
-  );
-};
 
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.KEYS);
@@ -77,7 +54,9 @@ function App() {
           ))}
         </Sidebar.Options>
         <Sidebar.Summary>
-          <PageSummary />
+          <Suspense fallback={<PageSummaryFallback />}>
+            <PageSummary />
+          </Suspense>
         </Sidebar.Summary>
       </Sidebar>
       <PageContent page={page}>
