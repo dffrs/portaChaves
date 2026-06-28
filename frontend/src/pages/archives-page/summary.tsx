@@ -1,12 +1,11 @@
 import { FunctionComponent } from "react";
 import { Card } from "../../components";
+import { db } from "../../../wailsjs/go/models";
+import { Status } from "../keys-page/util";
 
 type Props = {
   description: string;
-  keys: {
-    name: string;
-    description: string;
-  }[];
+  keys: db.SimpleKey[];
 };
 
 export const Summary: FunctionComponent<Props> = ({ description, keys }) => {
@@ -34,7 +33,9 @@ export const Summary: FunctionComponent<Props> = ({ description, keys }) => {
               className="d-flex w-full flex-column g-sm y-start"
             >
               <Card className="base d-flex flex-column y-start g-sm p-sm">
-                <p className="font-sm weight-md ink-base">{key.name}</p>
+                <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
+                  {key.name} <Status variant="icon" value={key.statusName} />
+                </p>
                 <p className="font-sm ink-dim text-start">{key.description}</p>
               </Card>
             </li>

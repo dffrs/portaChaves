@@ -163,9 +163,13 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 		locker.name, 
 		locker.description,
 		key.name, 
-		key.description 
+		key.description,
+		status.name,
+		key.status_note
 	FROM locker INNER JOIN key 
 	ON key.locker_id = locker.id
+	INNER JOIN status 
+	ON status.id = key.status_id
 	ORDER BY locker.name;`
 
 	rows, err := d.DB.Query(query)
@@ -177,10 +181,10 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 	lockerMap := make(map[string]*LockerKey)
 
 	for rows.Next() {
-		var lockerName, keyName string
-		var lockerDesc, keyDesc sql.NullString
+		var lockerName, keyName, statusName string
+		var lockerDesc, keyDesc, keyStatusNote sql.NullString
 
-		if err := rows.Scan(&lockerName, &lockerDesc, &keyName, &keyDesc); err != nil {
+		if err := rows.Scan(&lockerName, &lockerDesc, &keyName, &keyDesc, &statusName, &keyStatusNote); err != nil {
 			return nil, err
 		}
 
@@ -190,7 +194,7 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 			lockerMap[lockerName] = lk
 		}
 
-		lk.Keys = append(lk.Keys, SimpleKey{Name: keyName, Description: keyDesc.String})
+		lk.Keys = append(lk.Keys, SimpleKey{Name: keyName, Description: keyDesc.String, StatusName: statusName, StatusNote: keyStatusNote.String})
 	}
 
 	if err := rows.Err(); err != nil {
