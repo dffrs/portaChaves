@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"math/rand"
 )
 
 type seedDoor struct {
@@ -57,6 +58,12 @@ var seedDoors = []seedDoor{
 		floor:       "Piso 2",
 		zone:        "Zona B",
 	},
+}
+
+var seedStatuses = []string{
+	"success",
+	"warning",
+	"error",
 }
 
 var seedKeys = []seedKey{
@@ -123,7 +130,12 @@ func (d *Database) Seed() error {
 		return err
 	}
 
-	if err := insertKeys(tx, doorIDs, lockerIDs); err != nil {
+	statusIDs, err := insertStatus(tx)
+	if err != nil {
+		return err
+	}
+
+	if err := insertKeys(tx, doorIDs, lockerIDs, statusIDs); err != nil {
 		return err
 	}
 
@@ -138,6 +150,7 @@ func (d *Database) Seed() error {
 func clearSeedData(tx *sql.Tx) error {
 	queries := []string{
 		`DELETE FROM "key"`,
+		`DELETE FROM status`,
 		`DELETE FROM door`,
 		`DELETE FROM floor_zone`,
 		`DELETE FROM floor`,
@@ -152,6 +165,20 @@ func clearSeedData(tx *sql.Tx) error {
 	}
 
 	return nil
+}
+
+func insertStatus(tx *sql.Tx) (map[string]int64, error) {
+	ids := make(map[string]int64, len(seedStatuses))
+
+	for _, name := range seedStatuses {
+		id, err := insertID(tx, `INSERT INTO status (name) VALUES (?)`, name)
+		if err != nil {
+			return nil, fmt.Errorf("insert status %q: %w", name, err)
+		}
+		ids[name] = id
+	}
+
+	return ids, nil
 }
 
 func insertLockers(tx *sql.Tx) (map[string]int64, error) {
@@ -247,7 +274,7 @@ func insertDoors(tx *sql.Tx, floorIDs, zoneIDs map[string]int64) (map[string]int
 	return ids, nil
 }
 
-func insertKeys(tx *sql.Tx, doorIDs, lockerIDs map[string]int64) error {
+func insertKeys(tx *sql.Tx, doorIDs, lockerIDs, statusIDs map[string]int64) error {
 	for _, key := range seedKeys {
 		doorID, ok := doorIDs[key.name]
 		if !ok {
@@ -259,13 +286,16 @@ func insertKeys(tx *sql.Tx, doorIDs, lockerIDs map[string]int64) error {
 			return fmt.Errorf("missing locker %q for key %q", key.locker, key.name)
 		}
 
+		statusID := statusIDs[seedStatuses[rand.Intn(len(seedStatuses))]]
+
 		if _, err := tx.Exec(
-			`INSERT INTO "key" (name, description, quantity, door_id, locker_id) VALUES (?, ?, ?, ?, ?)`,
+			`INSERT INTO "key" (name, description, quantity, door_id, locker_id, status_id) VALUES (?, ?, ?, ?, ?, ?)`,
 			key.name,
 			key.description,
 			key.quantity,
 			doorID,
 			lockerID,
+			statusID,
 		); err != nil {
 			return fmt.Errorf("insert key %q: %w", key.name, err)
 		}

@@ -3,6 +3,8 @@ export namespace db {
 	export class SimpleKey {
 	    name: string;
 	    description: string;
+	    statusName: string;
+	    statusNote: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new SimpleKey(source);
@@ -12,6 +14,8 @@ export namespace db {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.name = source["name"];
 	        this.description = source["description"];
+	        this.statusName = source["statusName"];
+	        this.statusNote = source["statusNote"];
 	    }
 	}
 	export class LockerKey {

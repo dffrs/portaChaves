@@ -17,6 +17,8 @@ type Database struct {
 type SimpleKey struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
+	StatusName  string `json:"statusName"`
+	StatusNote  string `json:"statusNote"`
 }
 
 type LockerKey struct {
@@ -88,15 +90,23 @@ func (d *Database) migrate() error {
 		quantity INTEGER DEFAULT 1,
 		door_id INTEGER NOT NULL,
 		locker_id INTEGER NOT NULL,
+		status_id INTEGER NOT NULL,
+		status_note TEXT,
 
 		FOREIGN KEY (door_id) REFERENCES door (id) ON DELETE CASCADE,
-		FOREIGN KEY (locker_id) REFERENCES locker (id) ON DELETE CASCADE
+		FOREIGN KEY (locker_id) REFERENCES locker (id) ON DELETE CASCADE,
+		FOREIGN KEY (status_id) REFERENCES status (id) ON DELETE CASCADE
 	);
 
 	CREATE TABLE IF NOT EXISTS locker (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		name TEXT NOT NULL UNIQUE,
 		description TEXT
+	);
+
+	CREATE TABLE IF NOT EXISTS status (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL UNIQUE
 	);
 	`
 	_, err := d.DB.Exec(schema)
