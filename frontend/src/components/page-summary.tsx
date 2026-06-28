@@ -27,7 +27,7 @@ const PageSummaryContent = ({ summary }: PageSummaryContentProps) => (
         <p>{label}</p>
         <Badge variant={variant}>
           <p className="slideIn">
-            {summary == null ? "..." : summary[key] || "?"}
+            {summary == null ? "..." : (summary[key] ?? "?")}
           </p>
         </Badge>
       </span>
