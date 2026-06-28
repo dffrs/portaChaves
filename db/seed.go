@@ -25,6 +25,8 @@ var seedLockers = []string{
 	"Chaveiro A",
 	"Chaveiro B",
 	"Chaveiro C",
+	"Chaveiro D",
+	"Chaveiro E",
 }
 
 var seedDoors = []seedDoor{
@@ -55,6 +57,24 @@ var seedDoors = []seedDoor{
 	{
 		name:        "ZB 0.05",
 		description: "Escritório 4 - piso 2",
+		floor:       "Piso 2",
+		zone:        "Zona B",
+	},
+	{
+		name:        "ZB 0.06",
+		description: "Sala de servidores - piso -1",
+		floor:       "Piso -1",
+		zone:        "Zona A",
+	},
+	{
+		name:        "ZB 0.07",
+		description: "Copa - piso 1",
+		floor:       "Piso 1",
+		zone:        "Zona C",
+	},
+	{
+		name:        "ZB 0.08",
+		description: "Arquivo morto - piso 2",
 		floor:       "Piso 2",
 		zone:        "Zona B",
 	},
@@ -96,6 +116,36 @@ var seedKeys = []seedKey{
 		description: "Escritório 4 - piso 2",
 		quantity:    3,
 		locker:      "Chaveiro B",
+	},
+	{
+		name:        "ZB 0.06",
+		description: "Sala de servidores - piso -1",
+		quantity:    1,
+		locker:      "Chaveiro D",
+	},
+	{
+		name:        "ZB 0.07",
+		description: "Copa - piso 1",
+		quantity:    2,
+		locker:      "Chaveiro C",
+	},
+	{
+		name:        "ZB 0.08",
+		description: "Arquivo morto - piso 2",
+		quantity:    1,
+		locker:      "Chaveiro E",
+	},
+	{
+		name:        "ZB 0.01",
+		description: "Arrecadação da administração entre piso-1 e piso 0",
+		quantity:    2,
+		locker:      "Chaveiro D",
+	},
+	{
+		name:        "ZB 0.03",
+		description: "Sala de reuniões - piso 1",
+		quantity:    1,
+		locker:      "Chaveiro E",
 	},
 }
 
