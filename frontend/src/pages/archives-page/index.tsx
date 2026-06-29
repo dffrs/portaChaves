@@ -5,7 +5,9 @@ import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 
-export const ArchivesPage: FunctionComponent = () => {
+export const ArchivesPage: FunctionComponent<{
+  filter: string | undefined;
+}> = () => {
   const { open } = usePopover();
 
   const archives = useQuery({

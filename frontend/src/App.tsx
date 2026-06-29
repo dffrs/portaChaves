@@ -60,14 +60,14 @@ function App() {
         </Sidebar.Summary>
       </Sidebar>
       <PageContent page={page}>
-        {({ page }) => {
+        {({ page, filter }) => {
           switch (page) {
             case PAGES.KEYS:
-              return <KeysPage />;
+              return <KeysPage filter={filter} />;
             case PAGES.DOORS:
-              return <DoorsPage />;
+              return <DoorsPage filter={filter} />;
             case PAGES.LOCKERS:
-              return <ArchivesPage />;
+              return <ArchivesPage filter={filter} />;
             case PAGES.HOME_PAGE:
               return null;
             default:
