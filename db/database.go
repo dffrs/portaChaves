@@ -30,6 +30,8 @@ type LockerKey struct {
 type ResultForKeysPage struct {
 	KeyName         string `json:"keyName"`
 	DoorDescription string `json:"doorDescription"`
+	FloorName       string `json:"floorName"`
+	ZoneName        string `json:"zoneName"`
 	LockerName      string `json:"locker"`
 	KeyQuantity     int    `json:"quantity"`
 	StatusName      string `json:"status"`
@@ -265,10 +267,13 @@ func (d *Database) GetKeysSummary() (map[string]int, error) {
 func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 	query := `
 	SELECT 
-		k.name, d.description, l.name, k.quantity, s.name
+		k.name, d.description, f.name, z.name, l.name, k.quantity, s.name
 	FROM 
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
+	INNER JOIN floor as f ON f.id = d.floor_id
+	INNER JOIN floor_zone as fz ON fz.floor_id = f.id
+	INNER JOIN zone as z ON z.id = fz.zone_id
 	INNER JOIN locker as l ON l.id = k.locker_id
 	INNER JOIN status as s ON s.id = k.status_id
 	ORDER BY 
@@ -283,14 +288,14 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 	}
 
 	for rows.Next() {
-		var keyName, doorDescription, lockerName, statusName string
+		var keyName, doorDescription, floorName, zoneName, lockerName, statusName string
 		var keyQuantity int
 
-		if err := rows.Scan(&keyName, &doorDescription, &lockerName, &keyQuantity, &statusName); err != nil {
+		if err := rows.Scan(&keyName, &doorDescription, &floorName, &zoneName, &lockerName, &keyQuantity, &statusName); err != nil {
 			return nil, err
 		}
 
-		results = append(results, ResultForKeysPage{KeyName: keyName, DoorDescription: doorDescription, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
+		results = append(results, ResultForKeysPage{KeyName: keyName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
 	}
 
 	if err := rows.Err(); err != nil {

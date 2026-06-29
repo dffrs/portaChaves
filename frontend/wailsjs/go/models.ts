@@ -75,6 +75,8 @@ export namespace db {
 	export class ResultForKeysPage {
 	    keyName: string;
 	    doorDescription: string;
+	    floorName: string;
+	    zoneName: string;
 	    locker: string;
 	    quantity: number;
 	    status: string;
@@ -87,6 +89,8 @@ export namespace db {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.keyName = source["keyName"];
 	        this.doorDescription = source["doorDescription"];
+	        this.floorName = source["floorName"];
+	        this.zoneName = source["zoneName"];
 	        this.locker = source["locker"];
 	        this.quantity = source["quantity"];
 	        this.status = source["status"];

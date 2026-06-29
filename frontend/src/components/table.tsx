@@ -11,17 +11,17 @@ export type TableRow<Cols extends TableColumn[]> = {
   [K in Cols[number]["key"]]: unknown;
 };
 
-type TableProps<Cols extends TableColumn[]> = {
+type TableProps<Cols extends TableColumn[], R extends TableRow<Cols>> = {
   columns: Cols;
-  rows: TableRow<Cols>[];
-  onRowClick?: (col: TableRow<Cols>) => void;
+  rows: R[];
+  onRowClick?: (col: R) => void;
 };
 
-export function Table<Cols extends TableColumn[]>({
+export function Table<Cols extends TableColumn[], R extends TableRow<Cols>>({
   columns,
   rows,
   onRowClick,
-}: TableProps<Cols>) {
+}: TableProps<Cols, R>) {
   return (
     <table className="table">
       <thead className="thead">

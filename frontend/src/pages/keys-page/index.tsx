@@ -16,13 +16,13 @@ export const KeysPage: FunctionComponent = () => {
       <Table
         columns={columns}
         rows={rows}
-        onRowClick={(row) => {
+        onRowClick={(row) =>
           open({
             title: String(row.keyName),
             icon: <Key />,
             content: <Summary row={row} />,
-          });
-        }}
+          })
+        }
       />
     </div>
   );
