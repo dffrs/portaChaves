@@ -302,16 +302,19 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 
 func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 	query := `
-	SELECT 
-		d.name, d.description, f.name, z.name, k.quantity
-	FROM 
-		door as d
-	INNER JOIN floor as f ON d.floor_id = f.id
-	INNER JOIN floor_zone as fz ON fz.floor_id = f.id
-	INNER JOIN zone as z ON fz.zone_id = z.id
-	INNER JOIN key as k ON k.door_id = d.id
-	ORDER BY 
-		d.name;
+	 SELECT
+    d.name,
+    d.description,
+    f.name AS floor_name,
+    z.name AS zone_name,
+    COALESCE(SUM(k.quantity), 0) AS total_keys
+  FROM door d
+  INNER JOIN floor f       ON d.floor_id = f.id
+  INNER JOIN floor_zone fz ON fz.floor_id = f.id
+  INNER JOIN zone z        ON fz.zone_id = z.id
+  LEFT JOIN key k          ON k.door_id = d.id
+  GROUP BY d.id, d.name, d.description, f.name, z.name
+  ORDER BY d.name;
 	`
 
 	var results []ResultForDoorsPage
