@@ -6,6 +6,10 @@ export function GetArchivesWithKeys() {
   return window['go']['main']['App']['GetArchivesWithKeys']();
 }
 
+export function GetDoors() {
+  return window['go']['main']['App']['GetDoors']();
+}
+
 export function GetKeys() {
   return window['go']['main']['App']['GetKeys']();
 }

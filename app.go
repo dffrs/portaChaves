@@ -75,6 +75,10 @@ func (a *App) GetKeysSummary() (map[string]int, error) {
 	return a.DB.GetKeysSummary()
 }
 
-func (a *App) GetKeys() ([]db.Result, error) {
+func (a *App) GetKeys() ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeys()
+}
+
+func (a *App) GetDoors() ([]db.ResultForDoorsPage, error) {
+	return a.DB.GetDoors()
 }

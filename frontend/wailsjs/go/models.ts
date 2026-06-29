@@ -52,7 +52,27 @@ export namespace db {
 		    return a;
 		}
 	}
-	export class Result {
+	export class ResultForDoorsPage {
+	    doorName: string;
+	    doorDescription: string;
+	    floor: string;
+	    zone: string;
+	    keyQuantity: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new ResultForDoorsPage(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.doorName = source["doorName"];
+	        this.doorDescription = source["doorDescription"];
+	        this.floor = source["floor"];
+	        this.zone = source["zone"];
+	        this.keyQuantity = source["keyQuantity"];
+	    }
+	}
+	export class ResultForKeysPage {
 	    keyName: string;
 	    doorDescription: string;
 	    locker: string;
@@ -60,7 +80,7 @@ export namespace db {
 	    status: string;
 	
 	    static createFrom(source: any = {}) {
-	        return new Result(source);
+	        return new ResultForKeysPage(source);
 	    }
 	
 	    constructor(source: any = {}) {

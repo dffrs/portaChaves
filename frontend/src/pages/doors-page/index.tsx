@@ -1,10 +1,14 @@
 import { type FunctionComponent } from "react";
 import { Table, usePopover } from "../../components";
-import { columns, rows } from "./util";
+import { columns } from "./util";
 import { DoorClosed } from "lucide-react";
+import { useQuery } from "../../hooks";
+import { GetDoors } from "../../../wailsjs/go/main/App";
 
 export const DoorsPage: FunctionComponent = () => {
   const { open } = usePopover();
+
+  const rows = useQuery({ fn: GetDoors, key: "getDoors" });
 
   return (
     <div className="w-full slideIn">
@@ -13,7 +17,7 @@ export const DoorsPage: FunctionComponent = () => {
         rows={rows}
         onRowClick={(row) => {
           open({
-            title: String(row.porta),
+            title: String(row.doorName),
             icon: <DoorClosed />,
             content: (
               <ul>

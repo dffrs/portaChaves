@@ -4,7 +4,9 @@ import {db} from '../models';
 
 export function GetArchivesWithKeys():Promise<Array<db.LockerKey>>;
 
-export function GetKeys():Promise<Array<db.Result>>;
+export function GetDoors():Promise<Array<db.ResultForDoorsPage>>;
+
+export function GetKeys():Promise<Array<db.ResultForKeysPage>>;
 
 export function GetKeysSummary():Promise<Record<string, number>>;
 

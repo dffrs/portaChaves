@@ -6,7 +6,8 @@ export type QueryKey =
   | "numberOfLockers"
   | "getArchivesWithKeys"
   | "getKeysSummary"
-  | "getKeys";
+  | "getKeys"
+  | "getDoors";
 
 const createQueryCacheSystem = <K extends string>() => {
   const cache = {} as Record<K, Promise<unknown>>;
