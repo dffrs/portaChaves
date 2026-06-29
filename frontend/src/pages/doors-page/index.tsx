@@ -2,6 +2,7 @@ import { type FunctionComponent } from "react";
 import { Table, usePopover } from "../../components";
 import { columns } from "./util";
 import { DoorClosed } from "lucide-react";
+import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetDoors } from "../../../wailsjs/go/main/App";
 
@@ -15,21 +16,13 @@ export const DoorsPage: FunctionComponent = () => {
       <Table
         columns={columns}
         rows={rows}
-        onRowClick={(row) => {
+        onRowClick={(row) =>
           open({
             title: String(row.doorName),
             icon: <DoorClosed />,
-            content: (
-              <ul>
-                {Object.keys(row).map((key, i) => {
-                  return (
-                    <li key={i}>{String(row[key as keyof typeof row])}</li>
-                  );
-                })}
-              </ul>
-            ),
-          });
-        }}
+            content: <Summary row={row} />,
+          })
+        }
       />
     </div>
   );
