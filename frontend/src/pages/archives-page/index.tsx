@@ -6,6 +6,8 @@ import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
 
+const descriptionFallback = "Sem info.";
+
 export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
 }> = ({ filter }) => {
@@ -20,7 +22,7 @@ export const ArchivesPage: FunctionComponent<{
     if (!filter) return archives;
 
     return archives.filter(({ name, description }) =>
-      doesRowInclude(filter, name, description),
+      doesRowInclude(filter, name, description || descriptionFallback),
     );
   }, [archives, filter]);
 
@@ -65,7 +67,7 @@ export const ArchivesPage: FunctionComponent<{
               <span className="d-flex x-start y-start flex-column g-sm">
                 <p className="ink weight-lg font-md">{name}</p>
                 <p className="ink-dim type-sm weight-sm">
-                  {description || "Sem info."}
+                  {description || descriptionFallback}
                 </p>
               </span>
             </div>
