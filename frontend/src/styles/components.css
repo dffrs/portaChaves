@@ -205,10 +205,10 @@
   & .th {
     text-transform: uppercase;
 
-    background-color: var(--color-base);
     color: var(--color-ink-dim);
 
     border: var(--border-sm) solid var(--color-base);
+    animation: slideIn var(--duration-fast) ease-in forwards;
   }
 
   & .td {
@@ -221,6 +221,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+  }
+
+  & .thead-tr {
+    background-color: var(--color-base);
   }
 
   & .tbody-tr {
