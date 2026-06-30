@@ -42,7 +42,7 @@ export const Summary: FunctionComponent<{
       <ul className="d-flex flex-column g-sm w-full">
         {keys.map((key) => (
           <li
-            key={key.keyName}
+            key={key.keyName + key.locker}
             className="d-flex w-full flex-column g-sm y-start"
           >
             <Card className="base d-flex flex-column y-start g-sm p-sm">
@@ -50,7 +50,7 @@ export const Summary: FunctionComponent<{
                 {key.keyName}
                 <Badge variant="neutral" className="font-sm">
                   <Key size={15} />
-                  <p>{key.quantity}</p>
+                  {key.quantity}
                 </Badge>
               </p>
               <p className="font-sm ink-dim text-start">
