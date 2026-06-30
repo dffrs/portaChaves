@@ -38,6 +38,7 @@ type ResultForKeysPage struct {
 }
 
 type ResultForDoorsPage struct {
+	DoorID          int    `json:"doorID"`
 	DoorName        string `json:"doorName"`
 	DoorDescription string `json:"doorDescription"`
 	FloorName       string `json:"floor"`
@@ -308,6 +309,7 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 	query := `
 	 SELECT
+		d.id,
     d.name,
     d.description,
     f.name AS floor_name,
@@ -330,13 +332,13 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 
 	for rows.Next() {
 		var doorName, doorDescription, floorName, zoneName string
-		var keyQuantity int
+		var doorID, keyQuantity int
 
-		if err := rows.Scan(&doorName, &doorDescription, &floorName, &zoneName, &keyQuantity); err != nil {
+		if err := rows.Scan(&doorID, &doorName, &doorDescription, &floorName, &zoneName, &keyQuantity); err != nil {
 			return nil, err
 		}
 
-		results = append(results, ResultForDoorsPage{DoorName: doorName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, KeyQuantity: keyQuantity})
+		results = append(results, ResultForDoorsPage{DoorID: doorID, DoorName: doorName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, KeyQuantity: keyQuantity})
 	}
 
 	if err := rows.Err(); err != nil {
@@ -344,4 +346,45 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 	}
 
 	return results, nil
+}
+
+func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
+	query := `
+	SELECT 
+		k.name, d.description, f.name, z.name, l.name, k.quantity, s.name
+	FROM 
+		key as k
+	INNER JOIN door as d ON d.id = k.door_id
+	INNER JOIN floor as f ON f.id = d.floor_id
+	INNER JOIN floor_zone as fz ON fz.floor_id = f.id
+	INNER JOIN zone as z ON z.id = fz.zone_id
+	INNER JOIN locker as l ON l.id = k.locker_id
+	INNER JOIN status as s ON s.id = k.status_id
+	WHERE d.id = ?
+	ORDER BY 
+		k.name;
+	`
+	rows, err := d.DB.Query(query, doorID)
+	if err != nil {
+		return nil, err
+	}
+
+	var keys []ResultForKeysPage
+
+	for rows.Next() {
+		var keyName, doorDescription, floorName, zoneName, lockerName, statusName string
+		var keyQuantity int
+
+		if err := rows.Scan(&keyName, &doorDescription, &floorName, &zoneName, &lockerName, &keyQuantity, &statusName); err != nil {
+			return nil, err
+		}
+
+		keys = append(keys, ResultForKeysPage{KeyName: keyName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return keys, nil
 }

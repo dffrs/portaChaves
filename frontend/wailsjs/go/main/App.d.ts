@@ -8,6 +8,8 @@ export function GetDoors():Promise<Array<db.ResultForDoorsPage>>;
 
 export function GetKeys():Promise<Array<db.ResultForKeysPage>>;
 
+export function GetKeysForDoor(arg1:number):Promise<Array<db.ResultForKeysPage>>;
+
 export function GetKeysSummary():Promise<Record<string, number>>;
 
 export function GetNumberOfDoors():Promise<number>;

@@ -14,6 +14,10 @@ export function GetKeys() {
   return window['go']['main']['App']['GetKeys']();
 }
 
+export function GetKeysForDoor(arg1) {
+  return window['go']['main']['App']['GetKeysForDoor'](arg1);
+}
+
 export function GetKeysSummary() {
   return window['go']['main']['App']['GetKeysSummary']();
 }

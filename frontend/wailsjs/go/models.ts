@@ -53,6 +53,7 @@ export namespace db {
 		}
 	}
 	export class ResultForDoorsPage {
+	    doorID: number;
 	    doorName: string;
 	    doorDescription: string;
 	    floor: string;
@@ -65,6 +66,7 @@ export namespace db {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.doorID = source["doorID"];
 	        this.doorName = source["doorName"];
 	        this.doorDescription = source["doorDescription"];
 	        this.floor = source["floor"];

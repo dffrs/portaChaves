@@ -1,14 +1,12 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Building2, MapPin } from "lucide-react";
-import { Card, Status } from "../../components";
-
-// FIXME: keys should be provided by BE.
-const keys: db.SimpleKey[] = [];
+import { Building2, Key, MapPin } from "lucide-react";
+import { Badge, Card } from "../../components";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForDoorsPage;
-}> = ({ row }) => (
+  keys: db.ResultForKeysPage[];
+}> = ({ row, keys }) => (
   <div className="d-flex y-start flex-column w-full" style={{ width: "250px" }}>
     <span className="d-flex flex-column p-sm y-start g-sm w-full">
       <p className="font-md ink-muted">Descrição</p>
@@ -43,12 +41,21 @@ export const Summary: FunctionComponent<{
       <p className="font-md ink-muted">Chaves</p>
       <ul className="d-flex flex-column g-sm w-full">
         {keys.map((key) => (
-          <li key={key.name} className="d-flex w-full flex-column g-sm y-start">
+          <li
+            key={key.keyName}
+            className="d-flex w-full flex-column g-sm y-start"
+          >
             <Card className="base d-flex flex-column y-start g-sm p-sm">
               <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
-                {key.name} <Status variant="icon" value={key.statusName} />
+                {key.keyName}
+                <Badge variant="neutral" className="font-sm">
+                  <Key size={15} />
+                  <p>{key.quantity}</p>
+                </Badge>
               </p>
-              <p className="font-sm ink-dim text-start">{key.description}</p>
+              <p className="font-sm ink-dim text-start">
+                {key.doorDescription}
+              </p>
             </Card>
           </li>
         ))}

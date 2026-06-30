@@ -4,7 +4,7 @@ import { columns } from "./util";
 import { DoorClosed } from "lucide-react";
 import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
-import { GetDoors } from "../../../wailsjs/go/main/App";
+import { GetDoors, GetKeysForDoor } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
 import { RowsMetaData } from "..";
 
@@ -46,13 +46,15 @@ export const DoorsPage: FunctionComponent<{
       <Table
         columns={columns}
         rows={filteredRows}
-        onRowClick={(row) =>
+        onRowClick={async (row) => {
+          const keys = await GetKeysForDoor(row.doorID);
+
           open({
             title: String(row.doorName),
             icon: <DoorClosed />,
-            content: <Summary row={row} />,
-          })
-        }
+            content: <Summary row={row} keys={keys} />,
+          });
+        }}
       />
     </div>
   );
