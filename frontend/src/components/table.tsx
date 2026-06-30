@@ -34,7 +34,7 @@ export function Table<Cols extends TableColumn[], R extends TableRow<Cols>>({
           ))}
         </tr>
       </thead>
-      <tbody className="tbody">
+      <tbody className="tbody" key={rows.length}>
         {rows.map((row, i) => (
           <tr className="tbody-tr" key={i}>
             {columns.map((col) => {
