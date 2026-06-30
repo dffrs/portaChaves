@@ -187,6 +187,10 @@
   animation: slideFromRight var(--duration-fast) ease-in forwards;
 }
 
+[popover]:popover-open.slideToRight {
+  animation: slideToRight var(--duration-fast) ease-in forwards;
+}
+
 .table {
   width: 100%;
   height: 100%;

@@ -16,7 +16,18 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0%);
+    transform: translateX(0%);
+  }
+}
+
+@keyframes slideToRight {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  from {
+    opacity: 1;
+    transform: translateX(0%);
   }
 }
 
@@ -26,4 +37,8 @@
 
 .slideFromRight {
   animation: slideFromRight var(--duration-fast) ease-in forwards;
+}
+
+.slideToRight {
+  animation: slideToRight var(--duration-slow) ease-in forwards;
 }

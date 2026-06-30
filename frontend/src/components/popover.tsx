@@ -6,6 +6,7 @@ import {
   ReactNode,
   use,
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -48,6 +49,8 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
 
       if (isOpen(popover)) return;
 
+      popover.classList.remove("slideToRight");
+
       setTitle(title);
       setIcon(icon);
       setContent(content);
@@ -63,11 +66,33 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
 
     if (!isOpen(popover)) return;
 
-    setTitle(null);
-    setIcon(null);
-    setContent(null);
+    // NOTE: This will trigger the next useEffect
+    popover.classList.add("slideToRight");
+  }, []);
 
-    popover.hidePopover();
+  // TODO: we can use useSyncExternalStore
+  useEffect(() => {
+    const popover = ref.current;
+    if (!popover) return;
+
+    const handleAnimation = (ev: AnimationEvent) => {
+      if (!(ev.animationName === "slideToRight" && ev.target === popover))
+        return;
+
+      popover.hidePopover();
+
+      setTitle(null);
+      setIcon(null);
+      setContent(null);
+
+      popover.classList.remove("slideToRight");
+    };
+
+    popover.addEventListener("animationend", handleAnimation);
+
+    return () => {
+      popover.removeEventListener("animationend", handleAnimation);
+    };
   }, []);
 
   return (
