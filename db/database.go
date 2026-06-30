@@ -351,7 +351,7 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 	query := `
 	SELECT 
-		k.name, d.description, f.name, z.name, l.name, k.quantity, s.name
+		k.name, d.description, f.name, z.name, l.name, COALESCE(SUM(k.quantity), 0), s.name
 	FROM 
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
@@ -361,6 +361,7 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 	INNER JOIN locker as l ON l.id = k.locker_id
 	INNER JOIN status as s ON s.id = k.status_id
 	WHERE d.id = ?
+  GROUP BY d.id, l.name, d.name, d.description, f.name, z.name
 	ORDER BY 
 		k.name;
 	`

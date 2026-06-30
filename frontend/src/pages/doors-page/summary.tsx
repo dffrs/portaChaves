@@ -1,6 +1,6 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Building2, Key, MapPin } from "lucide-react";
+import { Archive, Building2, Key, MapPin } from "lucide-react";
 import { Badge, Card } from "../../components";
 
 export const Summary: FunctionComponent<{
@@ -56,6 +56,14 @@ export const Summary: FunctionComponent<{
               <p className="font-sm ink-dim text-start">
                 {key.doorDescription}
               </p>
+
+              <span
+                className="d-flex y-center g-sm font-sm ink-dim"
+                style={{ paddingTop: "var(--spacing-sm)" }}
+              >
+                <Archive size={15} />
+                <p>{key.locker}</p>
+              </span>
             </Card>
           </li>
         ))}
