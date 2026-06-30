@@ -5,16 +5,24 @@ export const columns = [
   {
     key: "doorName",
     title: "Porta",
+    width: "20ch",
     Renderer: ({ value }) => {
       return <p className="weight-lg">{String(value)}</p>;
     },
   },
-  { key: "doorDescription", title: "Descrição" },
-  { key: "floor", title: "Piso" },
-  { key: "zone", title: "Zona" },
+  { key: "doorDescription", title: "Descrição", width: "100ch" },
+  {
+    key: "floor",
+    title: "Piso",
+
+    width: "20ch",
+  },
+  { key: "zone", title: "Zona", width: "20ch" },
   {
     key: "keyQuantity",
     title: "Chaves",
+
+    width: "5ch",
     Renderer: ({ value }) => {
       return (
         <Badge variant="neutral">
