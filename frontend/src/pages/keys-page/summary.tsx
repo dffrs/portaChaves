@@ -1,7 +1,7 @@
 import { FunctionComponent } from "react";
 import { Card, Status } from "../../components";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Building2, MapPin } from "lucide-react";
+import { Archive, Building2, MapPin } from "lucide-react";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForKeysPage;
@@ -32,7 +32,10 @@ export const Summary: FunctionComponent<{
     <span className="d-flex flex-column p-sm y-start g-sm w-full">
       <p className="font-md ink-muted">Localização</p>
       <Card className="base d-flex flex-column y-start g-sm p-sm">
-        <p className="font-sm weight-md ink-base">{String(row.locker)}</p>
+        <span className="d-flex y-center g-sm font-sm weight-md ink-base">
+          <Archive size={15} />
+          <p>{row.locker}</p>
+        </span>
       </Card>
     </span>
     <span className="d-flex flex-column p-sm y-start g-sm">
