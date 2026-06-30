@@ -40,7 +40,7 @@ export const ArchivesPage: FunctionComponent<{
   return (
     <div
       key="archives"
-      className="w-full slideIn"
+      className="w-full"
       style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
@@ -62,7 +62,7 @@ export const ArchivesPage: FunctionComponent<{
               });
             }}
           >
-            <div className="w-full d-flex x-space-between">
+            <div className="w-full d-flex x-space-between slideIn">
               <Badge variant="neutral">
                 <Archive />
               </Badge>
@@ -72,7 +72,7 @@ export const ArchivesPage: FunctionComponent<{
                 </p>
               </Badge>
             </div>
-            <div className="w-full d-flex x-start">
+            <div className="w-full d-flex x-start slideIn">
               <span className="d-flex x-start y-start flex-column g-sm">
                 <p className="ink weight-lg font-md">{name}</p>
                 <p className="ink-dim type-sm weight-sm">
