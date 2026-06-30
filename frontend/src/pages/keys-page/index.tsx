@@ -50,7 +50,7 @@ export const KeysPage: FunctionComponent<{
     return (
       <div
         key="no-data"
-        className="w-full h-full slideIn d-flex y-center x-center ink-muted g-sm"
+        className="w-full slideIn d-flex y-center x-center ink-muted g-sm p-lg"
       >
         <Search size={50} />
         <p className="font-lg weight-md">No data found</p>
