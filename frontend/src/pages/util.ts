@@ -3,7 +3,7 @@ export const doesRowInclude = (
   ...columns: (string | number)[]
 ): boolean => {
   return columns.some((col) =>
-    String(col).toLowerCase().includes(filter.toLowerCase()),
+    String(col).trim().toLowerCase().includes(filter.trim().toLowerCase()),
   );
 };
 
