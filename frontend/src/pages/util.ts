@@ -6,3 +6,19 @@ export const doesRowInclude = (
     String(col).toLowerCase().includes(filter.toLowerCase()),
   );
 };
+
+export const translateKeyStatus = (beStatus: string): string => {
+  switch (beStatus.toLowerCase()) {
+    case "success":
+      return "Disponível";
+
+    case "warning":
+      return "Observação";
+
+    case "error":
+      return "Ausente";
+
+    default:
+      return "Sem Estado";
+  }
+};

@@ -5,7 +5,7 @@ import { Key } from "lucide-react";
 import { Summary } from "./summary";
 import { GetKeys } from "../../../wailsjs/go/main/App";
 import { useQuery } from "../../hooks";
-import { doesRowInclude } from "../util";
+import { doesRowInclude, translateKeyStatus } from "../util";
 
 export const KeysPage: FunctionComponent<{
   filter: string | undefined;
@@ -25,7 +25,7 @@ export const KeysPage: FunctionComponent<{
           doorDescription,
           locker,
           quantity,
-          status,
+          translateKeyStatus(status),
         ),
     );
   }, [rows, filter]);
