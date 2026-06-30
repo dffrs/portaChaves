@@ -1,4 +1,4 @@
-import { useMemo, type FunctionComponent } from "react";
+import { useEffect, useMemo, type FunctionComponent } from "react";
 import { NotFound, Table, usePopover } from "../../components";
 import { columns } from "./util";
 import { DoorClosed } from "lucide-react";
@@ -6,10 +6,12 @@ import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetDoors } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
+import { RowsMetaData } from "..";
 
 export const DoorsPage: FunctionComponent<{
   filter: string | undefined;
-}> = ({ filter }) => {
+  setRowsMetaData: (arg: RowsMetaData) => void;
+}> = ({ filter, setRowsMetaData }) => {
   const { open } = usePopover();
 
   const rows = useQuery({ fn: GetDoors, key: "getDoors" });
@@ -29,6 +31,13 @@ export const DoorsPage: FunctionComponent<{
         ),
     );
   }, [rows, filter]);
+
+  useEffect(() => {
+    setRowsMetaData({
+      current: filteredRows.length,
+      total: rows.length,
+    });
+  }, [rows.length, filteredRows.length, setRowsMetaData]);
 
   if (filteredRows.length === 0) return <NotFound />;
 

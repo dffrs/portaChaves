@@ -1,16 +1,18 @@
-import { useMemo, type FunctionComponent } from "react";
+import { useEffect, useMemo, type FunctionComponent } from "react";
 import { Card, Badge, NotFound, usePopover } from "../../components";
 import { Archive } from "lucide-react";
 import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
+import { RowsMetaData } from "..";
 
 const descriptionFallback = "Sem info.";
 
 export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
-}> = ({ filter }) => {
+  setRowsMetaData: (arg: RowsMetaData) => void;
+}> = ({ filter, setRowsMetaData }) => {
   const { open } = usePopover();
 
   const archives = useQuery({
@@ -25,6 +27,13 @@ export const ArchivesPage: FunctionComponent<{
       doesRowInclude(filter, name, description || descriptionFallback),
     );
   }, [archives, filter]);
+
+  useEffect(() => {
+    setRowsMetaData({
+      current: filteredArchives.length,
+      total: archives.length,
+    });
+  }, [archives.length, filteredArchives.length, setRowsMetaData]);
 
   if (filteredArchives.length === 0) return <NotFound />;
 

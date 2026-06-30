@@ -12,16 +12,24 @@ export * from "./keys-page";
 export * from "./doors-page";
 export * from "./archives-page";
 
-type Props = {
-  page: Pages;
-  children: (args: { page: Pages; filter: string | undefined }) => ReactNode;
+export type RowsMetaData = {
+  current: number;
+  total: number;
 };
 
-// TODO: remove me
-const current = 14;
-const total = 14;
+type Props = {
+  page: Pages;
+  children: (args: {
+    page: Pages;
+    filter: string | undefined;
+    setRowsMetaData: (arg: RowsMetaData) => void;
+  }) => ReactNode;
+};
 
 export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
+  const [rowsMetaData, setRowsMetaData] = useState<RowsMetaData | null>(
+    () => null,
+  );
   const [filter, setFilter] = useState<string | undefined>(() => undefined);
   const ref = useRef<HTMLInputElement>(null);
 
@@ -41,7 +49,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
           <p className="ink-base weight-md">{page}</p>
           <p className="ink-dim">&gt;</p>
           <p className="ink-dim">
-            {current} de {total}
+            {rowsMetaData?.current ?? "..."} de {rowsMetaData?.total ?? "..."}
           </p>
         </span>
         <input
@@ -53,7 +61,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
         />
       </Nav>
       <section className="w-full h-full base-muted">
-        {children({ page, filter })}
+        {children({ page, filter, setRowsMetaData })}
       </section>
     </section>
   );
