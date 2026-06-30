@@ -9,3 +9,4 @@ export * from "./table.tsx";
 export * from "./page-button.tsx";
 export * from "./page-summary.tsx";
 export * from "./notFound.tsx";
+export * from "./status.tsx";

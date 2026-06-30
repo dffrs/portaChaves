@@ -1,8 +1,7 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { Building2, MapPin } from "lucide-react";
-import { Card } from "../../components";
-import { Status } from "../keys-page/util.tsx";
+import { Card, Status } from "../../components";
 
 // FIXME: keys should be provided by BE.
 const keys: db.SimpleKey[] = [];

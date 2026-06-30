@@ -1,7 +1,6 @@
 import { FunctionComponent } from "react";
-import { Card } from "../../components";
+import { Card, Status } from "../../components";
 import { db } from "../../../wailsjs/go/models";
-import { Status } from "../keys-page/util";
 
 type Props = {
   description: string;

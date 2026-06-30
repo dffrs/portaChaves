@@ -1,52 +1,11 @@
-import { Archive, CircleAlert, CircleCheck, CircleX } from "lucide-react";
-import { FunctionComponent, ComponentProps } from "react";
-import { TableColumn, Badge } from "../../components";
-
-export const Status: FunctionComponent<{
-  value: unknown;
-  variant?: "normal" | "icon";
-}> = ({ value, variant: _variant = "normal" }) => {
-  const valueToLower = String(value).toLowerCase();
-
-  let Icon: FunctionComponent<ComponentProps<typeof CircleAlert>> = () => null;
-  let variant: ComponentProps<typeof Badge>["variant"] = "neutral";
-  let content = value;
-
-  switch (valueToLower) {
-    case "success":
-      Icon = (props) => <CircleCheck {...props} />;
-      variant = "success";
-      content = "Disponível";
-      break;
-
-    case "warning":
-      Icon = (props) => <CircleAlert {...props} />;
-      variant = "warning";
-      content = "Observação";
-      break;
-
-    case "error":
-      Icon = (props) => <CircleX {...props} />;
-      variant = "error";
-      content = "Ausente";
-      break;
-
-    default:
-      break;
-  }
-
-  return (
-    <Badge variant={variant}>
-      <Icon size={15} />
-      {_variant === "icon" ? null : <p>{String(content)}</p>}
-    </Badge>
-  );
-};
+import { Archive } from "lucide-react";
+import { TableColumn, Badge, Status } from "../../components";
 
 export const columns = [
   {
     key: "keyName",
     title: "Chave Nº",
+    width: "20ch",
     Renderer: ({ value }) => {
       return (
         <p className="weight-lg">
@@ -55,10 +14,11 @@ export const columns = [
       );
     },
   },
-  { key: "doorDescription", title: "Porta" },
+  { key: "doorDescription", title: "Porta", width: "80ch" },
   {
     key: "locker",
     title: "Armário",
+    width: "20ch",
     Renderer: ({ value }) => {
       return (
         <Badge variant="neutral">
@@ -68,10 +28,11 @@ export const columns = [
       );
     },
   },
-  { key: "quantity", title: "Qtd." },
+  { key: "quantity", title: "Qtd.", width: "5ch" },
   {
     key: "status",
     title: "Estado",
+    width: "20ch",
     Renderer: Status,
   },
 ] as const satisfies TableColumn[];

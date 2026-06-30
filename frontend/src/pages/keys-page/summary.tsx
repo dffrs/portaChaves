@@ -1,6 +1,5 @@
 import { FunctionComponent } from "react";
-import { Card } from "../../components";
-import { Status } from "./util";
+import { Card, Status } from "../../components";
 import { db } from "../../../wailsjs/go/models.ts";
 import { Building2, MapPin } from "lucide-react";
 

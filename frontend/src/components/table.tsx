@@ -5,6 +5,7 @@ export type TableColumn<K extends string = string> = {
   title: string;
   key: K;
   Renderer?: FunctionComponent<{ value: unknown }>;
+  width?: string; // NOTE: css units
 };
 
 export type TableRow<Cols extends TableColumn[]> = {
@@ -27,7 +28,7 @@ export function Table<Cols extends TableColumn[], R extends TableRow<Cols>>({
       <thead className="thead">
         <tr className="thead-tr">
           {columns.map((col) => (
-            <th className="th" key={col.key}>
+            <th className="th" key={col.key} style={{ width: col.width }}>
               {col.title}
             </th>
           ))}
@@ -43,6 +44,7 @@ export function Table<Cols extends TableColumn[], R extends TableRow<Cols>>({
                 <td
                   className={clnames("td", onRowClick && "cursor-pointer")}
                   key={col.key}
+                  style={{ width: col.width }}
                   onClick={() => onRowClick?.(row)}
                 >
                   {col.Renderer ? (
