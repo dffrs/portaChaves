@@ -1,13 +1,14 @@
-import { FunctionComponent } from "react";
-import { Card, Badge, usePopover } from "../../components";
+import { useMemo, type FunctionComponent } from "react";
+import { Card, Badge, NotFound, usePopover } from "../../components";
 import { Archive } from "lucide-react";
 import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
+import { doesRowInclude } from "../util";
 
 export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
-}> = () => {
+}> = ({ filter }) => {
   const { open } = usePopover();
 
   const archives = useQuery({
@@ -15,8 +16,19 @@ export const ArchivesPage: FunctionComponent<{
     key: "getArchivesWithKeys",
   });
 
+  const filteredArchives = useMemo(() => {
+    if (!filter) return archives;
+
+    return archives.filter(({ name, description }) =>
+      doesRowInclude(filter, name, description),
+    );
+  }, [archives, filter]);
+
+  if (filteredArchives.length === 0) return <NotFound />;
+
   return (
     <div
+      key="archives"
       className="w-full slideIn"
       style={{
         display: "grid",
@@ -26,7 +38,7 @@ export const ArchivesPage: FunctionComponent<{
         padding: "var(--spacing-lg)",
       }}
     >
-      {archives.map(({ keys, name, description }) => {
+      {filteredArchives.map(({ keys, name, description }) => {
         return (
           <Card
             key={name}

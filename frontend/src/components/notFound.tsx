@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { FunctionComponent } from "react";
 
 export const NotFound: FunctionComponent<{ message?: string }> = ({
-  message = "No data found",
+  message = "Nenhum resultado encontrado",
 }) => {
   return (
     <div
