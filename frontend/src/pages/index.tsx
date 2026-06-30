@@ -48,9 +48,23 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
         <span key={page} className="d-flex y-center g-md slideIn">
           <p className="ink-base weight-md">{page}</p>
           <p className="ink-dim">&gt;</p>
-          <p className="ink-dim">
-            {rowsMetaData?.current ?? "..."} de {rowsMetaData?.total ?? "..."}
-          </p>
+          <span className="d-flex ink-dim">
+            <p
+              key={`current-${rowsMetaData?.current ?? "current"}`}
+              className="slideIn"
+              style={{ minWidth: "3ch" }}
+            >
+              {rowsMetaData?.current ?? "..."}
+            </p>
+            <p>de</p>
+            <p
+              key={`total-${rowsMetaData?.total ?? "total"}`}
+              className="slideIn"
+              style={{ minWidth: "3ch" }}
+            >
+              {rowsMetaData?.total ?? "..."}
+            </p>
+          </span>
         </span>
         <input
           ref={ref}
