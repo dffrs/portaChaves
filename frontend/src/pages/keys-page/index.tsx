@@ -39,7 +39,7 @@ export const KeysPage: FunctionComponent<{
   if (filteredRows.length === 0) return <NotFound />;
 
   return (
-    <div key="table" className="w-full slideIn">
+    <div key="table" className="w-full">
       <Table
         columns={columns}
         rows={filteredRows}
