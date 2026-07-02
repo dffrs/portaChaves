@@ -1,51 +1,81 @@
 import { FunctionComponent } from "react";
-import { Card, Status } from "../../components";
+import { Button, Card, Status, useDialog } from "../../components";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Archive, Building2, MapPin } from "lucide-react";
+import { Archive, Building2, MapPin, Pencil } from "lucide-react";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForKeysPage;
-}> = ({ row }) => (
-  <div className="d-flex y-start flex-column w-full" style={{ width: "250px" }}>
-    <span className="d-flex flex-column p-sm y-start g-sm">
-      <p className="font-md ink-muted">Estado</p>
-      <span className="font-sm ink-dim">{<Status value={row.status} />}</span>
-    </span>
-    <span className="d-flex flex-column p-sm y-start g-sm w-full">
-      <p className="font-md ink-muted">Porta que Abre</p>
-      <Card className="base d-flex flex-column y-start g-sm p-sm">
-        <p className="font-sm weight-md ink-base">{String(row.keyName)}</p>
-        <p className="font-sm ink-dim text-start">
-          {String(row.doorDescription)}
+}> = ({ row }) => {
+  const { open } = useDialog();
+
+  return (
+    <div
+      className="d-flex y-start flex-column w-full"
+      style={{ width: "250px" }}
+    >
+      <span className="d-flex flex-column p-sm y-start g-sm">
+        <p className="font-md ink-muted">Estado</p>
+        <span className="font-sm ink-dim">{<Status value={row.status} />}</span>
+      </span>
+      <span className="d-flex flex-column p-sm y-start g-sm w-full">
+        <p className="font-md ink-muted">Porta que Abre</p>
+        <Card className="base d-flex flex-column y-start g-sm p-sm">
+          <p className="font-sm weight-md ink-base">{String(row.keyName)}</p>
+          <p className="font-sm ink-dim text-start">
+            {String(row.doorDescription)}
+          </p>
+          <span
+            className="d-flex y-center g-sm font-sm ink-dim"
+            style={{ paddingTop: "var(--spacing-sm)" }}
+          >
+            <Building2 size={15} />
+            <p>{String(row.floorName)}</p>
+            <MapPin size={15} />
+            <p>{String(row.zoneName)}</p>
+          </span>
+        </Card>
+      </span>
+      <span className="d-flex flex-column p-sm y-start g-sm w-full">
+        <p className="font-md ink-muted">Localização</p>
+        <Card className="base d-flex flex-column y-start g-sm p-sm">
+          <span className="d-flex y-center g-sm font-sm weight-md ink-base">
+            <Archive size={15} />
+            <p>{row.locker}</p>
+          </span>
+        </Card>
+      </span>
+      <span className="d-flex flex-column p-sm y-start g-sm">
+        <p className="font-md ink-muted">Quantidade</p>
+        <p className="font-lg ink-base">
+          {String(row.quantity)}{" "}
+          <span className="font-sm ink-dim">
+            {Number(row.quantity) === 1 ? "chave" : "chaves"}
+          </span>
         </p>
-        <span
-          className="d-flex y-center g-sm font-sm ink-dim"
-          style={{ paddingTop: "var(--spacing-sm)" }}
+      </span>
+      <div
+        className="d-flex y-center x-center g-md p-sm w-full"
+        style={{
+          borderTop: "var(--color-base-dim) 1px solid",
+          position: "absolute", // FIXME: fix me
+          bottom: 0,
+        }}
+      >
+        <Button
+          variant="secondary"
+          className="font-sm ink-muted"
+          onClick={() =>
+            open({
+              title: "test",
+              content: <p>test dialog</p>,
+              icon: <Pencil />,
+            })
+          }
         >
-          <Building2 size={15} />
-          <p>{String(row.floorName)}</p>
-          <MapPin size={15} />
-          <p>{String(row.zoneName)}</p>
-        </span>
-      </Card>
-    </span>
-    <span className="d-flex flex-column p-sm y-start g-sm w-full">
-      <p className="font-md ink-muted">Localização</p>
-      <Card className="base d-flex flex-column y-start g-sm p-sm">
-        <span className="d-flex y-center g-sm font-sm weight-md ink-base">
-          <Archive size={15} />
-          <p>{row.locker}</p>
-        </span>
-      </Card>
-    </span>
-    <span className="d-flex flex-column p-sm y-start g-sm">
-      <p className="font-md ink-muted">Quantidade</p>
-      <p className="font-lg ink-base">
-        {String(row.quantity)}{" "}
-        <span className="font-sm ink-dim">
-          {Number(row.quantity) === 1 ? "chave" : "chaves"}
-        </span>
-      </p>
-    </span>
-  </div>
-);
+          <Pencil />
+          <p>Editar esta chave</p>
+        </Button>
+      </div>
+    </div>
+  );
+};
