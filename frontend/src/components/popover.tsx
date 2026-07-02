@@ -98,7 +98,7 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
   return (
     <PopoverContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
-      <div ref={ref} popover="manual" className="h-full">
+      <div ref={ref} popover="manual">
         <div
           className="d-flex y-center x-space-between g-md p-sm"
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}

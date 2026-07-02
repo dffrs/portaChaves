@@ -171,6 +171,10 @@
 [popover]:popover-open {
   position: fixed;
 
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
   inset: auto;
   top: 0;
   right: 0;
