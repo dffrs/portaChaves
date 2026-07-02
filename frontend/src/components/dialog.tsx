@@ -43,7 +43,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
       const dialog = ref.current;
       if (!dialog) return;
 
-      dialog.classList.remove("slideToRight");
+      dialog.classList.remove("slideDown");
 
       setTitle(title);
       setIcon(icon);
@@ -58,7 +58,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
     const dialog = ref.current;
     if (!dialog) return;
 
-    dialog.classList.add("slideToRight");
+    dialog.classList.add("slideDown");
   }, []);
 
   // TODO: we can use useSyncExternalStore
@@ -67,8 +67,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
     if (!dialog) return;
 
     const handleAnimation = (ev: AnimationEvent) => {
-      if (!(ev.animationName === "slideToRight" && ev.target === dialog))
-        return;
+      if (!(ev.animationName === "slideDown" && ev.target === dialog)) return;
 
       dialog.close();
 
@@ -76,7 +75,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
       setIcon(null);
       setContent(null);
 
-      dialog.classList.remove("slideToRight");
+      dialog.classList.remove("slideDown");
     };
 
     dialog.addEventListener("animationend", handleAnimation);
@@ -89,7 +88,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
   return (
     <DialogContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
-      <dialog ref={ref} className="h-full">
+      <dialog ref={ref} className="dialog">
         <div
           className="d-flex y-center x-space-between g-md p-sm"
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
@@ -99,7 +98,7 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
             <p className="ink font-md weight-md">{title}</p>
           </div>
           <Button variant="secondary" onClick={close}>
-            <X className="ink-dim"></X>
+            <X className="ink-dim" />
           </Button>
         </div>
         {content}

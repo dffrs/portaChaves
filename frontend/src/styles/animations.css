@@ -9,6 +9,17 @@
   }
 }
 
+@keyframes slideDown {
+  to {
+    opacity: 0;
+    transform: translateY(5%);
+  }
+  from {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
 @keyframes slideFromRight {
   from {
     opacity: 0;
@@ -33,6 +44,10 @@
 
 .slideIn {
   animation: slideIn var(--duration-fast) ease-in forwards;
+}
+
+.slideDown {
+  animation: slideDown var(--duration-fast) ease-in forwards;
 }
 
 .slideFromRight {

@@ -66,7 +66,7 @@ export const Summary: FunctionComponent<{
           className="font-sm ink-muted"
           onClick={() =>
             open({
-              title: "test",
+              title: "A Editar " + row.keyName,
               content: <p>test dialog</p>,
               icon: <Pencil />,
             })

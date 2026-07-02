@@ -254,3 +254,32 @@
     }
   }
 }
+
+.dialog {
+  position: absolute;
+  inset: 0;
+
+  margin: auto;
+
+  max-height: 80vh;
+  height: fit-content;
+  min-height: 20vh;
+
+  max-width: 80vh;
+  min-width: 50vh;
+
+  padding: var(--spacing-sm);
+
+  outline: none;
+
+  border: var(--border-sm) solid var(--color-base-deep);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-base-muted);
+
+  animation: slideIn var(--duration-fast) ease-in forwards;
+
+  &::backdrop {
+    background-color: rgba(128 128 128 / 0.5);
+  }
+}
