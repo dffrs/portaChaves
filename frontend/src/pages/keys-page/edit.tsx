@@ -1,4 +1,9 @@
-import { FunctionComponent } from "react";
+import {
+  FunctionComponent,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
@@ -14,6 +19,9 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isDirty, setIsDirty] = useState(() => false);
+
   const archives = useQuery({
     fn: GetArchivesWithKeys,
     key: "getArchivesWithKeys",
@@ -24,8 +32,29 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     key: "getDoors",
   });
 
+  useSyncExternalStore(
+    (sb) => {
+      const form = formRef.current;
+      if (!form) return () => null;
+
+      const comp = () => setIsDirty(true);
+
+      formRef.current?.addEventListener("input", comp);
+      sb();
+
+      return () => {
+        form.removeEventListener("input", comp);
+      };
+    },
+    () => false,
+    () => false,
+  );
+
   return (
-    <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden">
+    <form
+      ref={formRef}
+      className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
+    >
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
@@ -87,7 +116,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
         <Button type="button" variant="secondary" onClick={onClose}>
           <p>Cancelar</p>
         </Button>
-        <Button variant="secondary" disabled>
+        <Button variant="secondary" disabled={!isDirty}>
           <Save size={15} />
           <p>Guardar</p>
         </Button>
