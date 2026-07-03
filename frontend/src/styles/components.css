@@ -287,3 +287,19 @@
     background-color: rgba(128 128 128 / 0.5);
   }
 }
+
+.radio-label {
+  cursor: pointer;
+
+  &:has(input[type="radio"]:not(:checked)) {
+    & > * {
+      transition: all var(--duration-fast) ease-in;
+      background-color: var(--color-base-deep);
+      color: var(--color-ink-base);
+    }
+  }
+
+  & input[type="radio"] {
+    display: none;
+  }
+}

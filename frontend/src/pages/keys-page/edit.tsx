@@ -2,20 +2,21 @@ import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Status } from "../../components";
 
+// TODO: create a const for this
+const STATUS = ["success", "warning", "error"] as const;
+
 type Props = {
   keyToEdit: db.ResultForKeysPage;
 };
 
-const status = ["success", "warning", "error"] as const;
-
 export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
   return (
     <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full">
-      <div className="text-start w-full">
+      <div className="d-flex flex-column g-sm y-start w-full">
         <p>ESTADO</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
-          {status.map((st) => (
-            <label key={st} htmlFor={st} className="cursor-pointer">
+          {STATUS.map((st) => (
+            <label key={st} htmlFor={st} className="radio-label">
               <input
                 type="radio"
                 name="status"
@@ -28,7 +29,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
           ))}
         </span>
       </div>
-      <div className="text-start w-full">
+      <div className="d-flex flex-column g-sm y-start w-full">
         <p>MAIS INFO.</p>
         <textarea
           id="justification"
