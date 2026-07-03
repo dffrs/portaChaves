@@ -11,3 +11,4 @@ export * from "./page-summary.tsx";
 export * from "./notFound.tsx";
 export * from "./status.tsx";
 export * from "./dialog";
+export * from "./select.tsx";

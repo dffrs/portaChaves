@@ -1,6 +1,6 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { Status } from "../../components";
+import { Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 
@@ -48,15 +48,14 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Armário</p>
-        <select className="w-full" defaultValue={keyToEdit.locker}>
-          {archives.map(({ name, description }, i) => {
-            return (
-              <option key={i}>
-                {description ? name + "-" + description : name}
-              </option>
-            );
-          })}
-        </select>
+        <Select
+          name="locker"
+          defaultValue={keyToEdit.locker}
+          items={archives.map(({ name, description }) => ({
+            value: name,
+            label: description ? `${name}-${description}` : name,
+          }))}
+        />
       </div>
       <div>
         <p>Porta que Abre</p>
