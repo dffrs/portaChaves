@@ -6,24 +6,26 @@ type Props = {
   keyToEdit: db.ResultForKeysPage;
 };
 
-export const Edit: FunctionComponent<Props> = () => {
+const status = ["success", "warning", "error"] as const;
+
+export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
   return (
     <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full">
       <div className="text-start w-full">
         <p>ESTADO</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
-          <label htmlFor="success">
-            <input type="radio" name="status" id="success" value="success" />
-            <Status value="success" />
-          </label>
-          <label htmlFor="warning">
-            <input type="radio" name="status" id="warning" value="warning" />
-            <Status value="warning" />
-          </label>
-          <label htmlFor="error">
-            <input type="radio" name="status" id="error" value="error" />
-            <Status value="error" />
-          </label>
+          {status.map((st) => (
+            <label key={st} htmlFor={st} className="cursor-pointer">
+              <input
+                type="radio"
+                name="status"
+                id={st}
+                value={st}
+                defaultChecked={keyToEdit.status === st}
+              />
+              <Status value={st} />
+            </label>
+          ))}
         </span>
       </div>
       <div className="text-start w-full">
@@ -33,6 +35,7 @@ export const Edit: FunctionComponent<Props> = () => {
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
           className="w-full borr-md bor-base-dim p-sm"
+          defaultValue={keyToEdit.doorDescription} // FIXME: This needs to be statusNote
         />
       </div>
       <div>
