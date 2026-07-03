@@ -13,7 +13,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
   return (
     <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full">
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>ESTADO</p>
+        <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
           {STATUS.map((st) => (
             <label key={st} htmlFor={st} className="radio-label">
@@ -30,7 +30,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
         </span>
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>MAIS INFO.</p>
+        <p>Mais info.</p>
         <textarea
           id="justification"
           placeholder="Ex.: Chave no arranjo..."
@@ -40,10 +40,10 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
         />
       </div>
       <div>
-        <p>ARMáRIO</p>
+        <p>Armário</p>
       </div>
       <div>
-        <p>PORTA QUE ABRE</p>
+        <p>Porta que Abre</p>
       </div>
     </form>
   );
