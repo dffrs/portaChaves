@@ -2,6 +2,7 @@ import { FunctionComponent } from "react";
 import { Button, Card, Status, useDialog } from "../../components";
 import { db } from "../../../wailsjs/go/models.ts";
 import { Archive, Building2, MapPin, Pencil } from "lucide-react";
+import { Edit } from "./edit.tsx";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForKeysPage;
@@ -70,7 +71,7 @@ export const Summary: FunctionComponent<{
           onClick={() =>
             open({
               title: "A Editar " + row.keyName,
-              content: <p>test dialog</p>,
+              content: <Edit keyToEdit={row} />,
               icon: <Pencil />,
             })
           }
