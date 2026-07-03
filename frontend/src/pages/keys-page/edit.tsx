@@ -2,7 +2,7 @@ import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
-import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
+import { GetArchivesWithKeys, GetDoors } from "../../../wailsjs/go/main/App";
 
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
@@ -17,8 +17,13 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
     key: "getArchivesWithKeys",
   });
 
+  const doors = useQuery({
+    fn: GetDoors,
+    key: "getDoors",
+  });
+
   return (
-    <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full">
+    <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden">
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
@@ -53,12 +58,22 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
           defaultValue={keyToEdit.locker}
           items={archives.map(({ name, description }) => ({
             value: name,
-            label: description ? `${name}-${description}` : name,
+            label: description ? `${name}: ${description}` : name,
           }))}
         />
       </div>
-      <div>
+      <div className="d-flex flex-column g-sm y-start w-full">
         <p>Porta que Abre</p>
+        <Select
+          name="doors"
+          defaultValue={keyToEdit.keyName}
+          items={doors.map(({ doorName, doorDescription }) => ({
+            value: doorName,
+            label: doorDescription
+              ? `${doorName}: ${doorDescription}`
+              : doorName,
+          }))}
+        />
       </div>
     </form>
   );

@@ -51,3 +51,7 @@
 .cursor-not-allowed {
   cursor: var(--cursor-not-allowed);
 }
+
+.overflow-hidden {
+  overflow: hidden;
+}

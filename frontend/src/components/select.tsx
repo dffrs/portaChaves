@@ -111,6 +111,18 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     useImperativeHandle(ref, () => nativeRef.current as HTMLSelectElement);
 
+    useEffect(() => {
+      const list = listRef.current;
+      if (!list) return;
+
+      const selected = list.querySelector("[aria-selected='true']");
+      if (selected == null) return;
+
+      requestAnimationFrame(() =>
+        selected.scrollIntoView({ behavior: "smooth" }),
+      );
+    }, [open]);
+
     const syncNativeSelect = useCallback((nextValue: string) => {
       const native = nativeRef.current;
       if (!native || native.value === nextValue) return;
