@@ -49,7 +49,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           id="justification"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
-          className="w-full borr-md bor-base-dim p-sm"
+          className="w-full borr-md bor-base-dim p-sm base ink-base"
           defaultValue={keyToEdit.doorDescription} // FIXME: This needs to be statusNote
         />
       </div>
