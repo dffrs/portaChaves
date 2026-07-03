@@ -1,17 +1,19 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { Select, Status } from "../../components";
+import { Button, Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys, GetDoors } from "../../../wailsjs/go/main/App";
+import { Save } from "lucide-react";
 
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
 
 type Props = {
   keyToEdit: db.ResultForKeysPage;
+  onClose: () => void;
 };
 
-export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
+export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   const archives = useQuery({
     fn: GetArchivesWithKeys,
     key: "getArchivesWithKeys",
@@ -74,6 +76,21 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
               : doorName,
           }))}
         />
+      </div>
+      <div
+        className="d-flex y-center x-space-between g-sm w-full"
+        style={{
+          borderTop: "var(--color-base-dim) 1px solid",
+          paddingTop: "var(--spacing-sm)",
+        }}
+      >
+        <Button type="button" variant="secondary" onClick={onClose}>
+          <p>Cancelar</p>
+        </Button>
+        <Button variant="secondary" disabled>
+          <Save size={15} />
+          <p>Guardar</p>
+        </Button>
       </div>
     </form>
   );
