@@ -1,6 +1,8 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Status } from "../../components";
+import { useQuery } from "../../hooks";
+import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
@@ -10,6 +12,11 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
+  const archives = useQuery({
+    fn: GetArchivesWithKeys,
+    key: "getArchivesWithKeys",
+  });
+
   return (
     <form className="d-flex flex-column y-start g-md p-sm ink-muted w-full">
       <div className="d-flex flex-column g-sm y-start w-full">
@@ -39,8 +46,17 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit }) => {
           defaultValue={keyToEdit.doorDescription} // FIXME: This needs to be statusNote
         />
       </div>
-      <div>
+      <div className="d-flex flex-column g-sm y-start w-full">
         <p>Armário</p>
+        <select className="w-full" defaultValue={keyToEdit.locker}>
+          {archives.map(({ name, description }, i) => {
+            return (
+              <option key={i}>
+                {description ? name + "-" + description : name}
+              </option>
+            );
+          })}
+        </select>
       </div>
       <div>
         <p>Porta que Abre</p>
