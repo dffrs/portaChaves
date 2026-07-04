@@ -63,6 +63,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
 
   return (
     <form
+      id="edit-form"
       ref={useCallback((el: HTMLFormElement) => {
         if (el == null) return;
 
@@ -94,6 +95,8 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
         <p>Mais info.</p>
         <textarea
           id="justification"
+          name="justification"
+          form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
           className="w-full borr-md bor-base-dim p-sm base ink-base"
