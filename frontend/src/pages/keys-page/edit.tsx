@@ -1,4 +1,4 @@
-import { FunctionComponent } from "react";
+import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
 import { useIsFormDirty, useQuery } from "../../hooks";
@@ -26,10 +26,21 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     key: "getDoors",
   });
 
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback((ev) => {
+    ev.preventDefault();
+
+    const form = ev.currentTarget;
+
+    const values = Object.fromEntries(new FormData(form));
+
+    console.log("here", values);
+  }, []);
+
   return (
     <form
       ref={formRef}
       id="edit-form"
+      onSubmit={onSubmit}
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
       <div className="d-flex flex-column g-sm y-start w-full">
