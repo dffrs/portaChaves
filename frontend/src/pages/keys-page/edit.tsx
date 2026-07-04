@@ -63,8 +63,8 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Mais info.</p>
         <textarea
-          id="justification"
-          name="justification"
+          id="statusNote"
+          name="statusNote"
           form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
@@ -86,7 +86,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Porta que Abre</p>
         <Select
-          name="doors"
+          name="door"
           defaultValue={String(keyToEdit.doorID)}
           items={doors.map(({ doorID, doorName, doorDescription }) => ({
             value: String(doorID),
