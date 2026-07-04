@@ -8,6 +8,13 @@ import { Save } from "lucide-react";
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
 
+const EDIT_PAYLOAD = {
+  DOOR_ID: "doorID",
+  LOCKER_ID: "lockerID",
+  STATUS_NAME: "statusName",
+  STATUS_NOTE: "statusNote",
+} as const;
+
 type Props = {
   keyToEdit: db.ResultForKeysPage;
   onClose: () => void;
@@ -50,7 +57,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
             <label key={st} htmlFor={st} className="radio-label">
               <input
                 type="radio"
-                name="status"
+                name={EDIT_PAYLOAD.STATUS_NAME}
                 id={st}
                 value={st}
                 defaultChecked={keyToEdit.status === st}
@@ -64,7 +71,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
         <p>Mais info.</p>
         <textarea
           id="statusNote"
-          name="statusNote"
+          name={EDIT_PAYLOAD.STATUS_NOTE}
           form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
@@ -75,7 +82,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Armário</p>
         <Select
-          name="locker"
+          name={EDIT_PAYLOAD.LOCKER_ID}
           defaultValue={String(keyToEdit.lockerID)}
           items={archives.map(({ id, name, description }) => ({
             value: String(id),
@@ -86,7 +93,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Porta que Abre</p>
         <Select
-          name="door"
+          name={EDIT_PAYLOAD.DOOR_ID}
           defaultValue={String(keyToEdit.doorID)}
           items={doors.map(({ doorID, doorName, doorDescription }) => ({
             value: String(doorID),
