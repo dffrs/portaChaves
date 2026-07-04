@@ -22,6 +22,7 @@ type SimpleKey struct {
 }
 
 type LockerKey struct {
+	ID          int         `json:"id"`
 	Name        string      `json:"name"`
 	Description string      `json:"description"`
 	Keys        []SimpleKey `json:"keys"`
@@ -179,6 +180,7 @@ func (d *Database) GetNumberOfLockers() (int, error) {
 func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 	query := `
 	SELECT 
+		locker.id,
 		locker.name, 
 		locker.description,
 		key.name, 
@@ -200,16 +202,17 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 	lockerMap := make(map[string]*LockerKey)
 
 	for rows.Next() {
+		var lockerID int
 		var lockerName, keyName, statusName string
 		var lockerDesc, keyDesc, keyStatusNote sql.NullString
 
-		if err := rows.Scan(&lockerName, &lockerDesc, &keyName, &keyDesc, &statusName, &keyStatusNote); err != nil {
+		if err := rows.Scan(&lockerID, &lockerName, &lockerDesc, &keyName, &keyDesc, &statusName, &keyStatusNote); err != nil {
 			return nil, err
 		}
 
 		lk, ok := lockerMap[lockerName]
 		if !ok {
-			lk = &LockerKey{Name: lockerName, Description: lockerDesc.String}
+			lk = &LockerKey{ID: lockerID, Name: lockerName, Description: lockerDesc.String}
 			lockerMap[lockerName] = lk
 		}
 

@@ -77,8 +77,8 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
         <Select
           name="locker"
           defaultValue={keyToEdit.locker}
-          items={archives.map(({ name, description }) => ({
-            value: name,
+          items={archives.map(({ id, name, description }) => ({
+            value: String(id),
             label: description ? `${name}: ${description}` : name,
           }))}
         />

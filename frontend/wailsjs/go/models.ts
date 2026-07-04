@@ -19,6 +19,7 @@ export namespace db {
 	    }
 	}
 	export class LockerKey {
+	    id: number;
 	    name: string;
 	    description: string;
 	    keys: SimpleKey[];
@@ -29,6 +30,7 @@ export namespace db {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
 	        this.name = source["name"];
 	        this.description = source["description"];
 	        this.keys = this.convertValues(source["keys"], SimpleKey);
