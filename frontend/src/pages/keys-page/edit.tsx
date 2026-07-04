@@ -1,5 +1,6 @@
 import {
   FunctionComponent,
+  useCallback,
   useRef,
   useState,
   useSyncExternalStore,
@@ -9,6 +10,7 @@ import { Button, Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys, GetDoors } from "../../../wailsjs/go/main/App";
 import { Save } from "lucide-react";
+import { deepEqual } from "../../util";
 
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
@@ -20,6 +22,10 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   const formRef = useRef<HTMLFormElement>(null);
+  const defaultValues = useRef<{ [k: string]: FormDataEntryValue } | null>(
+    null,
+  );
+
   const [isDirty, setIsDirty] = useState(() => false);
 
   const archives = useQuery({
@@ -33,14 +39,19 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   });
 
   useSyncExternalStore(
-    (sb) => {
+    () => {
       const form = formRef.current;
       if (!form) return () => null;
 
-      const comp = () => setIsDirty(true);
+      const comp = (e: Event) => {
+        const formData = new FormData(e.currentTarget as HTMLFormElement);
+        const currentValues = Object.fromEntries(formData);
+        const oldValues = defaultValues.current;
 
-      formRef.current?.addEventListener("input", comp);
-      sb();
+        setIsDirty(!deepEqual(currentValues, oldValues));
+      };
+
+      form.addEventListener("input", comp);
 
       return () => {
         form.removeEventListener("input", comp);
@@ -52,7 +63,14 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
 
   return (
     <form
-      ref={formRef}
+      ref={useCallback((el: HTMLFormElement) => {
+        if (el == null) return;
+
+        formRef.current = el;
+
+        if (defaultValues.current === null)
+          defaultValues.current = Object.fromEntries(new FormData(el));
+      }, [])}
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
       <div className="d-flex flex-column g-sm y-start w-full">
