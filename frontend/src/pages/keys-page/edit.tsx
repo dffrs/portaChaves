@@ -47,7 +47,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       const doorID = Number(values[EDIT_PAYLOAD.DOOR_ID]);
       const lockerID = Number(values[EDIT_PAYLOAD.LOCKER_ID]);
       const statusName = String(values[EDIT_PAYLOAD.STATUS_NAME]);
-      const statusNote = String(values[EDIT_PAYLOAD.STATUS_NOTE]); // TODO: should send NULL if it's empty
+      const statusNote = String(values[EDIT_PAYLOAD.STATUS_NOTE]);
 
       EditKey(doorID, lockerID, statusName, statusNote).then(
         () => (invalidateKey("getKeys"), onClose()),
