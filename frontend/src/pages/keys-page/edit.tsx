@@ -1,9 +1,9 @@
 import {
   FunctionComponent,
   useCallback,
+  useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
@@ -38,28 +38,22 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     key: "getDoors",
   });
 
-  useSyncExternalStore(
-    () => {
-      const form = formRef.current;
-      if (!form) return () => null;
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
 
-      const comp = (e: Event) => {
-        const formData = new FormData(e.currentTarget as HTMLFormElement);
-        const currentValues = Object.fromEntries(formData);
-        const oldValues = defaultValues.current;
+    const checkDirty = () => {
+      const currentValues = Object.fromEntries(new FormData(form));
+      setIsDirty(!deepEqual(currentValues, defaultValues.current));
+    };
 
-        setIsDirty(!deepEqual(currentValues, oldValues));
-      };
-
-      form.addEventListener("input", comp);
-
-      return () => {
-        form.removeEventListener("input", comp);
-      };
-    },
-    () => false,
-    () => false,
-  );
+    form.addEventListener("input", checkDirty);
+    form.addEventListener("change", checkDirty);
+    return () => {
+      form.removeEventListener("input", checkDirty);
+      form.removeEventListener("change", checkDirty);
+    };
+  }, []);
 
   return (
     <form
