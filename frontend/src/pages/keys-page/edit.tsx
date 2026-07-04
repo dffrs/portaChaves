@@ -1,10 +1,4 @@
-import {
-  FunctionComponent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { FunctionComponent, useEffect, useRef, useState } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
 import { useQuery } from "../../hooks";
@@ -22,9 +16,6 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   const formRef = useRef<HTMLFormElement>(null);
-  const defaultValues = useRef<{ [k: string]: FormDataEntryValue } | null>(
-    null,
-  );
 
   const [isDirty, setIsDirty] = useState(() => false);
 
@@ -42,9 +33,11 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     const form = formRef.current;
     if (!form) return;
 
+    const defaults = Object.fromEntries(new FormData(form));
+
     const checkDirty = () => {
       const currentValues = Object.fromEntries(new FormData(form));
-      setIsDirty(!deepEqual(currentValues, defaultValues.current));
+      setIsDirty(!deepEqual(currentValues, defaults));
     };
 
     form.addEventListener("input", checkDirty);
@@ -57,15 +50,8 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
 
   return (
     <form
+      ref={formRef}
       id="edit-form"
-      ref={useCallback((el: HTMLFormElement) => {
-        if (el == null) return;
-
-        formRef.current = el;
-
-        if (defaultValues.current === null)
-          defaultValues.current = Object.fromEntries(new FormData(el));
-      }, [])}
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
       <div className="d-flex flex-column g-sm y-start w-full">
