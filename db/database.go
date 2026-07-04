@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -402,6 +403,27 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 	return keys, nil
 }
 
-func (d *Database) EditKey(doorIDk, lockerID int, statusName, statusNote string) error {
+func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
+	var statusID int
+	err := d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	if err != nil {
+		return fmt.Errorf("status not found: %w", err)
+	}
+
+	query := `
+	UPDATE key
+	SET 
+		door_id = ?,
+		locker_id = ?,
+		status_id = ?,
+		status_note = ?
+	WHERE
+		id = ?;
+	`
+
+	if _, err := d.DB.Exec(query, doorID, lockerID, statusID, statusNote, keyID); err != nil {
+		return fmt.Errorf("failed to update key: %w", err)
+	}
+
 	return nil
 }

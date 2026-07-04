@@ -87,6 +87,6 @@ func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeysForDoor(doorID)
 }
 
-func (a *App) EditKey(doorID, lockerID int, statusName, statusNote string) error {
-	return a.DB.EditKey(doorID, lockerID, statusName, statusNote)
+func (a *App) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
+	return a.DB.EditKey(keyID, doorID, lockerID, statusName, statusNote)
 }
