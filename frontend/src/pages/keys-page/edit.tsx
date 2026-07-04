@@ -68,7 +68,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
-          className="w-full borr-md bor-base-dim p-sm base ink-base"
+          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
           defaultValue={keyToEdit.keyStatusNote}
         />
       </div>
@@ -103,10 +103,15 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           paddingTop: "var(--spacing-sm)",
         }}
       >
-        <Button type="button" variant="secondary" onClick={onClose}>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onClose}
+          className="font-md"
+        >
           <p>Cancelar</p>
         </Button>
-        <Button variant="secondary" disabled={!isDirty}>
+        <Button variant="secondary" disabled={!isDirty} className="font-md">
           <Save size={15} />
           <p>Guardar</p>
         </Button>
