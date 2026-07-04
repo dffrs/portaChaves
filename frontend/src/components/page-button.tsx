@@ -49,7 +49,12 @@ const PageButtonContent = ({
 }: Omit<PageButtonProps, "queryKey" | "fn"> & {
   quantity: React.ReactNode;
 }) => (
-  <Button id={id} className="w-full" onClick={onClick} variant={variant}>
+  <Button
+    id={id}
+    className="w-full font-md"
+    onClick={onClick}
+    variant={variant}
+  >
     <span className="d-flex y-center g-md">
       <Icon className="ink-muted borr-md" />
       <p>{name}</p>
