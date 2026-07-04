@@ -401,3 +401,7 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 
 	return keys, nil
 }
+
+func (d *Database) EditKey(doorIDk, lockerID int, statusName, statusNote string) error {
+	return nil
+}

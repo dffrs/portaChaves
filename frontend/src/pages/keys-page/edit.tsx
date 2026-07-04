@@ -1,8 +1,12 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
-import { useIsFormDirty, useQuery } from "../../hooks";
-import { GetArchivesWithKeys, GetDoors } from "../../../wailsjs/go/main/App";
+import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
+import {
+  GetArchivesWithKeys,
+  GetDoors,
+  EditKey,
+} from "../../../wailsjs/go/main/App";
 import { Save } from "lucide-react";
 
 // TODO: create a const for this
@@ -33,15 +37,24 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     key: "getDoors",
   });
 
-  const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback((ev) => {
-    ev.preventDefault();
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
+    (ev) => {
+      ev.preventDefault();
 
-    const form = ev.currentTarget;
+      const form = ev.currentTarget;
+      const values = Object.fromEntries(new FormData(form));
 
-    const values = Object.fromEntries(new FormData(form));
+      const doorID = Number(values[EDIT_PAYLOAD.DOOR_ID]);
+      const lockerID = Number(values[EDIT_PAYLOAD.LOCKER_ID]);
+      const statusName = String(values[EDIT_PAYLOAD.STATUS_NAME]);
+      const statusNote = String(values[EDIT_PAYLOAD.STATUS_NOTE]); // TODO: should send NULL if it's empty
 
-    console.log("here", values);
-  }, []);
+      EditKey(doorID, lockerID, statusName, statusNote).then(
+        () => (invalidateKey("getKeys"), onClose()),
+      );
+    },
+    [onClose],
+  );
 
   return (
     <form
