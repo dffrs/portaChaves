@@ -41,18 +41,20 @@ const createQueryCacheSystem = <K extends string>() => {
     return use(cache[key] as Promise<T>);
   };
 
-  const invalidateKey = (key: K) => {
-    const fn = fetchers[key];
-    if (!fn) {
-      return;
-    }
+  const invalidateKey = (...keys: K[]) => {
+    keys.forEach((key) => {
+      const fn = fetchers[key];
+      if (!fn) {
+        return;
+      }
 
-    cache[key] = fn();
-    versions[key] = (versions[key] ?? 0) + 1;
+      cache[key] = fn();
+      versions[key] = (versions[key] ?? 0) + 1;
 
-    for (const reactListener of listeners[key] ?? []) {
-      reactListener();
-    }
+      for (const reactListener of listeners[key] ?? []) {
+        reactListener();
+      }
+    });
   };
 
   return {

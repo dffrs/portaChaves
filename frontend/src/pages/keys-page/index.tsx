@@ -12,7 +12,7 @@ export const KeysPage: FunctionComponent<{
   filter: string | undefined;
   setRowsMetaData: (arg: RowsMetaData) => void;
 }> = ({ filter, setRowsMetaData }) => {
-  const { open } = usePopover();
+  const { open, close } = usePopover();
 
   const rows = useQuery({ fn: GetKeys, key: "getKeys" });
 
@@ -47,7 +47,7 @@ export const KeysPage: FunctionComponent<{
           open({
             title: String(row.keyName),
             icon: <Key />,
-            content: <Summary row={row} />,
+            content: <Summary row={row} onPopoverClose={close} />,
           })
         }
       />

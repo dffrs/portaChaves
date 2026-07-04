@@ -6,8 +6,14 @@ import { Edit } from "./edit.tsx";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForKeysPage;
-}> = ({ row }) => {
-  const { open, close } = useDialog();
+  onPopoverClose: () => void;
+}> = ({ row, onPopoverClose }) => {
+  const { open, close: onDialogClose } = useDialog();
+
+  const onClose = () => {
+    onDialogClose();
+    onPopoverClose();
+  };
 
   return (
     <div className="d-flex flex-column x-space-between h-full">
@@ -71,7 +77,7 @@ export const Summary: FunctionComponent<{
           onClick={() =>
             open({
               title: "A Editar " + row.keyName,
-              content: <Edit keyToEdit={row} onClose={close} />,
+              content: <Edit keyToEdit={row} onClose={onClose} />,
               icon: <Pencil />,
             })
           }

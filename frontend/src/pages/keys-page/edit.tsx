@@ -51,7 +51,15 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       const statusNote = String(values[EDIT_PAYLOAD.STATUS_NOTE]);
 
       EditKey(keyID, doorID, lockerID, statusName, statusNote).then(
-        () => (invalidateKey("getKeys"), onClose()),
+        () => (
+          invalidateKey(
+            "getKeys",
+            "getDoors",
+            "getArchivesWithKeys",
+            "getKeysSummary",
+          ),
+          onClose()
+        ),
       );
     },
     [onClose, keyToEdit],
