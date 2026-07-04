@@ -1,10 +1,9 @@
-import { FunctionComponent, useEffect, useRef, useState } from "react";
+import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
-import { useQuery } from "../../hooks";
+import { useIsFormDirty, useQuery } from "../../hooks";
 import { GetArchivesWithKeys, GetDoors } from "../../../wailsjs/go/main/App";
 import { Save } from "lucide-react";
-import { deepEqual } from "../../util";
 
 // TODO: create a const for this
 const STATUS = ["success", "warning", "error"] as const;
@@ -15,9 +14,7 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
-  const formRef = useRef<HTMLFormElement>(null);
-
-  const [isDirty, setIsDirty] = useState(() => false);
+  const [formRef, isDirty] = useIsFormDirty();
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -28,25 +25,6 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
     fn: GetDoors,
     key: "getDoors",
   });
-
-  useEffect(() => {
-    const form = formRef.current;
-    if (!form) return;
-
-    const defaults = Object.fromEntries(new FormData(form));
-
-    const checkDirty = () => {
-      const currentValues = Object.fromEntries(new FormData(form));
-      setIsDirty(!deepEqual(currentValues, defaults));
-    };
-
-    form.addEventListener("input", checkDirty);
-    form.addEventListener("change", checkDirty);
-    return () => {
-      form.removeEventListener("input", checkDirty);
-      form.removeEventListener("change", checkDirty);
-    };
-  }, []);
 
   return (
     <form
