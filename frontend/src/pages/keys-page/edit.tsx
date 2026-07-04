@@ -69,14 +69,14 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
           className="w-full borr-md bor-base-dim p-sm base ink-base"
-          defaultValue={keyToEdit.doorDescription} // FIXME: This needs to be statusNote
+          defaultValue={keyToEdit.keyStatusNote}
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Armário</p>
         <Select
           name="locker"
-          defaultValue={keyToEdit.locker}
+          defaultValue={String(keyToEdit.lockerID)}
           items={archives.map(({ id, name, description }) => ({
             value: String(id),
             label: description ? `${name}: ${description}` : name,
@@ -87,9 +87,9 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
         <p>Porta que Abre</p>
         <Select
           name="doors"
-          defaultValue={keyToEdit.keyName}
-          items={doors.map(({ doorName, doorDescription }) => ({
-            value: doorName,
+          defaultValue={String(keyToEdit.doorID)}
+          items={doors.map(({ doorID, doorName, doorDescription }) => ({
+            value: String(doorID),
             label: doorDescription
               ? `${doorName}: ${doorDescription}`
               : doorName,

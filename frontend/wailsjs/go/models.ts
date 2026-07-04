@@ -77,12 +77,19 @@ export namespace db {
 	    }
 	}
 	export class ResultForKeysPage {
+	    keyID: number;
 	    keyName: string;
+	    keyStatusNote: string;
+	    doorID: number;
 	    doorDescription: string;
+	    floorID: number;
 	    floorName: string;
+	    zoneID: number;
 	    zoneName: string;
+	    lockerID: number;
 	    locker: string;
 	    quantity: number;
+	    statusID: number;
 	    status: string;
 	
 	    static createFrom(source: any = {}) {
@@ -91,12 +98,19 @@ export namespace db {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.keyID = source["keyID"];
 	        this.keyName = source["keyName"];
+	        this.keyStatusNote = source["keyStatusNote"];
+	        this.doorID = source["doorID"];
 	        this.doorDescription = source["doorDescription"];
+	        this.floorID = source["floorID"];
 	        this.floorName = source["floorName"];
+	        this.zoneID = source["zoneID"];
 	        this.zoneName = source["zoneName"];
+	        this.lockerID = source["lockerID"];
 	        this.locker = source["locker"];
 	        this.quantity = source["quantity"];
+	        this.statusID = source["statusID"];
 	        this.status = source["status"];
 	    }
 	}

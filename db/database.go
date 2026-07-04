@@ -29,12 +29,19 @@ type LockerKey struct {
 }
 
 type ResultForKeysPage struct {
+	KeyID           int    `json:"keyID"`
 	KeyName         string `json:"keyName"`
+	KeyStatusNote   string `json:"keyStatusNote"`
+	DoorID          int    `json:"doorID"`
 	DoorDescription string `json:"doorDescription"`
+	FloorID         int    `json:"floorID"`
 	FloorName       string `json:"floorName"`
+	ZoneID          int    `json:"zoneID"`
 	ZoneName        string `json:"zoneName"`
+	LockerID        int    `json:"lockerID"`
 	LockerName      string `json:"locker"`
 	KeyQuantity     int    `json:"quantity"`
+	StatusID        int    `json:"statusID"`
 	StatusName      string `json:"status"`
 }
 
@@ -271,7 +278,7 @@ func (d *Database) GetKeysSummary() (map[string]int, error) {
 func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 	query := `
 	SELECT 
-		k.name, d.description, f.name, z.name, l.name, k.quantity, s.name
+		k.id, k.name, k.status_note, d.id, d.description, f.id, f.name, z.id, z.name, l.id, l.name, k.quantity, s.id, s.name
 	FROM 
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
@@ -293,13 +300,14 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 
 	for rows.Next() {
 		var keyName, doorDescription, floorName, zoneName, lockerName, statusName string
-		var keyQuantity int
+		var keyID, doorID, floorID, zoneID, lockerID, statusID, keyQuantity int
+		var statusNote sql.NullString
 
-		if err := rows.Scan(&keyName, &doorDescription, &floorName, &zoneName, &lockerName, &keyQuantity, &statusName); err != nil {
+		if err := rows.Scan(&keyID, &keyName, &statusNote, &doorID, &doorDescription, &floorID, &floorName, &zoneID, &zoneName, &lockerID, &lockerName, &keyQuantity, &statusID, &statusName); err != nil {
 			return nil, err
 		}
 
-		results = append(results, ResultForKeysPage{KeyName: keyName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
+		results = append(results, ResultForKeysPage{KeyID: keyID, KeyName: keyName, KeyStatusNote: statusNote.String, DoorID: doorID, DoorDescription: doorDescription, FloorID: floorID, FloorName: floorName, ZoneID: zoneID, ZoneName: zoneName, LockerID: lockerID, LockerName: lockerName, KeyQuantity: keyQuantity, StatusID: statusID, StatusName: statusName})
 	}
 
 	if err := rows.Err(); err != nil {
@@ -354,7 +362,7 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 	query := `
 	SELECT 
-		k.name, d.description, f.name, z.name, l.name, COALESCE(SUM(k.quantity), 0), s.name
+		k.id, k.name, k.status_note, d.id, d.description, f.id, f.name, z.id, z.name, l.id, l.name, COALESCE(SUM(k.quantity), 0), s.id, s.name
 	FROM 
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
@@ -364,7 +372,7 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 	INNER JOIN locker as l ON l.id = k.locker_id
 	INNER JOIN status as s ON s.id = k.status_id
 	WHERE d.id = ?
-  GROUP BY d.id, l.name, d.name, d.description, f.name, z.name
+  GROUP BY k.id, d.id, l.id, s.id, f.id, z.id
 	ORDER BY 
 		k.name;
 	`
@@ -377,13 +385,14 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 
 	for rows.Next() {
 		var keyName, doorDescription, floorName, zoneName, lockerName, statusName string
-		var keyQuantity int
+		var keyID, doorID, floorID, zoneID, lockerID, statusID, keyQuantity int
+		var statusNote sql.NullString
 
-		if err := rows.Scan(&keyName, &doorDescription, &floorName, &zoneName, &lockerName, &keyQuantity, &statusName); err != nil {
+		if err := rows.Scan(&keyID, &keyName, &statusNote, &doorID, &doorDescription, &floorID, &floorName, &zoneID, &zoneName, &lockerID, &lockerName, &keyQuantity, &statusID, &statusName); err != nil {
 			return nil, err
 		}
 
-		keys = append(keys, ResultForKeysPage{KeyName: keyName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, LockerName: lockerName, KeyQuantity: keyQuantity, StatusName: statusName})
+		keys = append(keys, ResultForKeysPage{KeyID: keyID, KeyName: keyName, KeyStatusNote: statusNote.String, DoorID: doorID, DoorDescription: doorDescription, FloorID: floorID, FloorName: floorName, ZoneID: zoneID, ZoneName: zoneName, LockerID: lockerID, LockerName: lockerName, KeyQuantity: keyQuantity, StatusID: statusID, StatusName: statusName})
 	}
 
 	if err := rows.Err(); err != nil {
