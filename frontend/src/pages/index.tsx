@@ -70,7 +70,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
           ref={ref}
           type="search"
           placeholder="Pesquisar..."
-          className="p-sm borr-md bor-sm bor-base-dim base ink-muted"
+          className="p-sm borr-md bor-sm bor-base-dim base ink-muted font-md"
           onChange={({ currentTarget: { value } }) => setFilter(value)}
         />
       </Nav>
