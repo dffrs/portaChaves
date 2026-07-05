@@ -1,8 +1,8 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { GetFloors, GetZones } from "../../../wailsjs/go/main/App.js";
+import { GetFloors, EditDoor } from "../../../wailsjs/go/main/App.js";
 import { Button, Select } from "../../components";
-import { useIsFormDirty, useQuery } from "../../hooks";
+import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
@@ -20,26 +20,21 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
-  const zones = useQuery({ fn: GetZones, key: "getZones" });
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
       ev.preventDefault();
 
-      // const form = ev.currentTarget;
-      // const values = Object.fromEntries(new FormData(form));
-      //
-      // const doorID = doorToEdit.doorID;
-      // const doorDescription = String(values[EDIT_PAYLOAD.DOOR_DESCRIPTION]);
-      // const floor = String(values[EDIT_PAYLOAD.FLOOR]);
-      // const zone = String(values[EDIT_PAYLOAD.ZONE]);
-      //
-      // EditDoor(doorID, doorDescription, floor, zone).then(
-      //   () => (
-      //     invalidateKey("getDoors"),
-      //     onClose()
-      //   ),
-      // );
+      const form = ev.currentTarget;
+      const values = Object.fromEntries(new FormData(form));
+
+      const doorID = doorToEdit.doorID;
+      const doorDescription = String(values[EDIT_PAYLOAD.DOOR_DESCRIPTION]);
+      const floorID = Number(values[EDIT_PAYLOAD.FLOOR]);
+
+      EditDoor(doorID, doorDescription, floorID).then(
+        () => (invalidateKey("getDoors"), onClose()),
+      );
     },
     [onClose, doorToEdit],
   );
@@ -72,18 +67,6 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,
-          }))}
-        />
-      </div>
-      <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Zona</p>
-        <Select
-          name={EDIT_PAYLOAD.ZONE}
-          className="w-full"
-          defaultValue={String(doorToEdit.zoneID)}
-          items={zones.map(({ zoneID, zoneName }) => ({
-            value: String(zoneID),
-            label: zoneName,
           }))}
         />
       </div>

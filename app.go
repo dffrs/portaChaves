@@ -87,9 +87,9 @@ func (a *App) GetFloors() ([]db.Floor, error) {
 	return a.DB.GetFloors()
 }
 
-func (a *App) GetZones() ([]db.Zone, error) {
-	return a.DB.GetZones()
-}
+// func (a *App) GetZones() ([]db.Zone, error) {
+// 	return a.DB.GetZones()
+// }
 
 func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeysForDoor(doorID)
@@ -97,4 +97,8 @@ func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 
 func (a *App) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
 	return a.DB.EditKey(keyID, doorID, lockerID, statusName, statusNote)
+}
+
+func (a *App) EditDoor(doorID int, doorDescription string, floorID int) error {
+	return a.DB.EditDoor(doorID, doorDescription, floorID)
 }
