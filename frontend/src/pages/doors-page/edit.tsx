@@ -1,0 +1,104 @@
+import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import { db } from "../../../wailsjs/go/models";
+import { Button } from "../../components";
+import { useIsFormDirty } from "../../hooks";
+import { Save } from "lucide-react";
+
+const EDIT_PAYLOAD = {
+  DOOR_DESCRIPTION: "doorDescription",
+  FLOOR: "floorName",
+  ZONE: "zoneName",
+} as const;
+
+type Props = {
+  doorToEdit: db.ResultForDoorsPage;
+  onClose: () => void;
+};
+
+export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
+  const [formRef, isDirty] = useIsFormDirty();
+
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
+    (ev) => {
+      ev.preventDefault();
+
+      // const form = ev.currentTarget;
+      // const values = Object.fromEntries(new FormData(form));
+      //
+      // const doorID = doorToEdit.doorID;
+      // const doorDescription = String(values[EDIT_PAYLOAD.DOOR_DESCRIPTION]);
+      // const floor = String(values[EDIT_PAYLOAD.FLOOR]);
+      // const zone = String(values[EDIT_PAYLOAD.ZONE]);
+      //
+      // EditDoor(doorID, doorDescription, floor, zone).then(
+      //   () => (
+      //     invalidateKey("getDoors"),
+      //     onClose()
+      //   ),
+      // );
+    },
+    [onClose, doorToEdit],
+  );
+
+  return (
+    <form
+      ref={formRef}
+      id="edit-door-form"
+      onSubmit={onSubmit}
+      className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
+    >
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Descrição</p>
+        <textarea
+          id="doorDescription"
+          name={EDIT_PAYLOAD.DOOR_DESCRIPTION}
+          form="edit-door-form"
+          placeholder="Ex.: Porta principal..."
+          style={{ resize: "none", height: "8ch" }}
+          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+          defaultValue={doorToEdit.doorDescription}
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Piso</p>
+        <input
+          type="text"
+          id="floor"
+          name={EDIT_PAYLOAD.FLOOR}
+          defaultValue={doorToEdit.floor}
+          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Zona</p>
+        <input
+          type="text"
+          id="zone"
+          name={EDIT_PAYLOAD.ZONE}
+          defaultValue={doorToEdit.zone}
+          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+        />
+      </div>
+      <div
+        className="d-flex y-center x-space-between g-sm w-full"
+        style={{
+          borderTop: "var(--color-base-dim) 1px solid",
+          paddingTop: "var(--spacing-sm)",
+        }}
+      >
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onClose}
+          className="font-md"
+        >
+          <p>Cancelar</p>
+        </Button>
+        <Button variant="secondary" disabled={!isDirty} className="font-md">
+          <Save size={15} />
+          <p>Guardar</p>
+        </Button>
+      </div>
+    </form>
+  );
+};
