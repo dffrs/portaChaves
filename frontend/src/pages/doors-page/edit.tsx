@@ -1,7 +1,8 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { Button } from "../../components";
-import { useIsFormDirty } from "../../hooks";
+import { GetFloors } from "../../../wailsjs/go/main/App.js";
+import { Button, Select } from "../../components";
+import { useIsFormDirty, useQuery } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
@@ -17,6 +18,8 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
+
+  const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -61,12 +64,14 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Piso</p>
-        <input
-          type="text"
-          id="floor"
+        <Select
           name={EDIT_PAYLOAD.FLOOR}
-          defaultValue={doorToEdit.floor}
-          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+          className="w-full"
+          defaultValue={doorToEdit.floor} // FIXME: this needs to be floorID
+          items={floors.map(({ floorID, floorName }) => ({
+            value: String(floorID),
+            label: floorName,
+          }))}
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">

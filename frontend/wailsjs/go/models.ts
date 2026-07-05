@@ -1,5 +1,19 @@
 export namespace db {
 	
+	export class Floor {
+	    floorID: number;
+	    floorName: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Floor(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.floorID = source["floorID"];
+	        this.floorName = source["floorName"];
+	    }
+	}
 	export class SimpleKey {
 	    name: string;
 	    description: string;

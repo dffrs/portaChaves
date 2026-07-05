@@ -55,6 +55,11 @@ type ResultForDoorsPage struct {
 	KeyQuantity     int    `json:"keyQuantity"`
 }
 
+type Floor struct {
+	FloorID   int    `json:"floorID"`
+	FloorName string `json:"floorName"`
+}
+
 func New(dbPath string) (*Database, error) {
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -358,6 +363,38 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 	}
 
 	return results, nil
+}
+
+func (d *Database) GetFloors() ([]Floor, error) {
+	query := `
+	SELECT 
+		f.id, f.name
+	FROM 
+		floor as f;
+	`
+
+	var result []Floor
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+
+	for rows.Next() {
+		var floorID int
+		var floorName string
+
+		if err := rows.Scan(&floorID, &floorName); err != nil {
+			return nil, err
+		}
+
+		result = append(result, Floor{FloorID: floorID, FloorName: floorName})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return result, nil
 }
 
 func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {

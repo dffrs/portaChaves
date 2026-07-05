@@ -14,6 +14,10 @@ export function GetDoors() {
   return window['go']['main']['App']['GetDoors']();
 }
 
+export function GetFloors() {
+  return window['go']['main']['App']['GetFloors']();
+}
+
 export function GetKeys() {
   return window['go']['main']['App']['GetKeys']();
 }

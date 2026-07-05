@@ -83,6 +83,10 @@ func (a *App) GetDoors() ([]db.ResultForDoorsPage, error) {
 	return a.DB.GetDoors()
 }
 
+func (a *App) GetFloors() ([]db.Floor, error) {
+	return a.DB.GetFloors()
+}
+
 func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeysForDoor(doorID)
 }

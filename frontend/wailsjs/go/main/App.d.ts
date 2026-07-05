@@ -8,6 +8,8 @@ export function GetArchivesWithKeys():Promise<Array<db.LockerKey>>;
 
 export function GetDoors():Promise<Array<db.ResultForDoorsPage>>;
 
+export function GetFloors():Promise<Array<db.Floor>>;
+
 export function GetKeys():Promise<Array<db.ResultForKeysPage>>;
 
 export function GetKeysForDoor(arg1:number):Promise<Array<db.ResultForKeysPage>>;
