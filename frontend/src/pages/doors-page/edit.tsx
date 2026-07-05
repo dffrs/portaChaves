@@ -68,7 +68,7 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
         <Select
           name={EDIT_PAYLOAD.FLOOR}
           className="w-full"
-          defaultValue={doorToEdit.floor} // FIXME: this needs to be floorID
+          defaultValue={String(doorToEdit.floorID)}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,
@@ -77,11 +77,10 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Zona</p>
-
         <Select
           name={EDIT_PAYLOAD.ZONE}
           className="w-full"
-          defaultValue={doorToEdit.zone} // FIXME: this needs to be zoneID
+          defaultValue={String(doorToEdit.zoneID)}
           items={zones.map(({ zoneID, zoneName }) => ({
             value: String(zoneID),
             label: zoneName,

@@ -50,7 +50,9 @@ type ResultForDoorsPage struct {
 	DoorID          int    `json:"doorID"`
 	DoorName        string `json:"doorName"`
 	DoorDescription string `json:"doorDescription"`
+	FloorID         int    `json:"floorID"`
 	FloorName       string `json:"floor"`
+	ZoneID          int    `json:"zoneID"`
 	ZoneName        string `json:"zone"`
 	KeyQuantity     int    `json:"keyQuantity"`
 }
@@ -334,7 +336,9 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 		d.id,
     d.name,
     d.description,
+    f.id,
     f.name AS floor_name,
+    z.id,
     z.name AS zone_name,
     COALESCE(SUM(k.quantity), 0) AS total_keys
   FROM door d
@@ -342,7 +346,7 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
   INNER JOIN floor_zone fz ON fz.floor_id = f.id
   INNER JOIN zone z        ON fz.zone_id = z.id
   LEFT JOIN key k          ON k.door_id = d.id
-  GROUP BY d.id, d.name, d.description, f.name, z.name
+  GROUP BY d.id, d.name, d.description, f.id, f.name, z.id, z.name
   ORDER BY d.name;
 	`
 
@@ -354,13 +358,13 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
 
 	for rows.Next() {
 		var doorName, doorDescription, floorName, zoneName string
-		var doorID, keyQuantity int
+		var doorID, floorID, zoneID, keyQuantity int
 
-		if err := rows.Scan(&doorID, &doorName, &doorDescription, &floorName, &zoneName, &keyQuantity); err != nil {
+		if err := rows.Scan(&doorID, &doorName, &doorDescription, &floorID, &floorName, &zoneID, &zoneName, &keyQuantity); err != nil {
 			return nil, err
 		}
 
-		results = append(results, ResultForDoorsPage{DoorID: doorID, DoorName: doorName, DoorDescription: doorDescription, FloorName: floorName, ZoneName: zoneName, KeyQuantity: keyQuantity})
+		results = append(results, ResultForDoorsPage{DoorID: doorID, DoorName: doorName, DoorDescription: doorDescription, FloorID: floorID, FloorName: floorName, ZoneID: zoneID, ZoneName: zoneName, KeyQuantity: keyQuantity})
 	}
 
 	if err := rows.Err(); err != nil {

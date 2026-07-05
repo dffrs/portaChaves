@@ -72,7 +72,9 @@ export namespace db {
 	    doorID: number;
 	    doorName: string;
 	    doorDescription: string;
+	    floorID: number;
 	    floor: string;
+	    zoneID: number;
 	    zone: string;
 	    keyQuantity: number;
 	
@@ -85,7 +87,9 @@ export namespace db {
 	        this.doorID = source["doorID"];
 	        this.doorName = source["doorName"];
 	        this.doorDescription = source["doorDescription"];
+	        this.floorID = source["floorID"];
 	        this.floor = source["floor"];
+	        this.zoneID = source["zoneID"];
 	        this.zone = source["zone"];
 	        this.keyQuantity = source["keyQuantity"];
 	    }
