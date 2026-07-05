@@ -41,3 +41,7 @@ export function GetNumberOfKeys() {
 export function GetNumberOfLockers() {
   return window['go']['main']['App']['GetNumberOfLockers']();
 }
+
+export function GetZones() {
+  return window['go']['main']['App']['GetZones']();
+}

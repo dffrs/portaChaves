@@ -128,6 +128,21 @@ export namespace db {
 	        this.status = source["status"];
 	    }
 	}
+	
+	export class Zone {
+	    zoneID: number;
+	    zoneName: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Zone(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.zoneID = source["zoneID"];
+	        this.zoneName = source["zoneName"];
+	    }
+	}
 
 }
 

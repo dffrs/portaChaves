@@ -1,6 +1,6 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { GetFloors } from "../../../wailsjs/go/main/App.js";
+import { GetFloors, GetZones } from "../../../wailsjs/go/main/App.js";
 import { Button, Select } from "../../components";
 import { useIsFormDirty, useQuery } from "../../hooks";
 import { Save } from "lucide-react";
@@ -20,6 +20,7 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
+  const zones = useQuery({ fn: GetZones, key: "getZones" });
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -76,12 +77,15 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Zona</p>
-        <input
-          type="text"
-          id="zone"
+
+        <Select
           name={EDIT_PAYLOAD.ZONE}
-          defaultValue={doorToEdit.zone}
-          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+          className="w-full"
+          defaultValue={doorToEdit.zone} // FIXME: this needs to be zoneID
+          items={zones.map(({ zoneID, zoneName }) => ({
+            value: String(zoneID),
+            label: zoneName,
+          }))}
         />
       </div>
       <div

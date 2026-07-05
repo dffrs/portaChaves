@@ -60,6 +60,11 @@ type Floor struct {
 	FloorName string `json:"floorName"`
 }
 
+type Zone struct {
+	ZoneID   int    `json:"zoneID"`
+	ZoneName string `json:"zoneName"`
+}
+
 func New(dbPath string) (*Database, error) {
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -388,6 +393,38 @@ func (d *Database) GetFloors() ([]Floor, error) {
 		}
 
 		result = append(result, Floor{FloorID: floorID, FloorName: floorName})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return result, nil
+}
+
+func (d *Database) GetZones() ([]Zone, error) {
+	query := `
+	SELECT 
+		z.id, z.name
+	FROM 
+		zone as z;
+	`
+
+	var result []Zone
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+
+	for rows.Next() {
+		var zoneID int
+		var zoneName string
+
+		if err := rows.Scan(&zoneID, &zoneName); err != nil {
+			return nil, err
+		}
+
+		result = append(result, Zone{ZoneID: zoneID, ZoneName: zoneName})
 	}
 
 	if err := rows.Err(); err != nil {

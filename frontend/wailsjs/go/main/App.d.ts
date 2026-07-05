@@ -21,3 +21,5 @@ export function GetNumberOfDoors():Promise<number>;
 export function GetNumberOfKeys():Promise<number>;
 
 export function GetNumberOfLockers():Promise<number>;
+
+export function GetZones():Promise<Array<db.Zone>>;
