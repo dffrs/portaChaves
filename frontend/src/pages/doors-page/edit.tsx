@@ -7,8 +7,8 @@ import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
   DOOR_DESCRIPTION: "doorDescription",
-  FLOOR: "floorName",
-  ZONE: "zoneName",
+  FLOOR: "floorID",
+  ZONE: "zoneID",
 } as const;
 
 type Props = {
