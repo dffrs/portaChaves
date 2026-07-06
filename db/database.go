@@ -522,3 +522,20 @@ func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) err
 
 	return nil
 }
+
+func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription string) error {
+	query := `
+	UPDATE locker
+	SET 
+		name = ?,
+		description = ?
+	WHERE
+		id = ?;
+	`
+
+	if _, err := d.DB.Exec(query, lockerName, lockerDescription, lockerID); err != nil {
+		return fmt.Errorf("failed to update locker: %w", err)
+	}
+
+	return nil
+}

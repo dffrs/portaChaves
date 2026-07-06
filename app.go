@@ -102,3 +102,7 @@ func (a *App) EditKey(keyID, doorID, lockerID int, statusName, statusNote string
 func (a *App) EditDoor(doorID int, doorDescription string, floorID int) error {
 	return a.DB.EditDoor(doorID, doorDescription, floorID)
 }
+
+func (a *App) EditLocker(lockerID int, lockerName, lockerDescription string) error {
+	return a.DB.EditLocker(lockerID, lockerName, lockerDescription)
+}

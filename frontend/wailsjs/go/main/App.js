@@ -10,6 +10,10 @@ export function EditKey(arg1, arg2, arg3, arg4, arg5) {
   return window['go']['main']['App']['EditKey'](arg1, arg2, arg3, arg4, arg5);
 }
 
+export function EditLocker(arg1, arg2, arg3) {
+  return window['go']['main']['App']['EditLocker'](arg1, arg2, arg3);
+}
+
 export function GetArchivesWithKeys() {
   return window['go']['main']['App']['GetArchivesWithKeys']();
 }

@@ -6,6 +6,8 @@ export function EditDoor(arg1:number,arg2:string,arg3:number):Promise<void>;
 
 export function EditKey(arg1:number,arg2:number,arg3:number,arg4:string,arg5:string):Promise<void>;
 
+export function EditLocker(arg1:number,arg2:string,arg3:string):Promise<void>;
+
 export function GetArchivesWithKeys():Promise<Array<db.LockerKey>>;
 
 export function GetDoors():Promise<Array<db.ResultForDoorsPage>>;

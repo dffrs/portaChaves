@@ -1,8 +1,8 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
-// import { EditArchive } from "../../../wailsjs/go/main/App.js";
+import { EditLocker } from "../../../wailsjs/go/main/App.js";
 import { Button } from "../../components";
-import { useIsFormDirty } from "../../hooks";
+import { invalidateKey, useIsFormDirty } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
@@ -22,15 +22,16 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
     (ev) => {
       ev.preventDefault();
 
-      // const form = ev.currentTarget;
-      // const values = Object.fromEntries(new FormData(form));
-      //
-      // const archiveID = archiveToEdit.id;
-      // const name = String(values[EDIT_PAYLOAD.ARCHIVE_NAME]);
-      //
-      // EditArchive(archiveID, name).then(
-      //   () => (invalidateKey("getArchivesWithKeys", "getKeys"), onClose()),
-      // );
+      const form = ev.currentTarget;
+      const values = Object.fromEntries(new FormData(form));
+
+      const archiveID = archiveToEdit.id;
+      const name = String(values[EDIT_PAYLOAD.ARCHIVE_NAME]);
+      const description = String(values[EDIT_PAYLOAD.ARCHIVE_DESC]);
+
+      EditLocker(archiveID, name, description).then(
+        () => (invalidateKey("getArchivesWithKeys", "getKeys"), onClose()),
+      );
     },
     [onClose, archiveToEdit],
   );
