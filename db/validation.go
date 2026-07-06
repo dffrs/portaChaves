@@ -1,0 +1,80 @@
+package db
+
+import (
+	"database/sql"
+	"errors"
+	"fmt"
+	"strings"
+)
+
+var validStatuses = map[string]struct{}{
+	"success": {},
+	"warning": {},
+	"error":   {},
+}
+
+var (
+	ErrInvalidID     = errors.New("invalid id")
+	ErrRequiredField = errors.New("required field is empty")
+	ErrInvalidStatus = errors.New("invalid status")
+	ErrNotFound      = errors.New("not found")
+)
+
+func trimOptional(s string) string {
+	return strings.TrimSpace(s)
+}
+
+func trimRequired(s string) (string, error) {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return "", fmt.Errorf("%w", ErrRequiredField)
+	}
+	return s, nil
+}
+
+func validatePositiveID(id int) error {
+	if id <= 0 {
+		return fmt.Errorf("%w", ErrInvalidID)
+	}
+	return nil
+}
+
+func validateStatus(name string) (string, error) {
+	name = strings.TrimSpace(name)
+	if _, ok := validStatuses[name]; !ok {
+		return "", fmt.Errorf("%w: %q", ErrInvalidStatus, name)
+	}
+	return name, nil
+}
+
+func (d *Database) ensureIDExists(label, table string, id int) error {
+	if err := validatePositiveID(id); err != nil {
+		return fmt.Errorf("%s: %w", label, err)
+	}
+
+	var one int
+	err := d.DB.QueryRow(fmt.Sprintf("SELECT 1 FROM %s WHERE id = ? LIMIT 1", table), id).Scan(&one)
+
+	if errors.Is(err, sql.ErrNoRows) {
+		return fmt.Errorf("%s: %w", label, ErrNotFound)
+	}
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func rowsUpdated(result sql.Result) error {
+	n, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if n == 0 {
+		return fmt.Errorf("%w", ErrNotFound)
+	}
+
+	return nil
+}

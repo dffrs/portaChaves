@@ -80,6 +80,10 @@ func New(dbPath string) (*Database, error) {
 
 	conn.SetMaxOpenConns(1)
 
+	if _, err := conn.Exec("PRAGMA foreign_keys = ON"); err != nil {
+		return nil, fmt.Errorf("enable foreign keys: %w", err)
+	}
+
 	d := &Database{DB: conn}
 	if err := d.migrate(); err != nil {
 		return nil, err
@@ -482,11 +486,30 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 }
 
 func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
-	var statusID int
-	err := d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	statusName, err := validateStatus(statusName)
 	if err != nil {
-		return fmt.Errorf("status not found: %w", err)
+		return err
 	}
+
+	if err := d.ensureIDExists("key", `"key"`, keyID); err != nil {
+		return err
+	}
+
+	if err := d.ensureIDExists("door", "door", doorID); err != nil {
+		return err
+	}
+
+	if err := d.ensureIDExists("locker", "locker", lockerID); err != nil {
+		return err
+	}
+
+	var statusID int
+	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	if err != nil {
+		return fmt.Errorf("status: %w", ErrNotFound)
+	}
+
+	statusNote = trimOptional(statusNote)
 
 	query := `
 	UPDATE key
@@ -499,14 +522,29 @@ func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote s
 		id = ?;
 	`
 
-	if _, err := d.DB.Exec(query, doorID, lockerID, statusID, statusNote, keyID); err != nil {
+	result, err := d.DB.Exec(query, doorID, lockerID, statusID, statusNote, keyID)
+	if err != nil {
 		return fmt.Errorf("failed to update key: %w", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		return fmt.Errorf("key: %w", err)
 	}
 
 	return nil
 }
 
 func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) error {
+	doorDescription = trimOptional(doorDescription)
+
+	if err := d.ensureIDExists("door", "door", doorID); err != nil {
+		return err
+	}
+
+	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
+		return err
+	}
+
 	query := `
 	UPDATE door
 	SET 
@@ -516,14 +554,32 @@ func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) err
 		id = ?;
 	`
 
-	if _, err := d.DB.Exec(query, doorDescription, floorID, doorID); err != nil {
+	result, err := d.DB.Exec(query, doorDescription, floorID, doorID)
+	if err != nil {
 		return fmt.Errorf("failed to update door: %w", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		return fmt.Errorf("door: %w", err)
 	}
 
 	return nil
 }
 
 func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription string) error {
+	var err error
+
+	lockerName, err = trimRequired(lockerName)
+	if err != nil {
+		return fmt.Errorf("locker name: %w", err)
+	}
+
+	lockerDescription = trimOptional(lockerDescription)
+
+	if err := d.ensureIDExists("locker", "locker", lockerID); err != nil {
+		return err
+	}
+
 	query := `
 	UPDATE locker
 	SET 
@@ -533,8 +589,13 @@ func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription
 		id = ?;
 	`
 
-	if _, err := d.DB.Exec(query, lockerName, lockerDescription, lockerID); err != nil {
+	result, err := d.DB.Exec(query, lockerName, lockerDescription, lockerID)
+	if err != nil {
 		return fmt.Errorf("failed to update locker: %w", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		return fmt.Errorf("locker: %w", err)
 	}
 
 	return nil
