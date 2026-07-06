@@ -567,9 +567,7 @@ func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) err
 }
 
 func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription string) error {
-	var err error
-
-	lockerName, err = trimRequired(lockerName)
+	lockerName, err := trimRequired(lockerName)
 	if err != nil {
 		return fmt.Errorf("locker name: %w", err)
 	}
