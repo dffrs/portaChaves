@@ -96,7 +96,6 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           name={EDIT_PAYLOAD.STATUS_NOTE}
           form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
-          style={{ resize: "none", height: "8ch" }}
           className="w-full"
           defaultValue={keyToEdit.keyStatusNote}
         />

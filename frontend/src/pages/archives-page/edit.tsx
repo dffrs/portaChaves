@@ -6,7 +6,8 @@ import { useIsFormDirty } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
-  ARCHIVE_NAME: "archiveName",
+  ARCHIVE_NAME: "name",
+  ARCHIVE_DESC: "description",
 } as const;
 
 type Props = {
@@ -51,6 +52,17 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
           form="edit-archive-form"
           placeholder="Ex.: Armário principal..."
           defaultValue={archiveToEdit.name}
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Descrição</p>
+        <textarea
+          id="archiveDescription"
+          name={EDIT_PAYLOAD.ARCHIVE_DESC}
+          form="edit-archive-form"
+          placeholder="Ex.: Localizado junto à receção..."
+          className="w-full"
+          defaultValue={archiveToEdit.description}
         />
       </div>
       <div

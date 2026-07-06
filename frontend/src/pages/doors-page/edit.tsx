@@ -53,7 +53,6 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
           name={EDIT_PAYLOAD.DOOR_DESCRIPTION}
           form="edit-door-form"
           placeholder="Ex.: Porta principal..."
-          style={{ resize: "none", height: "8ch" }}
           className="w-full"
           defaultValue={doorToEdit.doorDescription}
         />

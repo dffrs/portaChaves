@@ -457,3 +457,8 @@ input[type="text"] {
   border: var(--border-sm) solid var(--color-base-deep);
   border-radius: var(--radius-lg);
 }
+
+textarea {
+  resize: none;
+  height: 8ch;
+}
