@@ -1,0 +1,78 @@
+import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import { db } from "../../../wailsjs/go/models";
+// import { EditArchive } from "../../../wailsjs/go/main/App.js";
+import { Button } from "../../components";
+import { useIsFormDirty } from "../../hooks";
+import { Save } from "lucide-react";
+
+const EDIT_PAYLOAD = {
+  ARCHIVE_NAME: "archiveName",
+} as const;
+
+type Props = {
+  archiveToEdit: db.LockerKey;
+  onClose: () => void;
+};
+
+export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
+  const [formRef, isDirty] = useIsFormDirty();
+
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
+    (ev) => {
+      ev.preventDefault();
+
+      // const form = ev.currentTarget;
+      // const values = Object.fromEntries(new FormData(form));
+      //
+      // const archiveID = archiveToEdit.id;
+      // const name = String(values[EDIT_PAYLOAD.ARCHIVE_NAME]);
+      //
+      // EditArchive(archiveID, name).then(
+      //   () => (invalidateKey("getArchivesWithKeys", "getKeys"), onClose()),
+      // );
+    },
+    [onClose, archiveToEdit],
+  );
+
+  return (
+    <form
+      ref={formRef}
+      id="edit-archive-form"
+      onSubmit={onSubmit}
+      className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
+    >
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Nome</p>
+        <input
+          type="text"
+          id="archiveName"
+          className="w-full"
+          name={EDIT_PAYLOAD.ARCHIVE_NAME}
+          form="edit-archive-form"
+          placeholder="Ex.: Armário principal..."
+          defaultValue={archiveToEdit.name}
+        />
+      </div>
+      <div
+        className="d-flex y-center x-space-between g-sm w-full"
+        style={{
+          borderTop: "var(--color-base-dim) 1px solid",
+          paddingTop: "var(--spacing-sm)",
+        }}
+      >
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onClose}
+          className="font-md"
+        >
+          <p>Cancelar</p>
+        </Button>
+        <Button variant="secondary" disabled={!isDirty} className="font-md">
+          <Save size={15} />
+          <p>Guardar</p>
+        </Button>
+      </div>
+    </form>
+  );
+};

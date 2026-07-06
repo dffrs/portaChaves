@@ -54,7 +54,7 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
           form="edit-door-form"
           placeholder="Ex.: Porta principal..."
           style={{ resize: "none", height: "8ch" }}
-          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+          className="w-full"
           defaultValue={doorToEdit.doorDescription}
         />
       </div>

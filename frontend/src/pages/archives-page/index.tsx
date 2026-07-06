@@ -13,7 +13,7 @@ export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
   setRowsMetaData: (arg: RowsMetaData) => void;
 }> = ({ filter, setRowsMetaData }) => {
-  const { open } = usePopover();
+  const { open, close } = usePopover();
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -49,7 +49,9 @@ export const ArchivesPage: FunctionComponent<{
         padding: "var(--spacing-lg)",
       }}
     >
-      {filteredArchives.map(({ keys, name, description }) => {
+      {filteredArchives.map((archive) => {
+        const { keys, name, description } = archive;
+
         return (
           <Card
             key={name}
@@ -58,7 +60,9 @@ export const ArchivesPage: FunctionComponent<{
               open({
                 title: name,
                 icon: <Archive />,
-                content: <Summary description={description} keys={keys} />,
+                content: (
+                  <Summary archive={archive} onPopoverClose={close} />
+                ),
               });
             }}
           >

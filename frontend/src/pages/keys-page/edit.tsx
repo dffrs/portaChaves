@@ -97,7 +97,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           form="edit-form"
           placeholder="Ex.: Chave no arranjo..."
           style={{ resize: "none", height: "8ch" }}
-          className="w-full borr-md bor-base-dim p-sm base ink-base font-md"
+          className="w-full"
           defaultValue={keyToEdit.keyStatusNote}
         />
       </div>
