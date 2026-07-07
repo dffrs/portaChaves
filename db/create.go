@@ -33,8 +33,34 @@ func (d *Database) CreateLocker(lockerName, lockerDescription string) (int, erro
 	return int(newLockerID), nil
 }
 
-func (d *Database) CreateDoor(doorName, doorDescription string, floorID int) error {
-	return errNotImplemented
+func (d *Database) CreateDoor(doorName, doorDescription string, floorID int) (int, error) {
+	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
+		return 0, err
+	}
+
+	doorName, err := trimRequired(doorName)
+	if err != nil {
+		return 0, fmt.Errorf("door name: %w", err)
+	}
+
+	doorDescription = trimOptional(doorDescription)
+
+	query := `INSERT INTO door(name, description, floor_id) VALUES(?, ?, ?)`
+
+	result, err := d.DB.Exec(query, doorName, doorDescription, floorID)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return 0, fmt.Errorf("door name: %w", ErrDuplicates)
+		}
+		return 0, fmt.Errorf("failed to create a new door: %w", err)
+	}
+
+	newDoorID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to return new door's id: %w", err)
+	}
+
+	return int(newDoorID), nil
 }
 
 func (d *Database) CreateKey(keyName, keyDescription string, quantity, doorID, lockerID int, statusName, statusNote string) error {

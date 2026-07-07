@@ -111,7 +111,7 @@ func (a *App) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	return a.DB.CreateLocker(lockerName, lockerDescription)
 }
 
-func (a *App) CreateDoor(doorName, doorDescription string, floorID int) error {
+func (a *App) CreateDoor(doorName, doorDescription string, floorID int) (int, error) {
 	return a.DB.CreateDoor(doorName, doorDescription, floorID)
 }
 

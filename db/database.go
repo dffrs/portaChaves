@@ -120,7 +120,7 @@ func (d *Database) migrate() error {
 
 	CREATE TABLE IF NOT EXISTS door (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		name TEXT NOT NULL,
+		name TEXT NOT NULL UNIQUE,
 		description TEXT,
 		floor_id INTEGER NOT NULL,
 
