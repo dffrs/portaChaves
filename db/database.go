@@ -590,6 +590,9 @@ func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription
 
 	result, err := d.DB.Exec(query, lockerName, lockerDescription, lockerID)
 	if err != nil {
+		if isUniqueConstraint(err) {
+			return fmt.Errorf("locker name: %w", ErrDuplicates)
+		}
 		return fmt.Errorf("failed to update locker: %w", err)
 	}
 

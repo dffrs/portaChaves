@@ -18,6 +18,7 @@ var (
 	ErrRequiredField = errors.New("required field is empty")
 	ErrInvalidStatus = errors.New("invalid status")
 	ErrNotFound      = errors.New("not found")
+	ErrDuplicates    = errors.New("already exists")
 )
 
 func trimOptional(s string) string {
@@ -64,6 +65,10 @@ func (d *Database) ensureIDExists(label, table string, id int) error {
 	}
 
 	return nil
+}
+
+func isUniqueConstraint(err error) bool {
+	return strings.Contains(err.Error(), "UNIQUE constraint failed")
 }
 
 func rowsUpdated(result sql.Result) error {

@@ -107,7 +107,7 @@ func (a *App) EditLocker(lockerID int, lockerName, lockerDescription string) err
 	return a.DB.EditLocker(lockerID, lockerName, lockerDescription)
 }
 
-func (a *App) CreateLocker(lockerName, lockerDescription string) error {
+func (a *App) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	return a.DB.CreateLocker(lockerName, lockerDescription)
 }
 

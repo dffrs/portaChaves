@@ -1,11 +1,36 @@
 package db
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 var errNotImplemented = errors.New("not implemented")
 
-func (d *Database) CreateLocker(lockerName, lockerDescription string) error {
-	return errNotImplemented
+func (d *Database) CreateLocker(lockerName, lockerDescription string) (int, error) {
+	lockerName, err := trimRequired(lockerName)
+	if err != nil {
+		return 0, fmt.Errorf("locker name: %w", err)
+	}
+
+	lockerDescription = trimOptional(lockerDescription)
+
+	query := `INSERT INTO locker(name, description) VALUES(?, ?)`
+
+	result, err := d.DB.Exec(query, lockerName, lockerDescription)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return 0, fmt.Errorf("locker name: %w", ErrDuplicates)
+		}
+		return 0, fmt.Errorf("failed to create a new locker: %w", err)
+	}
+
+	newLockerID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to return new locker's id: %w", err)
+	}
+
+	return int(newLockerID), nil
 }
 
 func (d *Database) CreateDoor(doorName, doorDescription string, floorID int) error {
