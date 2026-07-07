@@ -41,7 +41,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Nome</p>
+        <label htmlFor="archiveName">Nome</label>
         <input
           type="text"
           id="archiveName"
@@ -53,7 +53,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Descrição</p>
+        <label htmlFor="archiveDescription">Descrição</label>
         <textarea
           id="archiveDescription"
           name={CREATE_PAYLOAD.ARCHIVE_DESC}

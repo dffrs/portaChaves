@@ -462,3 +462,8 @@ textarea {
   resize: none;
   height: 8ch;
 }
+
+label:has(+ input:required)::after,
+label:has(+ textarea:required)::after {
+  content: "*";
+}
