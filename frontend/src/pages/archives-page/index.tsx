@@ -14,7 +14,8 @@ export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
   setRowsMetaData: (arg: RowsMetaData) => void;
   setAddContent: (arg: AddDialogContent) => void;
-}> = ({ filter, setRowsMetaData, setAddContent }) => {
+  closeAddDialog: () => void;
+}> = ({ filter, setRowsMetaData, setAddContent, closeAddDialog }) => {
   const { open, close } = usePopover();
 
   const archives = useQuery({
@@ -40,9 +41,9 @@ export const ArchivesPage: FunctionComponent<{
   useEffect(() => {
     setAddContent({
       title: "Criar Armario",
-      content: <Create onClose={() => null} />, // FIXME: provide a proper close function
+      content: <Create onClose={closeAddDialog} />,
     });
-  }, [setAddContent]);
+  }, [setAddContent, closeAddDialog]);
 
   if (filteredArchives.length === 0) return <NotFound />;
 

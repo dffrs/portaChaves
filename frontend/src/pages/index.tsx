@@ -30,6 +30,7 @@ type Props = {
     filter: string | undefined;
     setRowsMetaData: (arg: RowsMetaData) => void;
     setAddContent: (arg: AddDialogContent) => void;
+    closeAddDialog: () => void;
   }) => ReactNode;
 };
 
@@ -42,7 +43,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
     () => null,
   );
 
-  const { open } = useDialog();
+  const { open, close } = useDialog();
 
   const ref = useRef<HTMLInputElement>(null);
 
@@ -106,6 +107,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
           filter,
           setRowsMetaData,
           setAddContent,
+          closeAddDialog: close,
         })}
       </section>
     </section>
