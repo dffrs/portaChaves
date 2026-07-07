@@ -53,6 +53,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
 
     input.value = "";
     setFilter(undefined);
+    setAddContent(null);
   }, [page]);
 
   return (

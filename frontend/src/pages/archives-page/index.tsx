@@ -6,6 +6,7 @@ import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
 import { AddDialogContent, RowsMetaData } from "..";
+import { Create } from "./create";
 
 const descriptionFallback = "Sem info.";
 
@@ -39,7 +40,7 @@ export const ArchivesPage: FunctionComponent<{
   useEffect(() => {
     setAddContent({
       title: "Criar Armario",
-      content: "test",
+      content: <Create onClose={() => null} />, // FIXME: provide a proper close function
     });
   }, [setAddContent]);
 
