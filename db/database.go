@@ -211,10 +211,9 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 		key.description,
 		status.name,
 		key.status_note
-	FROM locker INNER JOIN key 
-	ON key.locker_id = locker.id
-	INNER JOIN status 
-	ON status.id = key.status_id
+	FROM locker 
+	LEFT JOIN key ON key.locker_id = locker.id
+	LEFT JOIN status ON status.id = key.status_id
 	ORDER BY locker.name;`
 
 	rows, err := d.DB.Query(query)
@@ -227,8 +226,8 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 
 	for rows.Next() {
 		var lockerID int
-		var lockerName, keyName, statusName string
-		var lockerDesc, keyDesc, keyStatusNote sql.NullString
+		var lockerName string
+		var keyName, statusName, lockerDesc, keyDesc, keyStatusNote sql.NullString
 
 		if err := rows.Scan(&lockerID, &lockerName, &lockerDesc, &keyName, &keyDesc, &statusName, &keyStatusNote); err != nil {
 			return nil, err
@@ -236,11 +235,13 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 
 		lk, ok := lockerMap[lockerName]
 		if !ok {
-			lk = &LockerKey{ID: lockerID, Name: lockerName, Description: lockerDesc.String}
+			lk = &LockerKey{ID: lockerID, Name: lockerName, Description: lockerDesc.String, Keys: []SimpleKey{}}
 			lockerMap[lockerName] = lk
 		}
 
-		lk.Keys = append(lk.Keys, SimpleKey{Name: keyName, Description: keyDesc.String, StatusName: statusName, StatusNote: keyStatusNote.String})
+		if keyName.Valid && statusName.Valid {
+			lk.Keys = append(lk.Keys, SimpleKey{Name: keyName.String, Description: keyDesc.String, StatusName: statusName.String, StatusNote: keyStatusNote.String})
+		}
 	}
 
 	if err := rows.Err(); err != nil {
