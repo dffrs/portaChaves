@@ -6,7 +6,8 @@ import {
   useState,
 } from "react";
 import { type Pages } from "../util";
-import { Nav } from "../components";
+import { Button, Nav, useDialog } from "../components";
+import { Plus } from "lucide-react";
 
 export * from "./keys-page";
 export * from "./doors-page";
@@ -17,12 +18,18 @@ export type RowsMetaData = {
   total: number;
 };
 
+export type AddDialogContent = {
+  title: string;
+  content: ReactNode;
+};
+
 type Props = {
   page: Pages;
   children: (args: {
     page: Pages;
     filter: string | undefined;
     setRowsMetaData: (arg: RowsMetaData) => void;
+    setAddContent: (arg: AddDialogContent) => void;
   }) => ReactNode;
 };
 
@@ -31,6 +38,12 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
     () => null,
   );
   const [filter, setFilter] = useState<string | undefined>(() => undefined);
+  const [addContent, setAddContent] = useState<AddDialogContent | null>(
+    () => null,
+  );
+
+  const { open } = useDialog();
+
   const ref = useRef<HTMLInputElement>(null);
 
   // NOTE: on page change, reset filter & input
@@ -66,16 +79,33 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
             </p>
           </span>
         </span>
-        <input
-          ref={ref}
-          type="search"
-          placeholder="Pesquisar..."
-          className="p-sm borr-md bor-sm bor-base-dim base ink-muted font-md"
-          onChange={({ currentTarget: { value } }) => setFilter(value)}
-        />
+        <span className="d-flex y-center g-md">
+          <Button
+            type="button"
+            variant="secondary"
+            className="ink-muted"
+            onClick={() =>
+              addContent && open({ ...addContent, icon: <Plus /> })
+            }
+          >
+            <Plus size={18} />
+          </Button>
+          <input
+            ref={ref}
+            type="search"
+            placeholder="Pesquisar..."
+            className="p-sm borr-md bor-sm bor-base-dim base ink-muted font-md"
+            onChange={({ currentTarget: { value } }) => setFilter(value)}
+          />
+        </span>
       </Nav>
       <section className="w-full h-full base-muted">
-        {children({ page, filter, setRowsMetaData })}
+        {children({
+          page,
+          filter,
+          setRowsMetaData,
+          setAddContent,
+        })}
       </section>
     </section>
   );

@@ -5,14 +5,15 @@ import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetArchivesWithKeys } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
-import { RowsMetaData } from "..";
+import { AddDialogContent, RowsMetaData } from "..";
 
 const descriptionFallback = "Sem info.";
 
 export const ArchivesPage: FunctionComponent<{
   filter: string | undefined;
   setRowsMetaData: (arg: RowsMetaData) => void;
-}> = ({ filter, setRowsMetaData }) => {
+  setAddContent: (arg: AddDialogContent) => void;
+}> = ({ filter, setRowsMetaData, setAddContent }) => {
   const { open, close } = usePopover();
 
   const archives = useQuery({
@@ -34,6 +35,13 @@ export const ArchivesPage: FunctionComponent<{
       total: archives.length,
     });
   }, [archives.length, filteredArchives.length, setRowsMetaData]);
+
+  useEffect(() => {
+    setAddContent({
+      title: "Criar Armario",
+      content: "test",
+    });
+  }, [setAddContent]);
 
   if (filteredArchives.length === 0) return <NotFound />;
 
@@ -60,9 +68,7 @@ export const ArchivesPage: FunctionComponent<{
               open({
                 title: name,
                 icon: <Archive />,
-                content: (
-                  <Summary archive={archive} onPopoverClose={close} />
-                ),
+                content: <Summary archive={archive} onPopoverClose={close} />,
               });
             }}
           >
