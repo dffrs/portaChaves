@@ -40,7 +40,7 @@ export const ArchivesPage: FunctionComponent<{
 
   useEffect(() => {
     setAddContent({
-      title: "Criar Armario",
+      title: "Criar Armário",
       content: <Create onClose={closeAddDialog} />,
     });
   }, [setAddContent, closeAddDialog]);
