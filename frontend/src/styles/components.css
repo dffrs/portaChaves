@@ -456,6 +456,11 @@ input[type="text"] {
 
   border: var(--border-sm) solid var(--color-base-deep);
   border-radius: var(--radius-lg);
+
+  &::placeholder {
+    color: var(--color-base-dim);
+    font-style: italic;
+  }
 }
 
 textarea {

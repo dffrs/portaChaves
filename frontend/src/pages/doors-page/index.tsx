@@ -6,12 +6,15 @@ import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetDoors, GetKeysForDoor } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
-import { RowsMetaData } from "..";
+import { AddDialogContent, RowsMetaData } from "..";
+import { Create } from "./create";
 
 export const DoorsPage: FunctionComponent<{
   filter: string | undefined;
   setRowsMetaData: (arg: RowsMetaData) => void;
-}> = ({ filter, setRowsMetaData }) => {
+  setAddContent: (arg: AddDialogContent) => void;
+  closeAddDialog: () => void;
+}> = ({ filter, setRowsMetaData, setAddContent, closeAddDialog }) => {
   const { open, close } = usePopover();
 
   const rows = useQuery({ fn: GetDoors, key: "getDoors" });
@@ -38,6 +41,13 @@ export const DoorsPage: FunctionComponent<{
       total: rows.length,
     });
   }, [rows.length, filteredRows.length, setRowsMetaData]);
+
+  useEffect(() => {
+    setAddContent({
+      title: "Criar Porta",
+      content: <Create onClose={closeAddDialog} />,
+    });
+  }, [setAddContent, closeAddDialog]);
 
   if (filteredRows.length === 0) return <NotFound />;
 
