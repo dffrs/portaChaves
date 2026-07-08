@@ -1,8 +1,19 @@
 import { Save } from "lucide-react";
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+import { db } from "../../../wailsjs/go/models";
+import {
+  CreateDoor,
+  GetFloors,
+  GetZonesForFloor,
+} from "../../../wailsjs/go/main/App";
 import { Button, Select } from "../../components";
 import { invalidateKey, useIsFormValid, useQuery } from "../../hooks";
-import { CreateDoor, GetFloors } from "../../../wailsjs/go/main/App";
 
 type Props = {
   onClose: () => void;
@@ -12,12 +23,30 @@ const CREATE_PAYLOAD = {
   DOOR_NAME: "name",
   DOOR_DESC: "description",
   FLOOR_ID: "floorID",
+  ZONE_ID: "zoneID",
 } as const;
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const [formRef, isValid] = useIsFormValid();
+  const [floorID, setFloorID] = useState("");
+  const [zoneID, setZoneID] = useState("");
+  const [zones, setZones] = useState<db.Zone[]>([]);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
+
+  // TODO: CLean me up
+  useEffect(() => {
+    if (!floorID) {
+      setZones([]);
+      setZoneID("");
+      return;
+    }
+
+    GetZonesForFloor(Number(floorID)).then((result) => {
+      setZones(result);
+      setZoneID("");
+    });
+  }, [floorID]);
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -29,8 +58,9 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const name = String(values[CREATE_PAYLOAD.DOOR_NAME]);
       const description = String(values[CREATE_PAYLOAD.DOOR_DESC]);
       const floorID = Number(values[CREATE_PAYLOAD.FLOOR_ID]);
+      const zoneID = Number(values[CREATE_PAYLOAD.ZONE_ID]);
 
-      CreateDoor(name, description, floorID).then(() => {
+      CreateDoor(name, description, floorID, zoneID).then(() => {
         invalidateKey("getDoors", "getFloors");
 
         onClose();
@@ -75,9 +105,27 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           id="floorID"
           className="w-full"
           name={CREATE_PAYLOAD.FLOOR_ID}
+          value={floorID}
+          onChange={setFloorID}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,
+          }))}
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <label htmlFor="zoneID">Zona</label>
+        <Select
+          required
+          id="zoneID"
+          className="w-full"
+          name={CREATE_PAYLOAD.ZONE_ID}
+          value={zoneID}
+          onChange={setZoneID}
+          disabled={!floorID || zones.length === 0}
+          items={zones.map(({ zoneID, zoneName }) => ({
+            value: String(zoneID),
+            label: zoneName,
           }))}
         />
       </div>

@@ -33,8 +33,16 @@ func (d *Database) CreateLocker(lockerName, lockerDescription string) (int, erro
 	return int(newLockerID), nil
 }
 
-func (d *Database) CreateDoor(doorName, doorDescription string, floorID int) (int, error) {
+func (d *Database) CreateDoor(doorName, doorDescription string, floorID, zoneID int) (int, error) {
 	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
+		return 0, err
+	}
+
+	if err := d.ensureIDExists("zone", "zone", zoneID); err != nil {
+		return 0, err
+	}
+
+	if err := d.ensureFloorZone(floorID, zoneID); err != nil {
 		return 0, err
 	}
 
@@ -45,9 +53,9 @@ func (d *Database) CreateDoor(doorName, doorDescription string, floorID int) (in
 
 	doorDescription = trimOptional(doorDescription)
 
-	query := `INSERT INTO door(name, description, floor_id) VALUES(?, ?, ?)`
+	query := `INSERT INTO door(name, description, floor_id, zone_id) VALUES(?, ?, ?, ?)`
 
-	result, err := d.DB.Exec(query, doorName, doorDescription, floorID)
+	result, err := d.DB.Exec(query, doorName, doorDescription, floorID, zoneID)
 	if err != nil {
 		if isUniqueConstraint(err) {
 			return 0, fmt.Errorf("door name: %w", ErrDuplicates)

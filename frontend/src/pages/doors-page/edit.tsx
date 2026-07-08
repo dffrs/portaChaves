@@ -1,6 +1,16 @@
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models";
-import { GetFloors, EditDoor } from "../../../wailsjs/go/main/App.js";
+import {
+  GetFloors,
+  GetZonesForFloor,
+  EditDoor,
+} from "../../../wailsjs/go/main/App.js";
 import { Button, Select } from "../../components";
 import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
 import { Save } from "lucide-react";
@@ -16,10 +26,27 @@ type Props = {
   onClose: () => void;
 };
 
+// TODO: Clean me up
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
+  const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
+  const [zoneID, setZoneID] = useState(String(doorToEdit.zoneID));
+  const [zones, setZones] = useState<db.Zone[]>([]);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
+
+  useEffect(() => {
+    GetZonesForFloor(Number(floorID)).then((result) => {
+      setZones(result);
+      setZoneID((current) =>
+        result.some((zone) => String(zone.zoneID) === current)
+          ? current
+          : result[0]
+            ? String(result[0].zoneID)
+            : "",
+      );
+    });
+  }, [floorID]);
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -31,8 +58,9 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       const doorID = doorToEdit.doorID;
       const doorDescription = String(values[EDIT_PAYLOAD.DOOR_DESCRIPTION]);
       const floorID = Number(values[EDIT_PAYLOAD.FLOOR]);
+      const zoneID = Number(values[EDIT_PAYLOAD.ZONE]);
 
-      EditDoor(doorID, doorDescription, floorID).then(
+      EditDoor(doorID, doorDescription, floorID, zoneID).then(
         () => (invalidateKey("getDoors"), onClose()),
       );
     },
@@ -62,10 +90,25 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
         <Select
           name={EDIT_PAYLOAD.FLOOR}
           className="w-full"
-          defaultValue={String(doorToEdit.floorID)}
+          value={floorID}
+          onChange={setFloorID}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,
+          }))}
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <p>Zona</p>
+        <Select
+          name={EDIT_PAYLOAD.ZONE}
+          className="w-full"
+          value={zoneID}
+          onChange={setZoneID}
+          disabled={zones.length === 0}
+          items={zones.map(({ zoneID, zoneName }) => ({
+            value: String(zoneID),
+            label: zoneName,
           }))}
         />
       </div>

@@ -310,10 +310,11 @@ func insertDoors(tx *sql.Tx, floorIDs, zoneIDs map[string]int64) (map[string]int
 
 		id, err := insertID(
 			tx,
-			`INSERT INTO door (name, description, floor_id) VALUES (?, ?, ?)`,
+			`INSERT INTO door (name, description, floor_id, zone_id) VALUES (?, ?, ?, ?)`,
 			door.name,
 			door.description,
 			floorID,
+			zoneID,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("insert door %q: %w", door.name, err)

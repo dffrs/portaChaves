@@ -91,6 +91,10 @@ func (a *App) GetZones() ([]db.Zone, error) {
 	return a.DB.GetZones()
 }
 
+func (a *App) GetZonesForFloor(floorID int) ([]db.Zone, error) {
+	return a.DB.GetZonesForFloor(floorID)
+}
+
 func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeysForDoor(doorID)
 }
@@ -99,8 +103,8 @@ func (a *App) EditKey(keyID, doorID, lockerID int, statusName, statusNote string
 	return a.DB.EditKey(keyID, doorID, lockerID, statusName, statusNote)
 }
 
-func (a *App) EditDoor(doorID int, doorDescription string, floorID int) error {
-	return a.DB.EditDoor(doorID, doorDescription, floorID)
+func (a *App) EditDoor(doorID int, doorDescription string, floorID, zoneID int) error {
+	return a.DB.EditDoor(doorID, doorDescription, floorID, zoneID)
 }
 
 func (a *App) EditLocker(lockerID int, lockerName, lockerDescription string) error {
@@ -111,8 +115,8 @@ func (a *App) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	return a.DB.CreateLocker(lockerName, lockerDescription)
 }
 
-func (a *App) CreateDoor(doorName, doorDescription string, floorID int) (int, error) {
-	return a.DB.CreateDoor(doorName, doorDescription, floorID)
+func (a *App) CreateDoor(doorName, doorDescription string, floorID, zoneID int) (int, error) {
+	return a.DB.CreateDoor(doorName, doorDescription, floorID, zoneID)
 }
 
 func (a *App) CreateKey(keyName, keyDescription string, quantity, doorID, lockerID int, statusName, statusNote string) error {

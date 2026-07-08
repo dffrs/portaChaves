@@ -67,6 +67,29 @@ func (d *Database) ensureIDExists(label, table string, id int) error {
 	return nil
 }
 
+func (d *Database) ensureFloorZone(floorID, zoneID int) error {
+	var one int
+	err := d.DB.QueryRow(
+		"SELECT 1 FROM floor_zone WHERE floor_id = ? AND zone_id = ? LIMIT 1",
+		floorID,
+		zoneID,
+	).Scan(&one)
+
+	if errors.Is(err, sql.ErrNoRows) {
+		_, err = d.DB.Exec(
+			"INSERT INTO floor_zone (floor_id, zone_id) VALUES (?, ?)",
+			floorID,
+			zoneID,
+		)
+		if err != nil {
+			return fmt.Errorf("floor_zone: %w", err)
+		}
+		return nil
+	}
+
+	return err
+}
+
 func isUniqueConstraint(err error) bool {
 	return strings.Contains(err.Error(), "UNIQUE constraint failed")
 }

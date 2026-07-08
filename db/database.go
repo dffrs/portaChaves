@@ -123,8 +123,10 @@ func (d *Database) migrate() error {
 		name TEXT NOT NULL UNIQUE,
 		description TEXT,
 		floor_id INTEGER NOT NULL,
+		zone_id INTEGER NOT NULL,
 
-		FOREIGN KEY (floor_id) REFERENCES floor (id) ON DELETE CASCADE
+		FOREIGN KEY (floor_id) REFERENCES floor (id) ON DELETE CASCADE,
+		FOREIGN KEY (zone_id) REFERENCES zone (id) ON DELETE CASCADE
 	);
 
 	CREATE TABLE IF NOT EXISTS key (
@@ -301,8 +303,7 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
 	INNER JOIN floor as f ON f.id = d.floor_id
-	INNER JOIN floor_zone as fz ON fz.floor_id = f.id
-	INNER JOIN zone as z ON z.id = fz.zone_id
+	INNER JOIN zone as z ON z.id = d.zone_id
 	INNER JOIN locker as l ON l.id = k.locker_id
 	INNER JOIN status as s ON s.id = k.status_id
 	ORDER BY 
@@ -348,8 +349,7 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
     COALESCE(SUM(k.quantity), 0) AS total_keys
   FROM door d
   INNER JOIN floor f       ON d.floor_id = f.id
-  INNER JOIN floor_zone fz ON fz.floor_id = f.id
-  INNER JOIN zone z        ON fz.zone_id = z.id
+  INNER JOIN zone z        ON d.zone_id = z.id
   LEFT JOIN key k          ON k.door_id = d.id
   GROUP BY d.id, d.name, d.description, f.id, f.name, z.id, z.name
   ORDER BY d.name;
@@ -411,6 +411,48 @@ func (d *Database) GetFloors() ([]Floor, error) {
 	return result, nil
 }
 
+func (d *Database) GetZonesForFloor(floorID int) ([]Zone, error) {
+	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
+		return nil, err
+	}
+
+	query := `
+	SELECT
+		z.id, z.name
+	FROM
+		zone as z
+	INNER JOIN floor_zone as fz ON fz.zone_id = z.id
+	WHERE
+		fz.floor_id = ?
+	ORDER BY
+		z.name;
+	`
+
+	result := []Zone{}
+	rows, err := d.DB.Query(query, floorID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var zoneID int
+		var zoneName string
+
+		if err := rows.Scan(&zoneID, &zoneName); err != nil {
+			return nil, err
+		}
+
+		result = append(result, Zone{ZoneID: zoneID, ZoneName: zoneName})
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return result, nil
+}
+
 func (d *Database) GetZones() ([]Zone, error) {
 	query := `
 	SELECT
@@ -452,8 +494,7 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 		key as k
 	INNER JOIN door as d ON d.id = k.door_id
 	INNER JOIN floor as f ON f.id = d.floor_id
-	INNER JOIN floor_zone as fz ON fz.floor_id = f.id
-	INNER JOIN zone as z ON z.id = fz.zone_id
+	INNER JOIN zone as z ON z.id = d.zone_id
 	INNER JOIN locker as l ON l.id = k.locker_id
 	INNER JOIN status as s ON s.id = k.status_id
 	WHERE d.id = ?
@@ -536,7 +577,7 @@ func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote s
 	return nil
 }
 
-func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) error {
+func (d *Database) EditDoor(doorID int, doorDescription string, floorID, zoneID int) error {
 	doorDescription = trimOptional(doorDescription)
 
 	if err := d.ensureIDExists("door", "door", doorID); err != nil {
@@ -547,16 +588,25 @@ func (d *Database) EditDoor(doorID int, doorDescription string, floorID int) err
 		return err
 	}
 
+	if err := d.ensureIDExists("zone", "zone", zoneID); err != nil {
+		return err
+	}
+
+	if err := d.ensureFloorZone(floorID, zoneID); err != nil {
+		return err
+	}
+
 	query := `
 	UPDATE door
 	SET 
 		description = ?,
-		floor_id = ?
+		floor_id = ?,
+		zone_id = ?
 	WHERE
 		id = ?;
 	`
 
-	result, err := d.DB.Exec(query, doorDescription, floorID, doorID)
+	result, err := d.DB.Exec(query, doorDescription, floorID, zoneID, doorID)
 	if err != nil {
 		return fmt.Errorf("failed to update door: %w", err)
 	}
