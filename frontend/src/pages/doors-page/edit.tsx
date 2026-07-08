@@ -27,6 +27,8 @@ type Props = {
 };
 
 // TODO: Clean me up
+// Instead of hitting DB everytime user changes floorID, better to just load every zone by floor (as in an object/map)
+// and look for zones by floorID
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
   const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
