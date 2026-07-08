@@ -1,7 +1,8 @@
 import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
-import { Button } from "../../components";
-import { useIsFormValid } from "../../hooks";
+import { Button, Select } from "../../components";
+import { invalidateKey, useIsFormValid, useQuery } from "../../hooks";
+import { CreateDoor, GetFloors } from "../../../wailsjs/go/main/App";
 
 type Props = {
   onClose: () => void;
@@ -10,10 +11,13 @@ type Props = {
 const CREATE_PAYLOAD = {
   DOOR_NAME: "name",
   DOOR_DESC: "description",
+  FLOOR_ID: "floorID",
 } as const;
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const [formRef, isValid] = useIsFormValid();
+
+  const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -24,12 +28,13 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
 
       const name = String(values[CREATE_PAYLOAD.DOOR_NAME]);
       const description = String(values[CREATE_PAYLOAD.DOOR_DESC]);
+      const floorID = Number(values[CREATE_PAYLOAD.FLOOR_ID]);
 
-      // TODO: wire CreateDoor(name, description, floorID) once floor selector is added
-      void name;
-      void description;
+      CreateDoor(name, description, floorID).then(() => {
+        invalidateKey("getDoors", "getFloors");
 
-      onClose();
+        onClose();
+      });
     },
     [onClose],
   );
@@ -61,6 +66,19 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           form="create-door-form"
           placeholder="Ex.: Porta principal..."
           className="w-full"
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <label htmlFor="floorID">Piso</label>
+        <Select
+          required
+          id="floorID"
+          className="w-full"
+          name={CREATE_PAYLOAD.FLOOR_ID}
+          items={floors.map(({ floorID, floorName }) => ({
+            value: String(floorID),
+            label: floorName,
+          }))}
         />
       </div>
       <div

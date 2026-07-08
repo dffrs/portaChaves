@@ -54,33 +54,37 @@ export const Summary: FunctionComponent<{
         <span className="d-flex flex-column p-sm y-start g-sm w-full">
           <p className="font-md ink-muted">Chaves</p>
           <ul className="d-flex flex-column g-sm w-full">
-            {keys.map((key) => (
-              <li
-                key={key.keyName + key.locker}
-                className="d-flex w-full flex-column g-sm y-start"
-              >
-                <Card className="base d-flex flex-column y-start g-sm p-sm">
-                  <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
-                    {key.keyName}
-                    <Badge variant="neutral" className="font-sm">
-                      <Key size={15} />
-                      {key.quantity}
-                    </Badge>
-                  </p>
-                  <p className="font-sm ink-dim text-start">
-                    {key.doorDescription}
-                  </p>
+            {keys.length === 0 ? (
+              <li className="font-sm ink-dim text-start">sem chaves</li>
+            ) : (
+              keys.map((key) => (
+                <li
+                  key={key.keyName + key.locker}
+                  className="d-flex w-full flex-column g-sm y-start"
+                >
+                  <Card className="base d-flex flex-column y-start g-sm p-sm">
+                    <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
+                      {key.keyName}
+                      <Badge variant="neutral" className="font-sm">
+                        <Key size={15} />
+                        {key.quantity}
+                      </Badge>
+                    </p>
+                    <p className="font-sm ink-dim text-start">
+                      {key.doorDescription}
+                    </p>
 
-                  <span
-                    className="d-flex y-center g-sm font-sm ink-dim"
-                    style={{ paddingTop: "var(--spacing-sm)" }}
-                  >
-                    <Archive size={15} />
-                    <p>{key.locker}</p>
-                  </span>
-                </Card>
-              </li>
-            ))}
+                    <span
+                      className="d-flex y-center g-sm font-sm ink-dim"
+                      style={{ paddingTop: "var(--spacing-sm)" }}
+                    >
+                      <Archive size={15} />
+                      <p>{key.locker}</p>
+                    </span>
+                  </Card>
+                </li>
+              ))
+            )}
           </ul>
         </span>
       </div>

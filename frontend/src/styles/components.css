@@ -469,6 +469,7 @@ textarea {
 }
 
 label:has(+ input:required)::after,
+label:has(+ [class^="select"] > select:required)::after,
 label:has(+ textarea:required)::after {
   content: "*";
 }

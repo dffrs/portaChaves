@@ -466,7 +466,7 @@ func (d *Database) GetKeysForDoor(doorID int) ([]ResultForKeysPage, error) {
 		return nil, err
 	}
 
-	var keys []ResultForKeysPage
+	keys := []ResultForKeysPage{}
 
 	for rows.Next() {
 		var keyName, doorDescription, floorName, zoneName, lockerName, statusName string
