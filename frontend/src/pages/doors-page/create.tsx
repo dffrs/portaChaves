@@ -1,19 +1,13 @@
 import { Save } from "lucide-react";
-import {
-  FunctionComponent,
-  SubmitEventHandler,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-import { db } from "../../../wailsjs/go/models";
-import {
-  CreateDoor,
-  GetFloors,
-  GetZonesForFloor,
-} from "../../../wailsjs/go/main/App";
+import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import { CreateDoor, GetFloors } from "../../../wailsjs/go/main/App";
 import { Button, Select } from "../../components";
-import { invalidateKey, useIsFormValid, useQuery } from "../../hooks";
+import {
+  invalidateKey,
+  useGetZonesForFloor,
+  useIsFormValid,
+  useQuery,
+} from "../../hooks";
 
 type Props = {
   onClose: () => void;
@@ -28,25 +22,11 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const [formRef, isValid] = useIsFormValid();
-  const [floorID, setFloorID] = useState("");
-  const [zoneID, setZoneID] = useState("");
-  const [zones, setZones] = useState<db.Zone[]>([]);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
-  // TODO: CLean me up
-  useEffect(() => {
-    if (!floorID) {
-      setZones([]);
-      setZoneID("");
-      return;
-    }
-
-    GetZonesForFloor(Number(floorID)).then((result) => {
-      setZones(result);
-      setZoneID("");
-    });
-  }, [floorID]);
+  const { floorID, zoneID, onFloorChange, onZoneChange, zones } =
+    useGetZonesForFloor();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -106,7 +86,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           className="w-full"
           name={CREATE_PAYLOAD.FLOOR_ID}
           value={floorID}
-          onChange={setFloorID}
+          onChange={onFloorChange}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,
@@ -121,7 +101,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           className="w-full"
           name={CREATE_PAYLOAD.ZONE_ID}
           value={zoneID}
-          onChange={setZoneID}
+          onChange={onZoneChange}
           disabled={!floorID || zones.length === 0}
           items={zones.map(({ zoneID, zoneName }) => ({
             value: String(zoneID),
