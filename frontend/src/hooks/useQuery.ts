@@ -9,7 +9,8 @@ export type QueryKey =
   | "getKeys"
   | "getDoors"
   | "getFloors"
-  | "getZones";
+  | "getZones"
+  | "getZonesByFloor";
 
 const createQueryCacheSystem = <K extends string>() => {
   const cache = {} as Record<K, Promise<unknown>>;

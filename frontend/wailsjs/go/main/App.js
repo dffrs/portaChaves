@@ -70,6 +70,10 @@ export function GetZones() {
   return window['go']['main']['App']['GetZones']();
 }
 
+export function GetZonesByFloor() {
+  return window['go']['main']['App']['GetZonesByFloor']();
+}
+
 export function GetZonesForFloor(arg1) {
   return window['go']['main']['App']['GetZonesForFloor'](arg1);
 }

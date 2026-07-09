@@ -8,7 +8,10 @@ export const useIsFormValid = () => {
     const form = formRef.current;
     if (!form) return;
 
-    const checkValid = () => setIsValid(form.checkValidity());
+    const checkValid = () =>
+      requestAnimationFrame(() => {
+        if (form) setIsValid(form.checkValidity());
+      });
 
     checkValid();
     form.addEventListener("input", checkValid);

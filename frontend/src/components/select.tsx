@@ -148,7 +148,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     useEffect(() => {
       syncNativeSelect(selectedValue);
-    }, [selectedValue, syncNativeSelect]);
+
+      // NOTE: after syncing the native value, bubble change when disabled, items, or required change
+      // Important for form validation (it fixes scenario where HTML validation constraints skips "disabled + required" fields)
+      nativeRef.current?.dispatchEvent(new Event("change", { bubbles: true }));
+    }, [selectedValue, syncNativeSelect, disabled, items, required]);
 
     const updateListPosition = useCallback(() => {
       const trigger = triggerRef.current;
@@ -296,7 +300,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           tabIndex={-1}
           aria-hidden="true"
         >
-          {!required && <option value="" />}
+          {
+            <option
+              value=""
+              hidden={required || undefined}
+              disabled={required || undefined}
+            />
+          }
           {options.map((option) => (
             <option
               key={option.value}
