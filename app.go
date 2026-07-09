@@ -95,6 +95,10 @@ func (a *App) GetZonesForFloor(floorID int) ([]db.Zone, error) {
 	return a.DB.GetZonesForFloor(floorID)
 }
 
+func (a *App) GetZonesByFloor() (map[int][]db.Zone, error) {
+	return a.DB.GetZonesByFloor()
+}
+
 func (a *App) GetKeysForDoor(doorID int) ([]db.ResultForKeysPage, error) {
 	return a.DB.GetKeysForDoor(doorID)
 }
