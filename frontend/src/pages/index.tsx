@@ -2,6 +2,7 @@ import {
   FunctionComponent,
   ReactNode,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -48,7 +49,7 @@ export const PageContent: FunctionComponent<Props> = ({ children, page }) => {
   const ref = useRef<HTMLInputElement>(null);
 
   // NOTE: on page change, reset filter & input
-  useEffect(() => {
+  useLayoutEffect(() => {
     const input = ref.current;
     if (!input) return;
 
