@@ -469,7 +469,38 @@ textarea {
 }
 
 label:has(+ input:required)::after,
+label:has(+ * input:required)::after,
 label:has(+ [class^="select"] > select:required)::after,
 label:has(+ textarea:required)::after {
   content: "*";
+}
+
+.key-quantity-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.key-quantity-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.key-quantity {
+  display: flex;
+  align-items: center;
+
+  gap: var(--spacing-sm);
+}
+
+.key-quantity-holder {
+  min-width: 3ch;
+
+  animation: slideIn var(--duration-fast) ease-in forwards;
 }

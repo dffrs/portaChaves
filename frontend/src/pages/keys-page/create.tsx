@@ -5,7 +5,7 @@ import {
   GetArchivesWithKeys,
   GetDoors,
 } from "../../../wailsjs/go/main/App";
-import { Button, Select, Status } from "../../components";
+import { Button, Select, Status, KeyQuantityField } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 
 const STATUS = ["success", "warning", "error"] as const;
@@ -52,6 +52,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const statusName = String(values[CREATE_PAYLOAD.STATUS_NAME]);
       const statusNote = String(values[CREATE_PAYLOAD.STATUS_NOTE]);
 
+      // TODO: Call BE
       void CreateKey(
         keyName,
         keyDescription,
@@ -103,16 +104,12 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
         <label htmlFor="quantity">Quantidade</label>
-        <input
-          type="number"
+        <KeyQuantityField
           id="quantity"
-          className="w-full"
+          required
           name={CREATE_PAYLOAD.QUANTITY}
           form="create-key-form"
-          placeholder="Ex.: 1..."
           min={1}
-          defaultValue={1}
-          required
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
