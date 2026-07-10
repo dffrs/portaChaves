@@ -85,7 +85,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           className="w-full"
           name={CREATE_PAYLOAD.KEY_NAME}
           form="create-key-form"
-          placeholder="Ex.: 0.01..."
+          placeholder="Ex.: ZA 0.01..."
           required
         />
       </div>
