@@ -2,14 +2,13 @@ import {
   FunctionComponent,
   SubmitEventHandler,
   useCallback,
-  useEffect,
   useState,
 } from "react";
 import { db } from "../../../wailsjs/go/models";
 import {
   GetFloors,
-  GetZonesForFloor,
   EditDoor,
+  GetZonesByFloor,
 } from "../../../wailsjs/go/main/App.js";
 import { Button, Select } from "../../components";
 import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
@@ -26,29 +25,18 @@ type Props = {
   onClose: () => void;
 };
 
-// TODO: Clean me up
-// Instead of hitting DB everytime user changes floorID, better to just load every zone by floor (as in an object/map)
-// and look for zones by floorID
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const [formRef, isDirty] = useIsFormDirty();
+
   const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
-  const [zoneID, setZoneID] = useState(String(doorToEdit.zoneID));
-  const [zones, setZones] = useState<db.Zone[]>([]);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
+  const zonesByFloor = useQuery({
+    fn: GetZonesByFloor,
+    key: "getZonesByFloor",
+  });
 
-  useEffect(() => {
-    GetZonesForFloor(Number(floorID)).then((result) => {
-      setZones(result);
-      setZoneID((current) =>
-        result.some((zone) => String(zone.zoneID) === current)
-          ? current
-          : result[0]
-            ? String(result[0].zoneID)
-            : "",
-      );
-    });
-  }, [floorID]);
+  const zonesForFloor = zonesByFloor[Number(floorID)] ?? [];
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -77,7 +65,7 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Descrição</p>
+        <label htmlFor="doorDescription">Descrição</label>
         <textarea
           id="doorDescription"
           name={EDIT_PAYLOAD.DOOR_DESCRIPTION}
@@ -88,11 +76,13 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Piso</p>
+        <label htmlFor="floorID">Piso</label>
         <Select
+          required
+          id="floorID"
           name={EDIT_PAYLOAD.FLOOR}
           className="w-full"
-          value={floorID}
+          defaultValue={floorID}
           onChange={setFloorID}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
@@ -101,14 +91,15 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
-        <p>Zona</p>
+        <label htmlFor="zoneID">Zona</label>
         <Select
+          required
+          id="zoneID"
           name={EDIT_PAYLOAD.ZONE}
           className="w-full"
-          value={zoneID}
-          onChange={setZoneID}
-          disabled={zones.length === 0}
-          items={zones.map(({ zoneID, zoneName }) => ({
+          defaultValue={String(doorToEdit.zoneID)}
+          disabled={zonesForFloor.length === 0}
+          items={zonesForFloor.map(({ zoneID, zoneName }) => ({
             value: String(zoneID),
             label: zoneName,
           }))}
