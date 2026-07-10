@@ -6,7 +6,7 @@ export function CreateDoor(arg1:string,arg2:string,arg3:number,arg4:number):Prom
 
 export function CreateFloor(arg1:string,arg2:number):Promise<number>;
 
-export function CreateKey(arg1:string,arg2:string,arg3:number,arg4:number,arg5:number,arg6:string,arg7:string):Promise<void>;
+export function CreateKey(arg1:string,arg2:number,arg3:number,arg4:number,arg5:string,arg6:string):Promise<void>;
 
 export function CreateLocker(arg1:string,arg2:string):Promise<number>;
 

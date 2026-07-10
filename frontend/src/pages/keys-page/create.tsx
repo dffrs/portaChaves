@@ -12,7 +12,6 @@ const STATUS = ["success", "warning", "error"] as const;
 
 const CREATE_PAYLOAD = {
   KEY_NAME: "keyName",
-  KEY_DESC: "keyDescription",
   QUANTITY: "quantity",
   DOOR_ID: "doorID",
   LOCKER_ID: "lockerID",
@@ -45,7 +44,6 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const values = Object.fromEntries(new FormData(form));
 
       const keyName = String(values[CREATE_PAYLOAD.KEY_NAME]);
-      const keyDescription = String(values[CREATE_PAYLOAD.KEY_DESC]);
       const quantity = Number(values[CREATE_PAYLOAD.QUANTITY]);
       const doorID = Number(values[CREATE_PAYLOAD.DOOR_ID]);
       const lockerID = Number(values[CREATE_PAYLOAD.LOCKER_ID]);
@@ -55,7 +53,6 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       // TODO: Call BE
       void CreateKey(
         keyName,
-        keyDescription,
         quantity,
         doorID,
         lockerID,
@@ -93,26 +90,6 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">
-        <label htmlFor="keyDescription">Descrição</label>
-        <textarea
-          id="keyDescription"
-          name={CREATE_PAYLOAD.KEY_DESC}
-          form="create-key-form"
-          placeholder="Ex.: Chave da sala principal..."
-          className="w-full"
-        />
-      </div>
-      <div className="d-flex flex-column g-sm y-start w-full">
-        <label htmlFor="quantity">Quantidade</label>
-        <KeyQuantityField
-          id="quantity"
-          required
-          name={CREATE_PAYLOAD.QUANTITY}
-          form="create-key-form"
-          min={1}
-        />
-      </div>
-      <div className="d-flex flex-column g-sm y-start w-full">
         <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
           {STATUS.map((st) => (
@@ -137,6 +114,16 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           form="create-key-form"
           placeholder="Ex.: Chave no arranjo..."
           className="w-full"
+        />
+      </div>
+      <div className="d-flex flex-column g-sm y-start w-full">
+        <label htmlFor="quantity">Quantidade</label>
+        <KeyQuantityField
+          id="quantity"
+          required
+          name={CREATE_PAYLOAD.QUANTITY}
+          form="create-key-form"
+          min={1}
         />
       </div>
       <div className="d-flex flex-column g-sm y-start w-full">

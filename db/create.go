@@ -71,7 +71,7 @@ func (d *Database) CreateDoor(doorName, doorDescription string, floorID, zoneID 
 	return int(newDoorID), nil
 }
 
-func (d *Database) CreateKey(keyName, keyDescription string, quantity, doorID, lockerID int, statusName, statusNote string) error {
+func (d *Database) CreateKey(keyName string, quantity, doorID, lockerID int, statusName, statusNote string) error {
 	return errNotImplemented
 }
 
