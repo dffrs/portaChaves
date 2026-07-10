@@ -50,7 +50,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const zoneID = Number(values[CREATE_PAYLOAD.ZONE_ID]);
 
       CreateDoor(name, description, floorID, zoneID).then(() => {
-        invalidateKey("getDoors", "getFloors");
+        invalidateKey("getDoors", "getFloors", "numberOfDoors");
 
         onClose();
       });

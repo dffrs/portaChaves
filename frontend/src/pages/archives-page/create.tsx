@@ -27,7 +27,10 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const description = String(values[CREATE_PAYLOAD.ARCHIVE_DESC]);
 
       CreateLocker(name, description).then(
-        () => (invalidateKey("getArchivesWithKeys"), onClose()),
+        () => (
+          invalidateKey("getArchivesWithKeys", "numberOfLockers"),
+          onClose()
+        ),
       );
     },
     [onClose],
