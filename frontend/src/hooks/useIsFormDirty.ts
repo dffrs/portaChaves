@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { deepEqual } from "../util";
 
+// TODO: deprecated
 export const useIsFormDirty = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [isDirty, setIsDirty] = useState(() => false);

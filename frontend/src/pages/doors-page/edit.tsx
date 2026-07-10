@@ -11,7 +11,7 @@ import {
   GetZonesByFloor,
 } from "../../../wailsjs/go/main/App.js";
 import { Button, Select } from "../../components";
-import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
+import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
@@ -26,7 +26,7 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
-  const [formRef, isDirty] = useIsFormDirty();
+  const { formRef, isDirty, isValid } = useValidateForm();
 
   const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
 
@@ -120,7 +120,11 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
         >
           <p>Cancelar</p>
         </Button>
-        <Button variant="secondary" disabled={!isDirty} className="font-md">
+        <Button
+          variant="secondary"
+          disabled={!isDirty || !isValid}
+          className="font-md"
+        >
           <Save size={15} />
           <p>Guardar</p>
         </Button>

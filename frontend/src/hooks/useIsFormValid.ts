@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
+// TODO: deprecated
 export const useIsFormValid = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [isValid, setIsValid] = useState(() => false);
