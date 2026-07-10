@@ -71,8 +71,46 @@ func (d *Database) CreateDoor(doorName, doorDescription string, floorID, zoneID 
 	return int(newDoorID), nil
 }
 
-func (d *Database) CreateKey(keyName string, quantity, doorID, lockerID int, statusName, statusNote string) error {
-	return errNotImplemented
+func (d *Database) CreateKey(keyName string, quantity, doorID, lockerID int, statusName, statusNote string) (int, error) {
+	keyName, err := trimRequired(keyName)
+	if err != nil {
+		return 0, err
+	}
+
+	statusNote = trimOptional(statusNote)
+
+	if err := d.ensureIDExists("door", "door", doorID); err != nil {
+		return 0, err
+	}
+
+	if err := d.ensureIDExists("locker", "locker", lockerID); err != nil {
+		return 0, nil
+	}
+
+	statusName, err = validateStatus(statusName)
+	if err != nil {
+		return 0, err
+	}
+
+	var statusID int
+	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	if err != nil {
+		return 0, fmt.Errorf("status: %w", ErrNotFound)
+	}
+
+	query := `INSERT INTO key(name, description, quantity, door_id, locker_id, status_id, status_note) VALUES(?, ?, ?, ?, ?, ?, ?)`
+
+	result, err := d.DB.Exec(query, keyName, nil, quantity, doorID, lockerID, statusID, statusNote)
+	if err != nil {
+		return 0, fmt.Errorf("failed to create a new key: %w", err)
+	}
+
+	keyID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to return new key's id: %w", err)
+	}
+
+	return int(keyID), nil
 }
 
 func (d *Database) CreateFloor(floorName string, zoneID int) (int, error) {

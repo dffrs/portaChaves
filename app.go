@@ -123,7 +123,7 @@ func (a *App) CreateDoor(doorName, doorDescription string, floorID, zoneID int) 
 	return a.DB.CreateDoor(doorName, doorDescription, floorID, zoneID)
 }
 
-func (a *App) CreateKey(keyName string, quantity, doorID, lockerID int, statusName, statusNote string) error {
+func (a *App) CreateKey(keyName string, quantity, doorID, lockerID int, statusName, statusNote string) (int, error) {
 	return a.DB.CreateKey(keyName, quantity, doorID, lockerID, statusName, statusNote)
 }
 

@@ -50,23 +50,23 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const statusName = String(values[CREATE_PAYLOAD.STATUS_NAME]);
       const statusNote = String(values[CREATE_PAYLOAD.STATUS_NOTE]);
 
-      // TODO: Call BE
-      void CreateKey(
+      CreateKey(
         keyName,
         quantity,
         doorID,
         lockerID,
         statusName,
         statusNote,
-      );
-      invalidateKey(
-        "getKeys",
-        "getDoors",
-        "getArchivesWithKeys",
-        "getKeysSummary",
-        "numberOfKeys",
-      );
-      onClose();
+      ).then(() => {
+        invalidateKey(
+          "getKeys",
+          "getDoors",
+          "getArchivesWithKeys",
+          "getKeysSummary",
+          "numberOfKeys",
+        );
+        onClose();
+      });
     },
     [onClose],
   );
