@@ -64,6 +64,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
         "getDoors",
         "getArchivesWithKeys",
         "getKeysSummary",
+        "numberOfKeys",
       );
       onClose();
     },
