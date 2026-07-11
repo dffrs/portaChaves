@@ -412,49 +412,6 @@ func (d *Database) GetFloors() ([]Floor, error) {
 	return result, nil
 }
 
-// TODO: Remove me
-func (d *Database) GetZonesForFloor(floorID int) ([]Zone, error) {
-	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
-		return nil, err
-	}
-
-	query := `
-	SELECT
-		z.id, z.name
-	FROM
-		zone as z
-	INNER JOIN floor_zone as fz ON fz.zone_id = z.id
-	WHERE
-		fz.floor_id = ?
-	ORDER BY
-		z.name;
-	`
-
-	result := []Zone{}
-	rows, err := d.DB.Query(query, floorID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-
-	for rows.Next() {
-		var zoneID int
-		var zoneName string
-
-		if err := rows.Scan(&zoneID, &zoneName); err != nil {
-			return nil, err
-		}
-
-		result = append(result, Zone{ZoneID: zoneID, ZoneName: zoneName})
-	}
-
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-
-	return result, nil
-}
-
 func (d *Database) GetZonesByFloor() (map[int][]Zone, error) {
 	query := `
 	SELECT

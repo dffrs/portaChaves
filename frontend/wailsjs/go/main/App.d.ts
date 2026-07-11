@@ -37,5 +37,3 @@ export function GetNumberOfLockers():Promise<number>;
 export function GetZones():Promise<Array<db.Zone>>;
 
 export function GetZonesByFloor():Promise<Record<number, Array<db.Zone>>>;
-
-export function GetZonesForFloor(arg1:number):Promise<Array<db.Zone>>;
