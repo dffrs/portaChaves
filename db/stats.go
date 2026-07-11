@@ -35,3 +35,36 @@ func (d *Database) GetNumberOfLockers() (int, error) {
 
 	return numberOfLockers, nil
 }
+
+func (d *Database) GetKeysSummary() (map[string]int, error) {
+	query := `
+		SELECT s.name, COUNT(DISTINCT k.id)
+		FROM status s
+		LEFT JOIN key k ON k.status_id = s.id
+		GROUP BY s.id, s.name
+	`
+
+	rows, err := d.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	summary := make(map[string]int)
+	for rows.Next() {
+		var name string
+		var amount int
+
+		if err := rows.Scan(&name, &amount); err != nil {
+			return nil, err
+		}
+
+		summary[name] = amount
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return summary, nil
+}
