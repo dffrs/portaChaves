@@ -1,12 +1,12 @@
 import { X } from "lucide-react";
 import {
+  AnimationEventHandler,
   createContext,
   FunctionComponent,
   PropsWithChildren,
   ReactNode,
   use,
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -61,13 +61,11 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
     dialog.classList.add("slideDown");
   }, []);
 
-  // TODO: we can use useSyncExternalStore
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
+  const onAnimationEnd: AnimationEventHandler<HTMLDialogElement> = useCallback(
+    (ev) => {
+      const dialog = ev.currentTarget;
 
-    const handleAnimation = (ev: AnimationEvent) => {
-      if (!(ev.animationName === "slideDown" && ev.target === dialog)) return;
+      if (ev.animationName !== "slideDown" || ev.target !== dialog) return;
 
       dialog.close();
 
@@ -76,19 +74,14 @@ export const DialogProvider: FunctionComponent<PropsWithChildren> = ({
       setContent(null);
 
       dialog.classList.remove("slideDown");
-    };
-
-    dialog.addEventListener("animationend", handleAnimation);
-
-    return () => {
-      dialog.removeEventListener("animationend", handleAnimation);
-    };
-  }, []);
+    },
+    [],
+  );
 
   return (
     <DialogContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
-      <dialog ref={ref} className="dialog">
+      <dialog ref={ref} onAnimationEnd={onAnimationEnd} className="dialog">
         <div
           className="d-flex y-center x-space-between g-md p-sm"
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
