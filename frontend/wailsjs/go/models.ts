@@ -1,5 +1,10 @@
 export namespace db {
 	
+	export enum Status {
+	    Success = "success",
+	    Warning = "warning",
+	    Error = "error",
+	}
 	export class Floor {
 	    floorID: number;
 	    floorName: string;

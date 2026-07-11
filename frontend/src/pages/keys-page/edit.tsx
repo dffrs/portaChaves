@@ -9,9 +9,6 @@ import {
 } from "../../../wailsjs/go/main/App";
 import { Save } from "lucide-react";
 
-// TODO: create a const for this
-const STATUS = ["success", "warning", "error"] as const;
-
 const EDIT_PAYLOAD = {
   DOOR_ID: "doorID",
   LOCKER_ID: "lockerID",
@@ -75,7 +72,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
-          {STATUS.map((st) => (
+          {Object.values(db.Status).map((st) => (
             <label key={st} htmlFor={st} className="radio-label">
               <input
                 type="radio"

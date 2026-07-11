@@ -3,7 +3,7 @@ package db
 import "fmt"
 
 func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
-	statusName, err := validateStatus(statusName)
+	status, err := validateStatus(statusName)
 	if err != nil {
 		return err
 	}
@@ -21,7 +21,7 @@ func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote s
 	}
 
 	var statusID int
-	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", status).Scan(&statusID)
 	if err != nil {
 		return fmt.Errorf("status: %w", ErrNotFound)
 	}

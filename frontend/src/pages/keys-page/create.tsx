@@ -1,5 +1,6 @@
 import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import { db } from "../../../wailsjs/go/models";
 import {
   CreateKey,
   GetArchivesWithKeys,
@@ -7,8 +8,6 @@ import {
 } from "../../../wailsjs/go/main/App";
 import { Button, Select, Status, KeyQuantityField } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
-
-const STATUS = ["success", "warning", "error"] as const;
 
 const CREATE_PAYLOAD = {
   KEY_NAME: "keyName",
@@ -93,7 +92,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <p>Estado</p>
         <span className="d-flex w-full y-center x-space-between g-sm">
-          {STATUS.map((st) => (
+          {Object.values(db.Status).map((st) => (
             <label key={st} htmlFor={st} className="radio-label">
               <input
                 type="radio"

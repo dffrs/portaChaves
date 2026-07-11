@@ -7,10 +7,10 @@ import (
 	"strings"
 )
 
-var validStatuses = map[string]struct{}{
-	"success": {},
-	"warning": {},
-	"error":   {},
+var validStatuses = map[Status]struct{}{
+	StatusSuccess: {},
+	StatusWarning: {},
+	StatusError:   {},
 }
 
 var (
@@ -40,12 +40,13 @@ func validatePositiveID(id int) error {
 	return nil
 }
 
-func validateStatus(name string) (string, error) {
+func validateStatus(name string) (Status, error) {
 	name = strings.TrimSpace(name)
-	if _, ok := validStatuses[name]; !ok {
+	status := Status(name)
+	if _, ok := validStatuses[status]; !ok {
 		return "", fmt.Errorf("%w: %q", ErrInvalidStatus, name)
 	}
-	return name, nil
+	return status, nil
 }
 
 func (d *Database) ensureIDExists(label, table string, id int) error {

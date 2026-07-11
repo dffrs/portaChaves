@@ -87,13 +87,13 @@ func (d *Database) CreateKey(keyName string, quantity, doorID, lockerID int, sta
 		return 0, nil
 	}
 
-	statusName, err = validateStatus(statusName)
+	status, err := validateStatus(statusName)
 	if err != nil {
 		return 0, err
 	}
 
 	var statusID int
-	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", statusName).Scan(&statusID)
+	err = d.DB.QueryRow("SELECT id FROM status WHERE name = ?", status).Scan(&statusID)
 	if err != nil {
 		return 0, fmt.Errorf("status: %w", ErrNotFound)
 	}
