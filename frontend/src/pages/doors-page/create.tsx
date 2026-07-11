@@ -11,7 +11,7 @@ import {
   GetZonesByFloor,
 } from "../../../wailsjs/go/main/App";
 import { Button, Select } from "../../components";
-import { invalidateKey, useIsFormValid, useQuery } from "../../hooks";
+import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 
 type Props = {
   onClose: () => void;
@@ -25,7 +25,7 @@ const CREATE_PAYLOAD = {
 } as const;
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
-  const [formRef, isValid] = useIsFormValid();
+  const { formRef, isValid } = useValidateForm();
 
   const [fID, setFID] = useState(() => "");
 

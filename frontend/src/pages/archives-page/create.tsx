@@ -2,7 +2,7 @@ import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { CreateLocker } from "../../../wailsjs/go/main/App";
 import { Button } from "../../components";
-import { invalidateKey, useIsFormValid } from "../../hooks";
+import { invalidateKey, useValidateForm } from "../../hooks";
 
 type Props = {
   onClose: () => void;
@@ -14,7 +14,7 @@ const CREATE_PAYLOAD = {
 } as const;
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
-  const [formRef, isValid] = useIsFormValid();
+  const { formRef, isValid } = useValidateForm();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
