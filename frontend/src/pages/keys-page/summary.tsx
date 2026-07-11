@@ -30,8 +30,7 @@ export const Summary: FunctionComponent<{
         <span className="d-flex flex-column p-sm y-start g-sm w-full">
           <p className="font-md ink-muted">Porta que Abre</p>
           <Card className="base d-flex flex-column y-start g-sm p-sm">
-            {/* // FIXME: Should be door's name */}
-            <p className="font-sm weight-md ink-base">{String(row.keyName)}</p>
+            <p className="font-sm weight-md ink-base">{String(row.doorName)}</p>
             <p className="font-sm ink-dim text-start">
               {String(row.doorDescription)}
             </p>
