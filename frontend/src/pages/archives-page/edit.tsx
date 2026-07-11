@@ -2,7 +2,7 @@ import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { EditLocker } from "../../../wailsjs/go/main/App.js";
 import { Button } from "../../components";
-import { invalidateKey, useIsFormDirty } from "../../hooks";
+import { invalidateKey, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
 
 const EDIT_PAYLOAD = {
@@ -16,7 +16,7 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
-  const [formRef, isDirty] = useIsFormDirty();
+  const { formRef, isDirty } = useValidateForm();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {

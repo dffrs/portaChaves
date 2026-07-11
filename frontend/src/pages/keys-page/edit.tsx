@@ -1,7 +1,7 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { Button, Select, Status } from "../../components";
-import { invalidateKey, useIsFormDirty, useQuery } from "../../hooks";
+import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import {
   GetArchivesWithKeys,
   GetDoors,
@@ -25,7 +25,7 @@ type Props = {
 };
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
-  const [formRef, isDirty] = useIsFormDirty();
+  const { formRef, isDirty } = useValidateForm();
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
