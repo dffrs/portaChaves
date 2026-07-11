@@ -24,7 +24,7 @@ export const Summary: FunctionComponent<{
         <span className="d-flex flex-column p-sm y-start g-sm">
           <p className="font-md ink-muted">Estado</p>
           <span className="font-sm ink-dim">
-            {<Status value={row.status} />}
+            <Status value={row.status} />
           </span>
         </span>
         <span className="d-flex flex-column p-sm y-start g-sm w-full">
