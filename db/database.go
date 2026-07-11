@@ -160,50 +160,6 @@ func (d *Database) migrate() error {
 	return err
 }
 
-// TODO: move me elsewhere
-
-func (d *Database) GetNumberOfKeys() (int, error) {
-	query := "SELECT COUNT(DISTINCT id) FROM key"
-
-	var numberOfKeys int
-	err := d.DB.QueryRow(query).Scan(&numberOfKeys)
-	if err != nil {
-		return 0, err
-	}
-
-	return numberOfKeys, nil
-}
-
-// TODO: move me elsewhere
-
-func (d *Database) GetNumberOfDoors() (int, error) {
-	query := "SELECT COUNT(DISTINCT id) FROM door"
-
-	var numberOfDoors int
-	err := d.DB.QueryRow(query).Scan(&numberOfDoors)
-	if err != nil {
-		return 0, err
-	}
-
-	return numberOfDoors, nil
-}
-
-// TODO: move me elsewhere
-
-func (d *Database) GetNumberOfLockers() (int, error) {
-	query := "SELECT COUNT(DISTINCT id) FROM locker"
-
-	var numberOfLockers int
-	err := d.DB.QueryRow(query).Scan(&numberOfLockers)
-	if err != nil {
-		return 0, err
-	}
-
-	return numberOfLockers, nil
-}
-
-// TODO: move me elsewhere
-
 func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 	query := `
 	SELECT 
