@@ -1,12 +1,12 @@
 import { X } from "lucide-react";
 import {
+  AnimationEventHandler,
   createContext,
   FunctionComponent,
   PropsWithChildren,
   ReactNode,
   use,
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -70,14 +70,11 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
     popover.classList.add("slideToRight");
   }, []);
 
-  // TODO: we can use useSyncExternalStore
-  useEffect(() => {
-    const popover = ref.current;
-    if (!popover) return;
+  const onAnimationEnd: AnimationEventHandler<HTMLDivElement> = useCallback(
+    (ev) => {
+      const popover = ev.currentTarget;
 
-    const handleAnimation = (ev: AnimationEvent) => {
-      if (!(ev.animationName === "slideToRight" && ev.target === popover))
-        return;
+      if (ev.animationName !== "slideToRight" || ev.target !== popover) return;
 
       popover.hidePopover();
 
@@ -86,19 +83,14 @@ export const PopoverProvider: FunctionComponent<PropsWithChildren> = ({
       setContent(null);
 
       popover.classList.remove("slideToRight");
-    };
-
-    popover.addEventListener("animationend", handleAnimation);
-
-    return () => {
-      popover.removeEventListener("animationend", handleAnimation);
-    };
-  }, []);
+    },
+    [],
+  );
 
   return (
     <PopoverContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
-      <div ref={ref} popover="manual">
+      <div ref={ref} popover="manual" onAnimationEnd={onAnimationEnd}>
         <div
           className="d-flex y-center x-space-between g-md p-sm"
           style={{ borderBottom: "var(--color-base-dim) 1px solid" }}
