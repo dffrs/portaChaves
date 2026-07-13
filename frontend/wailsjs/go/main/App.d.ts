@@ -4,11 +4,13 @@ import {db} from '../models';
 
 export function CreateDoor(arg1:string,arg2:string,arg3:number,arg4:number):Promise<number>;
 
-export function CreateFloor(arg1:string,arg2:number):Promise<number>;
+export function CreateFloor(arg1:string):Promise<number>;
 
 export function CreateKey(arg1:string,arg2:number,arg3:number,arg4:number,arg5:string,arg6:string):Promise<number>;
 
 export function CreateLocker(arg1:string,arg2:string):Promise<number>;
+
+export function CreateZone(arg1:string,arg2:number):Promise<number>;
 
 export function EditDoor(arg1:number,arg2:string,arg3:number,arg4:number):Promise<void>;
 

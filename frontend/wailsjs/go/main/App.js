@@ -6,8 +6,8 @@ export function CreateDoor(arg1, arg2, arg3, arg4) {
   return window['go']['main']['App']['CreateDoor'](arg1, arg2, arg3, arg4);
 }
 
-export function CreateFloor(arg1, arg2) {
-  return window['go']['main']['App']['CreateFloor'](arg1, arg2);
+export function CreateFloor(arg1) {
+  return window['go']['main']['App']['CreateFloor'](arg1);
 }
 
 export function CreateKey(arg1, arg2, arg3, arg4, arg5, arg6) {
@@ -16,6 +16,10 @@ export function CreateKey(arg1, arg2, arg3, arg4, arg5, arg6) {
 
 export function CreateLocker(arg1, arg2) {
   return window['go']['main']['App']['CreateLocker'](arg1, arg2);
+}
+
+export function CreateZone(arg1, arg2) {
+  return window['go']['main']['App']['CreateZone'](arg1, arg2);
 }
 
 export function EditDoor(arg1, arg2, arg3, arg4) {

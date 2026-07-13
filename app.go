@@ -123,6 +123,10 @@ func (a *App) CreateKey(keyName string, quantity, doorID, lockerID int, statusNa
 	return a.DB.CreateKey(keyName, quantity, doorID, lockerID, statusName, statusNote)
 }
 
-func (a *App) CreateFloor(floorName string, zoneID int) (int, error) {
-	return a.DB.CreateFloor(floorName, zoneID)
+func (a *App) CreateFloor(floorName string) (int, error) {
+	return a.DB.CreateFloor(floorName)
+}
+
+func (a *App) CreateZone(zoneName string, floorID int) (int, error) {
+	return a.DB.CreateZone(zoneName, floorID)
 }

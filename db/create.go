@@ -1,11 +1,8 @@
 package db
 
 import (
-	"errors"
 	"fmt"
 )
-
-var errNotImplemented = errors.New("not implemented")
 
 func (d *Database) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	lockerName, err := trimRequired(lockerName)
@@ -113,6 +110,59 @@ func (d *Database) CreateKey(keyName string, quantity, doorID, lockerID int, sta
 	return int(keyID), nil
 }
 
-func (d *Database) CreateFloor(floorName string, zoneID int) (int, error) {
-	return 0, errNotImplemented
+func (d *Database) CreateFloor(floorName string) (int, error) {
+	floorName, err := trimRequired(floorName)
+	if err != nil {
+		return 0, fmt.Errorf("floorName: %w", err)
+	}
+
+	query := "INSERT INTO floor(name) VALUES(?)"
+
+	result, err := d.DB.Exec(query, floorName)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return 0, fmt.Errorf("floor name: %w", ErrDuplicates)
+		}
+		return 0, err
+	}
+
+	floorID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to return new floor's id: %w", err)
+	}
+
+	return int(floorID), nil
+}
+
+func (d *Database) CreateZone(zoneName string, floorID int) (int, error) {
+	err := d.ensureIDExists("floor", "floor", floorID)
+	if err != nil {
+		return 0, err
+	}
+
+	zoneName, err = trimRequired(zoneName)
+	if err != nil {
+		return 0, fmt.Errorf("zoneName: %w", err)
+	}
+
+	query := "INSERT INTO zone(name) VALUES(?)"
+
+	result, err := d.DB.Exec(query, zoneName)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return 0, fmt.Errorf("zone name: %w", ErrDuplicates)
+		}
+		return 0, err
+	}
+
+	zoneID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to return new zone's id: %w", err)
+	}
+
+	if err := d.ensureFloorZone(floorID, int(zoneID)); err != nil {
+		return 0, err
+	}
+
+	return int(zoneID), nil
 }
