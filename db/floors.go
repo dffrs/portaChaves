@@ -34,17 +34,17 @@ func (d *Database) GetFloors() ([]Floor, error) {
 
 func (d *Database) GetFloorsMetadata() ([]FloorMetadata, error) {
 	query := `
-	SELECT 
+	SELECT
 		f.id,
 		f.name,
 		(SELECT COUNT(*) FROM floor_zone as fz WHERE fz.floor_id = f.id) as num_zones,
 		COUNT(DISTINCT d.id) as num_doors,
-		COALESCE(SUM(k.quantity), 0) as qty_keys 
-	FROM 
-		floor as f 
-	LEFT JOIN 
+		COALESCE(SUM(k.quantity), 0) as qty_keys
+	FROM
+		floor as f
+	LEFT JOIN
 		door as d ON f.id = d.floor_id
-	LEFT JOIN 
+	LEFT JOIN
 		'key' as k ON k.door_id = d.id
 	GROUP BY f.id
 	`
