@@ -40,44 +40,42 @@ func (d *Database) GetFloors() ([]Floor, error) {
 	return result, nil
 }
 
-func (d *Database) getDoorsForFloor(ctx context.Context, tx *sql.Tx, floorID int) ([]DoorsByFloor, error) {
+func (d *Database) getDoorsForFloor(ctx context.Context, tx *sql.Tx, floorID int) (doors []DoorsByFloor, numOfDoors int, err error) {
 	query := `
 	SELECT
-		d.id,
-		d.name,
-		d.description,
-		z.id,
-		z.name
-	FROM
-		floor as f
-	LEFT JOIN
-		door as d ON d.floor_id = f.id
-	LEFT JOIN
-		zone as z ON z.id = d.zone_id
-	WHERE
-		f.id = ?
-	ORDER BY 
+    d.id,
+    d.name,
+    d.description,
+    z.id,
+    z.name
+  FROM
+		door AS d
+  LEFT JOIN
+		zone AS z ON z.id = d.zone_id
+  WHERE
+		d.floor_id = ?
+  ORDER BY
 		d.id, z.id
 	`
 
 	rows, err := tx.QueryContext(ctx, query, floorID)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	defer rows.Close()
 
-	doorsByFloor := []DoorsByFloor{}
+	doors = []DoorsByFloor{}
 
 	for rows.Next() {
 		var doorID, zoneID sql.NullInt64
 		var doorName, doorDescription, zoneName sql.NullString
 
 		if err := rows.Scan(&doorID, &doorName, &doorDescription, &zoneID, &zoneName); err != nil {
-			return nil, err
+			return nil, 0, err
 		}
 
 		if doorID.Valid && zoneID.Valid {
-			doorsByFloor = append(doorsByFloor, DoorsByFloor{
+			doors = append(doors, DoorsByFloor{
 				DoorID:          int(doorID.Int64),
 				DoorName:        doorName.String,
 				DoorDescription: doorDescription.String,
@@ -88,113 +86,113 @@ func (d *Database) getDoorsForFloor(ctx context.Context, tx *sql.Tx, floorID int
 	}
 
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 
-	return doorsByFloor, nil
+	return doors, len(doors), nil
 }
 
-func (d *Database) getZonesForFloor(ctx context.Context, tx *sql.Tx, floorID int) ([]Zone, error) {
+func (d *Database) getZonesForFloor(ctx context.Context, tx *sql.Tx, floorID int) (zones []Zone, numOfZones int, err error) {
 	query := `
 	SELECT
-		z.id,
-		z.name
-	FROM 
-		floor as f
-	LEFT JOIN
-		floor_zone as fz ON fz.floor_id = f.id
-	LEFT JOIN 
-		zone as z ON fz.zone_id = z.id
-	WHERE
-		f.id = ?
-	ORDER BY
-		f.id, z.id;
+    z.id,
+    z.name
+  FROM 
+		floor_zone AS fz
+  LEFT JOIN 
+		zone AS z ON z.id = fz.zone_id
+  WHERE 
+		fz.floor_id = ?
+  ORDER BY
+		z.id
 	`
 
 	rows, err := tx.QueryContext(ctx, query, floorID)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	defer rows.Close()
 
-	result := []Zone{}
+	zones = []Zone{}
 
 	for rows.Next() {
 		var zoneID sql.NullInt64
 		var zoneName sql.NullString
 
 		if err := rows.Scan(&zoneID, &zoneName); err != nil {
-			return nil, err
+			return nil, 0, err
 		}
 
 		if zoneID.Valid {
-			result = append(result, Zone{ZoneID: int(zoneID.Int64), ZoneName: zoneName.String})
+			zones = append(zones, Zone{ZoneID: int(zoneID.Int64), ZoneName: zoneName.String})
 		}
 	}
 
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 
-	return result, nil
+	return zones, len(zones), nil
 }
 
-func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int) ([]KeysByFloor, error) {
+func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int) (keys []KeysByFloor, keyQuantity int, err error) {
 	query := `
 	SELECT
-		k.id,
-		k.name,
-		k.description,
-		s.name,
-		k.status_note,
-		k.quantity
-	FROM
-		floor as f
-	LEFT JOIN
-		door as d ON f.id = d.floor_id
-	LEFT JOIN
-		"key" as k ON k.door_id = d.id
-	LEFT JOIN
-		status as s ON k.status_id = s.id
-	WHERE
-		f.id = ?
-	ORDER BY 
-		f.id, k.id
+    k.id,
+    k.name,
+    k.description,
+    s.name,
+    k.status_note,
+    k.quantity
+  FROM 
+		door AS d
+  LEFT JOIN 
+		"key" AS k ON k.door_id = d.id
+  LEFT JOIN 
+		status AS s ON s.id = k.status_id
+  WHERE 
+		d.floor_id = ?
+  ORDER BY 
+		k.id
 	`
 
 	rows, err := tx.QueryContext(ctx, query, floorID)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	defer rows.Close()
 
-	keysForFloor := []KeysByFloor{}
+	keys = []KeysByFloor{}
 
 	for rows.Next() {
-		var keyID, keyQuantity sql.NullInt64
+		var keyID, qty sql.NullInt64
 		var keyName, keyDescription, statusName, statusNote sql.NullString
 
-		if err := rows.Scan(&keyID, &keyName, &keyDescription, &statusName, &statusNote, &keyQuantity); err != nil {
-			return nil, err
+		if err := rows.Scan(&keyID, &keyName, &keyDescription, &statusName, &statusNote, &qty); err != nil {
+			return nil, 0, err
 		}
 
 		if keyID.Valid {
-			keysForFloor = append(keysForFloor, KeysByFloor{
+			keys = append(keys, KeysByFloor{
 				KeyID:          int(keyID.Int64),
 				KeyName:        keyName.String,
 				KeyDescription: keyDescription.String,
 				KeyStatus:      statusName.String,
 				KeyStatusNote:  statusNote.String,
-				KeyQuantity:    int(keyQuantity.Int64),
+				KeyQuantity:    int(qty.Int64),
 			})
 		}
 	}
 
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 
-	return keysForFloor, nil
+	for _, v := range keys {
+		keyQuantity += v.KeyQuantity
+	}
+
+	return keys, keyQuantity, nil
 }
 
 func (d *Database) GetFloorsMetadata() ([]FloorMetadata, error) {
@@ -233,27 +231,30 @@ func (d *Database) GetFloorsMetadata() ([]FloorMetadata, error) {
 			return nil, err
 		}
 
-		doors, err := d.getDoorsForFloor(ctx, tx, floorID)
+		doors, numOfDoors, err := d.getDoorsForFloor(ctx, tx, floorID)
 		if err != nil {
 			return nil, fmt.Errorf("could not get doors for floor: %w", err)
 		}
 
-		zones, err := d.getZonesForFloor(ctx, tx, floorID)
+		zones, numOfZones, err := d.getZonesForFloor(ctx, tx, floorID)
 		if err != nil {
 			return nil, fmt.Errorf("could not get zones for floor: %w", err)
 		}
 
-		keys, err := d.getKeysForFloor(ctx, tx, floorID)
+		keys, keysQuantity, err := d.getKeysForFloor(ctx, tx, floorID)
 		if err != nil {
 			return nil, fmt.Errorf("could not get keys for floor: %w", err)
 		}
 
 		metadata = append(metadata, FloorMetadata{
-			FloorID:   floorID,
-			FloorName: floorName,
-			Doors:     doors,
-			Zones:     zones,
-			Keys:      keys,
+			FloorID:             floorID,
+			FloorName:           floorName,
+			Doors:               doors,
+			NumberOfDoors:       numOfDoors,
+			Zones:               zones,
+			NumberOfZones:       numOfZones,
+			Keys:                keys,
+			KeyQuantityForFloor: keysQuantity,
 		})
 	}
 

@@ -37,7 +37,7 @@ export const columns = [
     },
   },
   {
-    key: "qtyKeys",
+    key: "keysQuantityForFloor",
     title: "Qtd. Chaves",
     width: "5ch",
     Renderer: ({ value }) => {

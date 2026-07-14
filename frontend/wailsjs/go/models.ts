@@ -79,8 +79,11 @@ export namespace db {
 	    floorID: number;
 	    floorName: string;
 	    doors: DoorsByFloor[];
+	    numberOfDoors: number;
 	    zones: Zone[];
+	    numberOfZones: number;
 	    keys: KeysByFloor[];
+	    keysQuantityForFloor: number;
 	
 	    static createFrom(source: any = {}) {
 	        return new FloorMetadata(source);
@@ -91,8 +94,11 @@ export namespace db {
 	        this.floorID = source["floorID"];
 	        this.floorName = source["floorName"];
 	        this.doors = this.convertValues(source["doors"], DoorsByFloor);
+	        this.numberOfDoors = source["numberOfDoors"];
 	        this.zones = this.convertValues(source["zones"], Zone);
+	        this.numberOfZones = source["numberOfZones"];
 	        this.keys = this.convertValues(source["keys"], KeysByFloor);
+	        this.keysQuantityForFloor = source["keysQuantityForFloor"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {

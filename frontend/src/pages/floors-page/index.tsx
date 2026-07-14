@@ -20,8 +20,15 @@ export const FloorsPage: FunctionComponent<{
   const filteredRows = useMemo(() => {
     if (!filter) return rows;
 
-    return rows.filter(({ floorName, numberOfDoors, numberOfZones, qtyKeys }) =>
-      doesRowInclude(filter, floorName, numberOfDoors, numberOfZones, qtyKeys),
+    return rows.filter(
+      ({ floorName, numberOfDoors, numberOfZones, keysQuantityForFloor }) =>
+        doesRowInclude(
+          filter,
+          floorName,
+          numberOfDoors,
+          numberOfZones,
+          keysQuantityForFloor,
+        ),
     );
   }, [rows, filter]);
 
