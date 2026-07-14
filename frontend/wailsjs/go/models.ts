@@ -19,6 +19,26 @@ export namespace db {
 	        this.floorName = source["floorName"];
 	    }
 	}
+	export class FloorMetadata {
+	    floorID: number;
+	    floorName: string;
+	    numberOfZones: number;
+	    numberOfDoors: number;
+	    qtyKeys: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new FloorMetadata(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.floorID = source["floorID"];
+	        this.floorName = source["floorName"];
+	        this.numberOfZones = source["numberOfZones"];
+	        this.numberOfDoors = source["numberOfDoors"];
+	        this.qtyKeys = source["qtyKeys"];
+	    }
+	}
 	export class SimpleKey {
 	    name: string;
 	    description: string;

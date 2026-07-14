@@ -24,6 +24,8 @@ export function GetDoors():Promise<Array<db.ResultForDoorsPage>>;
 
 export function GetFloors():Promise<Array<db.Floor>>;
 
+export function GetFloorsMetadata():Promise<Array<db.FloorMetadata>>;
+
 export function GetKeys():Promise<Array<db.ResultForKeysPage>>;
 
 export function GetKeysForDoor(arg1:number):Promise<Array<db.ResultForKeysPage>>;
@@ -31,6 +33,8 @@ export function GetKeysForDoor(arg1:number):Promise<Array<db.ResultForKeysPage>>
 export function GetKeysSummary():Promise<Record<string, number>>;
 
 export function GetNumberOfDoors():Promise<number>;
+
+export function GetNumberOfFloors():Promise<number>;
 
 export function GetNumberOfKeys():Promise<number>;
 

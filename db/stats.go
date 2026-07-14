@@ -36,6 +36,20 @@ func (d *Database) GetNumberOfLockers() (int, error) {
 	return numberOfLockers, nil
 }
 
+func (d *Database) GetNumberOfFloors() (int, error) {
+	query := `
+		SELECT COUNT(DISTINCT floor.id)
+		FROM floor
+	`
+	var numberOfFloors int
+	err := d.DB.QueryRow(query).Scan(&numberOfFloors)
+	if err != nil {
+		return 0, err
+	}
+
+	return numberOfFloors, nil
+}
+
 func (d *Database) GetKeysSummary() (map[string]int, error) {
 	query := `
 		SELECT s.name, COUNT(DISTINCT k.id)

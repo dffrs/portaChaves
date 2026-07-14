@@ -12,6 +12,7 @@ import { Plus } from "lucide-react";
 export * from "./keys-page";
 export * from "./doors-page";
 export * from "./archives-page";
+export * from "./floors-page";
 
 export type RowsMetaData = {
   current: number;

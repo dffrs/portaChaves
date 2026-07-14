@@ -46,6 +46,10 @@ export function GetFloors() {
   return window['go']['main']['App']['GetFloors']();
 }
 
+export function GetFloorsMetadata() {
+  return window['go']['main']['App']['GetFloorsMetadata']();
+}
+
 export function GetKeys() {
   return window['go']['main']['App']['GetKeys']();
 }
@@ -60,6 +64,10 @@ export function GetKeysSummary() {
 
 export function GetNumberOfDoors() {
   return window['go']['main']['App']['GetNumberOfDoors']();
+}
+
+export function GetNumberOfFloors() {
+  return window['go']['main']['App']['GetNumberOfFloors']();
 }
 
 export function GetNumberOfKeys() {

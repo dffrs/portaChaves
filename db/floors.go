@@ -32,6 +32,9 @@ func (d *Database) GetFloors() ([]Floor, error) {
 	return result, nil
 }
 
+// FIXME: Instead of returning counts, return slices of doors, zones, keys instead. Then FE calls .length on them.
+// This way, this function can also be used in 'EditFloors' popover
+
 func (d *Database) GetFloorsMetadata() ([]FloorMetadata, error) {
 	query := `
 	SELECT

@@ -67,6 +67,10 @@ func (a *App) GetNumberOfLockers() (int, error) {
 	return a.DB.GetNumberOfLockers()
 }
 
+func (a *App) GetNumberOfFloors() (int, error) {
+	return a.DB.GetNumberOfFloors()
+}
+
 func (a *App) GetArchivesWithKeys() ([]db.LockerKey, error) {
 	return a.DB.GetArchivesWithKeys()
 }

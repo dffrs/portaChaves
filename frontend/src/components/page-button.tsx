@@ -1,4 +1,4 @@
-import { Archive, DoorClosed, Key, LucideIcon } from "lucide-react";
+import { Archive, Building2, DoorClosed, Key, LucideIcon } from "lucide-react";
 import { PAGES, Pages } from "../util";
 import { QueryKey, useQuery } from "../hooks";
 import { Badge, Button } from "./";
@@ -27,6 +27,13 @@ export const PAGE_BUTTONS: PageButtonConfig[] = [
     queryKey: "numberOfDoors",
     fn: DB.GetNumberOfDoors,
     Icon: DoorClosed,
+  },
+  {
+    id: PAGES.FLOORS,
+    name: "Pisos",
+    queryKey: "numberOfFloors",
+    fn: DB.GetNumberOfFloors,
+    Icon: Building2,
   },
   {
     id: PAGES.LOCKERS,

@@ -10,10 +10,13 @@ import {
 } from "./components";
 import { type Pages, PAGES } from "./util";
 import { Suspense, useState } from "react";
-import { PageContent } from "./pages";
-import { ArchivesPage } from "./pages/archives-page";
-import { DoorsPage } from "./pages/doors-page";
-import { KeysPage } from "./pages/keys-page";
+import {
+  FloorsPage,
+  PageContent,
+  ArchivesPage,
+  DoorsPage,
+  KeysPage,
+} from "./pages";
 
 function App() {
   const [page, setPage] = useState<Pages>(() => PAGES.KEYS);
@@ -66,6 +69,8 @@ function App() {
               return <KeysPage {...rest} />;
             case PAGES.DOORS:
               return <DoorsPage {...rest} />;
+            case PAGES.FLOORS:
+              return <FloorsPage {...rest} />;
             case PAGES.LOCKERS:
               return <ArchivesPage {...rest} />;
             case PAGES.HOME_PAGE:
