@@ -5,6 +5,26 @@ export namespace db {
 	    Warning = "warning",
 	    Error = "error",
 	}
+	export class DoorsByFloor {
+	    doorID: number;
+	    doorName: string;
+	    doorDescription: string;
+	    zoneID: number;
+	    zoneName: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new DoorsByFloor(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.doorID = source["doorID"];
+	        this.doorName = source["doorName"];
+	        this.doorDescription = source["doorDescription"];
+	        this.zoneID = source["zoneID"];
+	        this.zoneName = source["zoneName"];
+	    }
+	}
 	export class Floor {
 	    floorID: number;
 	    floorName: string;
@@ -19,12 +39,48 @@ export namespace db {
 	        this.floorName = source["floorName"];
 	    }
 	}
+	export class KeysByFloor {
+	    keyID: number;
+	    keyName: string;
+	    keyDescription: string;
+	    keyQuantity: number;
+	    keyStatus: string;
+	    keyStatusNote: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new KeysByFloor(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.keyID = source["keyID"];
+	        this.keyName = source["keyName"];
+	        this.keyDescription = source["keyDescription"];
+	        this.keyQuantity = source["keyQuantity"];
+	        this.keyStatus = source["keyStatus"];
+	        this.keyStatusNote = source["keyStatusNote"];
+	    }
+	}
+	export class Zone {
+	    zoneID: number;
+	    zoneName: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Zone(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.zoneID = source["zoneID"];
+	        this.zoneName = source["zoneName"];
+	    }
+	}
 	export class FloorMetadata {
 	    floorID: number;
 	    floorName: string;
-	    numberOfZones: number;
-	    numberOfDoors: number;
-	    qtyKeys: number;
+	    doors: DoorsByFloor[];
+	    zones: Zone[];
+	    keys: KeysByFloor[];
 	
 	    static createFrom(source: any = {}) {
 	        return new FloorMetadata(source);
@@ -34,11 +90,30 @@ export namespace db {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.floorID = source["floorID"];
 	        this.floorName = source["floorName"];
-	        this.numberOfZones = source["numberOfZones"];
-	        this.numberOfDoors = source["numberOfDoors"];
-	        this.qtyKeys = source["qtyKeys"];
+	        this.doors = this.convertValues(source["doors"], DoorsByFloor);
+	        this.zones = this.convertValues(source["zones"], Zone);
+	        this.keys = this.convertValues(source["keys"], KeysByFloor);
 	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
 	}
+	
 	export class SimpleKey {
 	    name: string;
 	    description: string;
@@ -160,20 +235,6 @@ export namespace db {
 	    }
 	}
 	
-	export class Zone {
-	    zoneID: number;
-	    zoneName: string;
-	
-	    static createFrom(source: any = {}) {
-	        return new Zone(source);
-	    }
-	
-	    constructor(source: any = {}) {
-	        if ('string' === typeof source) source = JSON.parse(source);
-	        this.zoneID = source["zoneID"];
-	        this.zoneName = source["zoneName"];
-	    }
-	}
 
 }
 
