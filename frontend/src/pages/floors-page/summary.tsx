@@ -1,0 +1,146 @@
+import { FunctionComponent } from "react";
+import { db } from "../../../wailsjs/go/models.ts";
+import { DoorClosed, Key, MapPin, Pencil } from "lucide-react";
+import { Badge, Button, Card, Status } from "../../components";
+
+export const Summary: FunctionComponent<{
+  row: db.FloorMetadata;
+  onPopoverClose: () => void;
+}> = ({ row }) => {
+  return (
+    <div className="d-flex flex-column x-space-between h-full">
+      <div
+        className="d-flex y-start flex-column w-full"
+        style={{ width: "250px" }}
+      >
+        <span className="d-flex flex-column p-sm y-start g-sm">
+          <p className="font-md ink-muted">Total de Zonas</p>
+          <p className="font-lg ink-base">
+            {String(row.numberOfZones)}{" "}
+            <span className="font-sm ink-dim">
+              {Number(row.numberOfZones) === 1 ? "zona" : "zonas"}
+            </span>
+          </p>
+        </span>
+        <span className="d-flex flex-column p-sm y-start g-sm">
+          <p className="font-md ink-muted">Total de Portas</p>
+          <p className="font-lg ink-base">
+            {String(row.numberOfDoors)}{" "}
+            <span className="font-sm ink-dim">
+              {Number(row.numberOfDoors) === 1 ? "porta" : "portas"}
+            </span>
+          </p>
+        </span>
+        <span className="d-flex flex-column p-sm y-start g-sm">
+          <p className="font-md ink-muted">Total de Chaves</p>
+          <p className="font-lg ink-base">
+            {String(row.keysQuantityForFloor)}{" "}
+            <span className="font-sm ink-dim">
+              {Number(row.keysQuantityForFloor) === 1 ? "chave" : "chaves"}
+            </span>
+          </p>
+        </span>
+        <span className="d-flex flex-column p-sm y-start g-sm w-full">
+          <p className="font-md ink-muted">Zonas</p>
+          <ul className="d-flex flex-column g-sm w-full">
+            {row.zones.length === 0 ? (
+              <li className="font-sm ink-dim text-start">sem zonas</li>
+            ) : (
+              row.zones.map((zone) => (
+                <li
+                  key={zone.zoneID}
+                  className="d-flex w-full flex-column g-sm y-start"
+                >
+                  <Card className="base d-flex flex-column y-start g-sm p-sm">
+                    <span className="d-flex y-center g-sm font-sm weight-md ink-base">
+                      <MapPin size={15} />
+                      <p>{zone.zoneName}</p>
+                    </span>
+                  </Card>
+                </li>
+              ))
+            )}
+          </ul>
+        </span>
+        <span className="d-flex flex-column p-sm y-start g-sm w-full">
+          <p className="font-md ink-muted">Portas</p>
+          <ul className="d-flex flex-column g-sm w-full">
+            {row.doors.length === 0 ? (
+              <li className="font-sm ink-dim text-start">sem portas</li>
+            ) : (
+              row.doors.map((door) => (
+                <li
+                  key={door.doorID}
+                  className="d-flex w-full flex-column g-sm y-start"
+                >
+                  <Card className="base d-flex flex-column y-start g-sm p-sm">
+                    <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
+                      {door.doorName}
+                      <DoorClosed size={15} />
+                    </p>
+                    <p className="font-sm ink-dim text-start">
+                      {door.doorDescription || "Sem info."}
+                    </p>
+                    <span
+                      className="d-flex y-center g-sm font-sm ink-dim"
+                      style={{ paddingTop: "var(--spacing-sm)" }}
+                    >
+                      <MapPin size={15} />
+                      <p>{door.zoneName}</p>
+                    </span>
+                  </Card>
+                </li>
+              ))
+            )}
+          </ul>
+        </span>
+        <span className="d-flex flex-column p-sm y-start g-sm w-full">
+          <p className="font-md ink-muted">Chaves</p>
+          <ul className="d-flex flex-column g-sm w-full">
+            {row.keys.length === 0 ? (
+              <li className="font-sm ink-dim text-start">sem chaves</li>
+            ) : (
+              row.keys.map((key) => (
+                <li
+                  key={key.keyID}
+                  className="d-flex w-full flex-column g-sm y-start"
+                >
+                  <Card className="base d-flex flex-column y-start g-sm p-sm">
+                    <p className="font-sm weight-md ink-base d-flex y-center x-space-between w-full">
+                      {key.keyName}
+                      <Badge variant="neutral" className="font-sm">
+                        <Key size={15} />
+                        {key.keyQuantity}
+                      </Badge>
+                    </p>
+                    <p className="font-sm ink-dim text-start">
+                      {key.keyDescription || "Sem info."}
+                    </p>
+                    <span
+                      className="d-flex y-center g-sm font-sm ink-dim"
+                      style={{ paddingTop: "var(--spacing-sm)" }}
+                    >
+                      <Status variant="icon" value={key.keyStatus} />
+                    </span>
+                  </Card>
+                </li>
+              ))
+            )}
+          </ul>
+        </span>
+      </div>
+      <div
+        className="d-flex y-center x-center g-md p-sm w-full"
+        style={{
+          borderTop: "var(--color-base-dim) 1px solid",
+          margin: "0",
+        }}
+      >
+        <Button variant="secondary" className="font-sm ink-muted">
+          <Pencil />
+          <p>Editar este piso</p>
+        </Button>
+      </div>
+    </div>
+  );
+};

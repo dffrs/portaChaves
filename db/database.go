@@ -80,7 +80,7 @@ type KeysByFloor struct {
 	KeyName        string `json:"keyName"`
 	KeyDescription string `json:"keyDescription"`
 	KeyQuantity    int    `json:"keyQuantity"`
-	KeyStatus      string `json:"keyStatus"`
+	KeyStatus      string `json:"keyStatus"` // FIXME: should be archive, not status
 	KeyStatusNote  string `json:"keyStatusNote"`
 }
 

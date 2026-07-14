@@ -2,6 +2,7 @@ import { useEffect, useMemo, type FunctionComponent } from "react";
 import { NotFound, Table, usePopover } from "../../components";
 import { columns } from "./util";
 import { Building2 } from "lucide-react";
+import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetFloorsMetadata } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
@@ -13,7 +14,7 @@ export const FloorsPage: FunctionComponent<{
   setAddContent: (arg: AddDialogContent) => void;
   closeAddDialog: () => void;
 }> = ({ filter, setRowsMetaData }) => {
-  const { open } = usePopover();
+  const { open, close } = usePopover();
 
   const rows = useQuery({ fn: GetFloorsMetadata, key: "getFloorsMetadata" });
 
@@ -53,11 +54,11 @@ export const FloorsPage: FunctionComponent<{
       <Table
         columns={columns}
         rows={filteredRows}
-        onRowClick={async (row) => {
+        onRowClick={(row) => {
           open({
             title: String(row.floorName),
             icon: <Building2 />,
-            content: <></>,
+            content: <Summary row={row} onPopoverClose={close} />,
           });
         }}
       />
