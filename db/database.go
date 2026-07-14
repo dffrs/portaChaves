@@ -67,6 +67,14 @@ type Zone struct {
 	ZoneName string `json:"zoneName"`
 }
 
+type FloorMetadata struct {
+	FloorID       int    `json:"floorID"`
+	FloorName     string `json:"floorName"`
+	NumberOfZones int    `json:"numberOfZones"`
+	NumberOfDoors int    `json:"numberOfDoors"`
+	QtyKeys       int    `json:"qtyKeys"`
+}
+
 func New(dbPath string) (*Database, error) {
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0o755); err != nil {

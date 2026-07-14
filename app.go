@@ -130,3 +130,7 @@ func (a *App) CreateFloor(floorName string) (int, error) {
 func (a *App) CreateZone(zoneName string, floorID int) (int, error) {
 	return a.DB.CreateZone(zoneName, floorID)
 }
+
+func (a *App) GetFloorsMetadata() ([]db.FloorMetadata, error) {
+	return a.DB.GetFloorsMetadata()
+}
