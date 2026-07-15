@@ -15,7 +15,7 @@ export const ZonesPage: FunctionComponent<{
 }> = ({ filter, setRowsMetaData }) => {
   const { open } = usePopover();
 
-  const rows = useQuery({ fn: GetZonesMetadata, key: "getFloorsMetadata" });
+  const rows = useQuery({ fn: GetZonesMetadata, key: "getZonesMetadata" });
 
   const filteredRows = useMemo(() => {
     if (!filter) return rows;
