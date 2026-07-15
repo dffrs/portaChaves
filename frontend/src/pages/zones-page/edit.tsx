@@ -25,12 +25,14 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
       ev.preventDefault();
 
       const form = ev.currentTarget;
-      const values = Object.fromEntries(new FormData(form));
 
-      const name = String(values[EDIT_PAYLOAD.ZONE_NAME]);
-      const selectedFloorID = Number(values[EDIT_PAYLOAD.FLOOR_ID]);
+      const formData = new FormData(form);
 
-      EditZone(zoneToEdit.zoneID, name, selectedFloorID).then(() => {
+      const name = String(formData.get(EDIT_PAYLOAD.ZONE_NAME));
+      const selectedFloorIDs =
+        formData.getAll(EDIT_PAYLOAD.FLOOR_ID)?.map(Number) ?? [];
+
+      EditZone(zoneToEdit.zoneID, name, selectedFloorIDs).then(() => {
         invalidateKey(
           "getZonesMetadata",
           "getZonesByFloor",
@@ -68,11 +70,13 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
       <div className="d-flex flex-column g-sm y-start w-full">
         <label htmlFor="floorID">Piso</label>
         <Select
+          multiple
           required
           id="floorID"
           className="w-full"
+          placeholder="Ex.: Piso 1..."
           name={EDIT_PAYLOAD.FLOOR_ID}
-          defaultValue={String(zoneToEdit.floors[0].floorID)}
+          defaultValue={[String(zoneToEdit.floors[0].floorID)]}
           items={floors.map(({ floorID, floorName }) => ({
             value: String(floorID),
             label: floorName,

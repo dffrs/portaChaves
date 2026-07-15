@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import {
   forwardRef,
   ReactNode,
@@ -25,12 +25,9 @@ export type SelectGroup = {
 
 export type SelectItem = SelectOption | SelectGroup;
 
-type SelectProps = {
+type SelectPropsBase = {
   name: string;
   items: SelectItem[];
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
   placeholder?: string;
   disabled?: boolean;
   required?: boolean;
@@ -41,9 +38,46 @@ type SelectProps = {
   listClassName?: string;
   optionClassName?: string;
   groupLabelClassName?: string;
-  renderValue?: (option: SelectOption | undefined) => ReactNode;
   renderOption?: (option: SelectOption, selected: boolean) => ReactNode;
 };
+
+export type SingleSelectProps = SelectPropsBase & {
+  multiple?: false;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  renderValue?: (option: SelectOption | undefined) => ReactNode;
+};
+
+export type MultipleSelectProps = SelectPropsBase & {
+  multiple: true;
+  value?: string[];
+  defaultValue?: string[];
+  onChange?: (value: string[]) => void;
+  renderValue?: (options: SelectOption[]) => ReactNode;
+};
+
+export type SelectProps = SingleSelectProps | MultipleSelectProps;
+
+export function getSelectFormValues(
+  formData: FormData,
+  name: string,
+  multiple: true,
+): string[];
+export function getSelectFormValues(
+  formData: FormData,
+  name: string,
+  multiple: false,
+): string;
+export function getSelectFormValues(
+  formData: FormData,
+  name: string,
+  multiple: boolean,
+) {
+  return multiple
+    ? formData.getAll(name).map(String)
+    : String(formData.get(name) ?? "");
+}
 
 function isGroup(item: SelectItem): item is SelectGroup {
   return "options" in item;
@@ -60,14 +94,90 @@ function findOption(
   return flattenItems(items).find((option) => option.value === value);
 }
 
+function findOptions(items: SelectItem[], values: string[]): SelectOption[] {
+  const flat = flattenItems(items);
+  return values
+    .map((value) => flat.find((option) => option.value === value))
+    .filter((option): option is SelectOption => option !== undefined);
+}
+
+function externalToInternal(
+  multiple: boolean,
+  external: string | string[] | undefined,
+): string[] {
+  if (multiple) return (external as string[] | undefined) ?? [];
+  const single = external as string | undefined;
+  return single ? [single] : [];
+}
+
+function defaultInternalValues(
+  multiple: boolean,
+  props: SelectProps,
+): string[] {
+  if (multiple) {
+    return (props as MultipleSelectProps).defaultValue ?? [];
+  }
+  const single = (props as SingleSelectProps).defaultValue ?? "";
+  return single ? [single] : [];
+}
+
+type SelectTriggerValueSingleProps = {
+  selectedOption: SelectOption | undefined;
+  placeholder: string;
+  renderValue?: (option: SelectOption | undefined) => ReactNode;
+};
+
+const SelectTriggerValueSingle = ({
+  selectedOption,
+  placeholder,
+  renderValue,
+}: SelectTriggerValueSingleProps) => {
+  if (renderValue) return renderValue(selectedOption);
+  return selectedOption?.label ?? placeholder;
+};
+
+type SelectTriggerValueMultipleProps = {
+  selectedOptions: SelectOption[];
+  placeholder: string;
+  renderValue?: (options: SelectOption[]) => ReactNode;
+  onRemove: (value: string) => void;
+};
+
+const SelectTriggerValueMultiple = ({
+  selectedOptions,
+  placeholder,
+  renderValue,
+  onRemove,
+}: SelectTriggerValueMultipleProps) => {
+  if (renderValue) return renderValue(selectedOptions);
+
+  if (selectedOptions.length === 0) {
+    return <span className="select-placeholder">{placeholder}</span>;
+  }
+
+  return selectedOptions.map((option) => (
+    <span key={option.value} className="select-pill">
+      <span className="select-pill-label">{option.label}</span>
+      <span
+        role="button"
+        className="select-pill-remove"
+        aria-label={`Remove ${typeof option.label === "string" ? option.label : option.value}`}
+        onClick={(event) => {
+          event.stopPropagation();
+          onRemove(option.value);
+        }}
+      >
+        <X size={12} aria-hidden="true" />
+      </span>
+    </span>
+  ));
+};
+
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  (
-    {
+  (props, ref) => {
+    const {
       name,
       items,
-      value,
-      defaultValue = "",
-      onChange,
       placeholder = "Select…",
       disabled = false,
       required = false,
@@ -78,11 +188,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       listClassName,
       optionClassName,
       groupLabelClassName,
-      renderValue,
       renderOption,
-    },
-    ref,
-  ) => {
+      multiple = false,
+    } = props;
+
+    const singleNativeDefault = !multiple
+      ? ((props as SingleSelectProps).defaultValue ?? "")
+      : "";
+
     const generatedId = useId();
     const selectId = id ?? generatedId;
     const listboxId = `${selectId}-listbox`;
@@ -92,24 +205,35 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
 
-    const isControlled = value !== undefined;
-    const [internalValue, setInternalValue] = useState(defaultValue);
-    const selectedValue = isControlled ? value : internalValue;
+    const isControlled = props.value !== undefined;
+    const [internalValues, setInternalValues] = useState(() =>
+      defaultInternalValues(multiple, props),
+    );
+
+    const selectedValues: string[] = isControlled
+      ? externalToInternal(multiple, props.value)
+      : internalValues;
 
     const [open, setOpen] = useState(false);
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
     const options = useMemo(() => flattenItems(items), [items]);
-    const selectedOption = useMemo(
-      () => findOption(items, selectedValue),
-      [items, selectedValue],
+    const selectedOptions = useMemo(
+      () => findOptions(items, selectedValues),
+      [items, selectedValues],
     );
+    const selectedOption = selectedOptions[0];
     const enabledOptions = useMemo(
       () => options.filter((option) => !option.disabled),
       [options],
     );
 
     useImperativeHandle(ref, () => nativeRef.current as HTMLSelectElement);
+
+    const isOptionSelected = useCallback(
+      (optionValue: string) => selectedValues.includes(optionValue),
+      [selectedValues],
+    );
 
     useEffect(() => {
       const list = listRef.current;
@@ -123,36 +247,89 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       );
     }, [open]);
 
-    const syncNativeSelect = useCallback((nextValue: string) => {
-      const native = nativeRef.current;
-      if (!native || native.value === nextValue) return;
+    const syncNativeSelect = useCallback(
+      (nextValues: string[]) => {
+        const native = nativeRef.current;
+        if (!native) return;
 
-      native.value = nextValue;
-      native.dispatchEvent(new Event("input", { bubbles: true }));
-      native.dispatchEvent(new Event("change", { bubbles: true }));
-    }, []);
+        const singleValue = nextValues[0] ?? "";
+        let changed = false;
+
+        Array.from(native.options).forEach((option) => {
+          const shouldSelect = multiple
+            ? nextValues.includes(option.value)
+            : option.value === singleValue;
+
+          if (option.selected !== shouldSelect) {
+            option.selected = shouldSelect;
+            changed = true;
+          }
+        });
+
+        if (!multiple && native.value !== singleValue) {
+          native.value = singleValue;
+          changed = true;
+        }
+
+        if (changed) {
+          native.dispatchEvent(new Event("input", { bubbles: true }));
+          native.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      },
+      [multiple],
+    );
+
+    const applyValues = useCallback(
+      (nextValues: string[]) => {
+        if (!isControlled) setInternalValues(nextValues);
+
+        if (multiple) {
+          (props as MultipleSelectProps).onChange?.(nextValues);
+        } else {
+          (props as SingleSelectProps).onChange?.(nextValues[0] ?? "");
+        }
+
+        syncNativeSelect(nextValues);
+      },
+      [isControlled, multiple, props, syncNativeSelect],
+    );
 
     const selectOption = useCallback(
       (nextValue: string) => {
         const option = findOption(items, nextValue);
         if (!option || option.disabled) return;
 
-        if (!isControlled) setInternalValue(nextValue);
-        onChange?.(nextValue);
-        syncNativeSelect(nextValue);
-        setOpen(false);
-        setHighlightedIndex(-1);
+        const nextValues = multiple
+          ? selectedValues.includes(nextValue)
+            ? selectedValues.filter((value) => value !== nextValue)
+            : [...selectedValues, nextValue]
+          : [nextValue];
+
+        applyValues(nextValues);
+
+        if (!multiple) {
+          setOpen(false);
+          setHighlightedIndex(-1);
+        }
       },
-      [isControlled, items, onChange, syncNativeSelect],
+      [applyValues, items, multiple, selectedValues],
+    );
+
+    const removeValue = useCallback(
+      (valueToRemove: string) => {
+        if (!multiple) return;
+        applyValues(selectedValues.filter((value) => value !== valueToRemove));
+      },
+      [applyValues, multiple, selectedValues],
     );
 
     useEffect(() => {
-      syncNativeSelect(selectedValue);
+      syncNativeSelect(selectedValues);
 
       // NOTE: after syncing the native value, bubble change when disabled, items, or required change
       // Important for form validation (it fixes scenario where HTML validation constraints skips "disabled + required" fields)
       nativeRef.current?.dispatchEvent(new Event("change", { bubbles: true }));
-    }, [selectedValue, syncNativeSelect, disabled, items, required]);
+    }, [selectedValues, syncNativeSelect, disabled, items, required]);
 
     const updateListPosition = useCallback(() => {
       const trigger = triggerRef.current;
@@ -223,11 +400,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     useEffect(() => {
       if (!open) return;
 
-      const selectedIndex = enabledOptions.findIndex(
-        (option) => option.value === selectedValue,
+      const selectedIndex = enabledOptions.findIndex((option) =>
+        isOptionSelected(option.value),
       );
       setHighlightedIndex(selectedIndex >= 0 ? selectedIndex : 0);
-    }, [open, enabledOptions, selectedValue]);
+    }, [open, enabledOptions, isOptionSelected]);
 
     const moveHighlight = (direction: 1 | -1) => {
       if (enabledOptions.length === 0) return;
@@ -277,10 +454,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       }
     };
 
-    const displayValue = renderValue
-      ? renderValue(selectedOption)
-      : (selectedOption?.label ?? placeholder);
-
     let optionIndex = -1;
 
     return (
@@ -295,18 +468,19 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           form={form}
           required={required}
           disabled={disabled}
-          defaultValue={defaultValue}
+          multiple={multiple || undefined}
+          defaultValue={multiple ? undefined : singleNativeDefault}
           className="select-native"
           tabIndex={-1}
           aria-hidden="true"
         >
-          {
+          {!multiple && (
             <option
               value=""
               hidden={required || undefined}
               disabled={required || undefined}
             />
-          }
+          )}
           {options.map((option) => (
             <option
               key={option.value}
@@ -321,7 +495,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <button
           ref={triggerRef}
           type="button"
-          className={clnames("select-trigger", triggerClassName)}
+          className={clnames(
+            "select-trigger",
+            multiple && "select-trigger-multiple",
+            triggerClassName,
+          )}
           disabled={disabled}
           aria-haspopup="listbox"
           aria-expanded={open}
@@ -332,10 +510,25 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <span
             className={clnames(
               "select-value",
-              !selectedOption && "select-placeholder",
+              multiple && "select-value-multiple",
+              !multiple && !selectedOption && "select-placeholder",
+              multiple && selectedOptions.length === 0 && "select-placeholder",
             )}
           >
-            {displayValue}
+            {multiple ? (
+              <SelectTriggerValueMultiple
+                selectedOptions={selectedOptions}
+                placeholder={placeholder}
+                renderValue={(props as MultipleSelectProps).renderValue}
+                onRemove={removeValue}
+              />
+            ) : (
+              <SelectTriggerValueSingle
+                selectedOption={selectedOption}
+                placeholder={placeholder}
+                renderValue={(props as SingleSelectProps).renderValue}
+              />
+            )}
           </span>
           <ChevronDown
             className={clnames("select-chevron", open && "select-chevron-open")}
@@ -350,6 +543,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             popover="manual"
             role="listbox"
             aria-labelledby={selectId}
+            aria-multiselectable={multiple || undefined}
             className={clnames("select-list", listClassName)}
           >
             {items.map((item) => {
@@ -368,7 +562,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
                       {item.options.map((option) => {
                         optionIndex += 1;
                         const index = optionIndex;
-                        const selected = option.value === selectedValue;
+                        const selected = isOptionSelected(option.value);
                         const highlighted = index === highlightedIndex;
 
                         return (
@@ -402,7 +596,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
               optionIndex += 1;
               const index = optionIndex;
-              const selected = item.value === selectedValue;
+              const selected = isOptionSelected(item.value);
               const highlighted = index === highlightedIndex;
 
               return (
