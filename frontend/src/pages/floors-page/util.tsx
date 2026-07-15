@@ -5,7 +5,7 @@ export const columns = [
   {
     key: "floorName",
     title: "Piso",
-    width: "50ch",
+    width: "70ch",
     Renderer: ({ value }) => {
       return <p className="weight-lg">{String(value)}</p>;
     },
