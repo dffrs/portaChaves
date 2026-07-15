@@ -5,6 +5,7 @@ export type QueryKey =
   | "numberOfDoors"
   | "numberOfLockers"
   | "numberOfFloors"
+  | "numberOfZones"
   | "getArchivesWithKeys"
   | "getKeysSummary"
   | "getKeys"
@@ -12,7 +13,8 @@ export type QueryKey =
   | "getFloors"
   | "getZones"
   | "getZonesByFloor"
-  | "getFloorsMetadata";
+  | "getFloorsMetadata"
+  | "getZonesMetadata";
 
 const createQueryCacheSystem = <K extends string>() => {
   const cache = {} as Record<K, Promise<unknown>>;

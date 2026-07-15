@@ -50,6 +50,20 @@ func (d *Database) GetNumberOfFloors() (int, error) {
 	return numberOfFloors, nil
 }
 
+func (d *Database) GetNumberOfZones() (int, error) {
+	query := `
+		SELECT COUNT(DISTINCT zone.id)
+		FROM zone
+	`
+	var numberOfZones int
+	err := d.DB.QueryRow(query).Scan(&numberOfZones)
+	if err != nil {
+		return 0, err
+	}
+
+	return numberOfZones, nil
+}
+
 func (d *Database) GetKeysSummary() (map[string]int, error) {
 	query := `
 		SELECT s.name, COUNT(DISTINCT k.id)

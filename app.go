@@ -71,6 +71,10 @@ func (a *App) GetNumberOfFloors() (int, error) {
 	return a.DB.GetNumberOfFloors()
 }
 
+func (a *App) GetNumberOfZones() (int, error) {
+	return a.DB.GetNumberOfZones()
+}
+
 func (a *App) GetArchivesWithKeys() ([]db.LockerKey, error) {
 	return a.DB.GetArchivesWithKeys()
 }

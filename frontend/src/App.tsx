@@ -16,6 +16,7 @@ import {
   ArchivesPage,
   DoorsPage,
   KeysPage,
+  ZonesPage,
 } from "./pages";
 
 function App() {
@@ -71,6 +72,8 @@ function App() {
               return <DoorsPage {...rest} />;
             case PAGES.FLOORS:
               return <FloorsPage {...rest} />;
+            case PAGES.ZONES:
+              return <ZonesPage {...rest} />;
             case PAGES.LOCKERS:
               return <ArchivesPage {...rest} />;
             case PAGES.HOME_PAGE:

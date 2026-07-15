@@ -13,6 +13,7 @@ export * from "./keys-page";
 export * from "./doors-page";
 export * from "./archives-page";
 export * from "./floors-page";
+export * from "./zones-page";
 
 export type RowsMetaData = {
   current: number;
