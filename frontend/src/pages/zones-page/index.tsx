@@ -3,6 +3,7 @@ import { NotFound, Table, usePopover } from "../../components";
 import { columns } from "./util";
 import { MapPin } from "lucide-react";
 import { Create } from "./create";
+import { Summary } from "./summary";
 import { useQuery } from "../../hooks";
 import { GetZonesMetadata } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
@@ -14,7 +15,7 @@ export const ZonesPage: FunctionComponent<{
   setAddContent: (arg: AddDialogContent) => void;
   closeAddDialog: () => void;
 }> = ({ filter, setRowsMetaData, setAddContent, closeAddDialog }) => {
-  const { open } = usePopover();
+  const { open, close } = usePopover();
 
   const rows = useQuery({ fn: GetZonesMetadata, key: "getZonesMetadata" });
 
@@ -58,7 +59,7 @@ export const ZonesPage: FunctionComponent<{
           open({
             title: String(row.zoneName),
             icon: <MapPin />,
-            content: <></>,
+            content: <Summary row={row} onPopoverClose={close} />,
           });
         }}
       />
