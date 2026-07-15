@@ -38,6 +38,10 @@ export function EditLocker(arg1, arg2, arg3) {
   return window['go']['main']['App']['EditLocker'](arg1, arg2, arg3);
 }
 
+export function EditZone(arg1, arg2, arg3) {
+  return window['go']['main']['App']['EditZone'](arg1, arg2, arg3);
+}
+
 export function GetArchivesWithKeys() {
   return window['go']['main']['App']['GetArchivesWithKeys']();
 }

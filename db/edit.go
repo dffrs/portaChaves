@@ -160,3 +160,11 @@ func (d *Database) EditFloor(floorID int, floorName string) error {
 
 	return nil
 }
+
+func (d *Database) EditZone(zoneID int, zoneName string, floorID int) error {
+	// TODO: implement — update zone name and floor_zone link
+	_ = zoneID
+	_ = zoneName
+	_ = floorID
+	return nil
+}

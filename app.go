@@ -123,6 +123,10 @@ func (a *App) EditFloor(floorID int, floorName string) error {
 	return a.DB.EditFloor(floorID, floorName)
 }
 
+func (a *App) EditZone(zoneID int, zoneName string, floorID int) error {
+	return a.DB.EditZone(zoneID, zoneName, floorID)
+}
+
 func (a *App) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	return a.DB.CreateLocker(lockerName, lockerDescription)
 }
