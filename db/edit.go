@@ -127,3 +127,36 @@ func (d *Database) EditLocker(lockerID int, lockerName string, lockerDescription
 
 	return nil
 }
+
+func (d *Database) EditFloor(floorID int, floorName string) error {
+	floorName, err := trimRequired(floorName)
+	if err != nil {
+		return fmt.Errorf("floor name: %w", err)
+	}
+
+	if err := d.ensureIDExists("floor", "floor", floorID); err != nil {
+		return err
+	}
+
+	query := `
+	UPDATE floor
+	SET
+		name = ?
+	WHERE
+		id = ?;
+	`
+
+	result, err := d.DB.Exec(query, floorName, floorID)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return fmt.Errorf("floor name: %w", ErrDuplicates)
+		}
+		return fmt.Errorf("failed to update floor: %w", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		return fmt.Errorf("floor: %w", err)
+	}
+
+	return nil
+}

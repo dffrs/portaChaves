@@ -26,6 +26,10 @@ export function EditDoor(arg1, arg2, arg3, arg4) {
   return window['go']['main']['App']['EditDoor'](arg1, arg2, arg3, arg4);
 }
 
+export function EditFloor(arg1, arg2) {
+  return window['go']['main']['App']['EditFloor'](arg1, arg2);
+}
+
 export function EditKey(arg1, arg2, arg3, arg4, arg5) {
   return window['go']['main']['App']['EditKey'](arg1, arg2, arg3, arg4, arg5);
 }

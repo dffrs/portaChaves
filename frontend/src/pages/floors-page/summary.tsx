@@ -1,12 +1,20 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { Archive, DoorClosed, Key, MapPin, Pencil } from "lucide-react";
-import { Badge, Button, Card } from "../../components";
+import { Badge, Button, Card, useDialog } from "../../components";
+import { Edit } from "./edit.tsx";
 
 export const Summary: FunctionComponent<{
   row: db.FloorMetadata;
   onPopoverClose: () => void;
-}> = ({ row }) => {
+}> = ({ row, onPopoverClose }) => {
+  const { open, close: onDialogClose } = useDialog();
+
+  const onClose = () => {
+    onDialogClose();
+    onPopoverClose();
+  };
+
   return (
     <div className="d-flex flex-column x-space-between h-full">
       <div
@@ -137,7 +145,17 @@ export const Summary: FunctionComponent<{
           margin: "0",
         }}
       >
-        <Button variant="secondary" className="font-sm ink-muted">
+        <Button
+          variant="secondary"
+          className="font-sm ink-muted"
+          onClick={() =>
+            open({
+              title: "A Editar " + row.floorName,
+              content: <Edit floorToEdit={row} onClose={onClose} />,
+              icon: <Pencil />,
+            })
+          }
+        >
           <Pencil />
           <p>Editar este piso</p>
         </Button>

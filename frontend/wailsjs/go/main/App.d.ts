@@ -14,6 +14,8 @@ export function CreateZone(arg1:string,arg2:number):Promise<number>;
 
 export function EditDoor(arg1:number,arg2:string,arg3:number,arg4:number):Promise<void>;
 
+export function EditFloor(arg1:number,arg2:string):Promise<void>;
+
 export function EditKey(arg1:number,arg2:number,arg3:number,arg4:string,arg5:string):Promise<void>;
 
 export function EditLocker(arg1:number,arg2:string,arg3:string):Promise<void>;

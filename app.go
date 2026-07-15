@@ -115,6 +115,10 @@ func (a *App) EditLocker(lockerID int, lockerName, lockerDescription string) err
 	return a.DB.EditLocker(lockerID, lockerName, lockerDescription)
 }
 
+func (a *App) EditFloor(floorID int, floorName string) error {
+	return a.DB.EditFloor(floorID, floorName)
+}
+
 func (a *App) CreateLocker(lockerName, lockerDescription string) (int, error) {
 	return a.DB.CreateLocker(lockerName, lockerDescription)
 }
