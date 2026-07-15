@@ -2,6 +2,7 @@ import { useEffect, useMemo, type FunctionComponent } from "react";
 import { NotFound, Table, usePopover } from "../../components";
 import { columns } from "./util";
 import { MapPin } from "lucide-react";
+import { Create } from "./create";
 import { useQuery } from "../../hooks";
 import { GetZonesMetadata } from "../../../wailsjs/go/main/App";
 import { doesRowInclude } from "../util";
@@ -12,7 +13,7 @@ export const ZonesPage: FunctionComponent<{
   setRowsMetaData: (arg: RowsMetaData) => void;
   setAddContent: (arg: AddDialogContent) => void;
   closeAddDialog: () => void;
-}> = ({ filter, setRowsMetaData }) => {
+}> = ({ filter, setRowsMetaData, setAddContent, closeAddDialog }) => {
   const { open } = usePopover();
 
   const rows = useQuery({ fn: GetZonesMetadata, key: "getZonesMetadata" });
@@ -39,17 +40,17 @@ export const ZonesPage: FunctionComponent<{
     });
   }, [rows.length, filteredRows.length, setRowsMetaData]);
 
-  // useEffect(() => {
-  //   setAddContent({
-  //     title: "Criar Piso",
-  //     content: <Create onClose={closeAddDialog} />,
-  //   });
-  // }, [setAddContent, closeAddDialog]);
+  useEffect(() => {
+    setAddContent({
+      title: "Criar Zona",
+      content: <Create onClose={closeAddDialog} />,
+    });
+  }, [setAddContent, closeAddDialog]);
 
   if (filteredRows.length === 0) return <NotFound />;
 
   return (
-    <div key="floors" className="w-full">
+    <div key="zones" className="w-full">
       <Table
         columns={columns}
         rows={filteredRows}
