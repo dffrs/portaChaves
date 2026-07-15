@@ -135,7 +135,7 @@ func (d *Database) getZonesForFloor(ctx context.Context, tx *sql.Tx, floorID int
 	return zones, len(zones), nil
 }
 
-func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int) (keys []KeysByFloor, keyQuantity int, err error) {
+func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int) (keys []Keys, keyQuantity int, err error) {
 	query := `
 	SELECT
     k.id,
@@ -162,7 +162,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
 	}
 	defer rows.Close()
 
-	keys = []KeysByFloor{}
+	keys = []Keys{}
 
 	for rows.Next() {
 		var keyID, qty sql.NullInt64
@@ -173,7 +173,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
 		}
 
 		if keyID.Valid {
-			keys = append(keys, KeysByFloor{
+			keys = append(keys, Keys{
 				KeyID:          int(keyID.Int64),
 				KeyName:        keyName.String,
 				KeyDescription: keyDescription.String,

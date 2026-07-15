@@ -89,3 +89,7 @@ export function GetZones() {
 export function GetZonesByFloor() {
   return window['go']['main']['App']['GetZonesByFloor']();
 }
+
+export function GetZonesMetadata() {
+  return window['go']['main']['App']['GetZonesMetadata']();
+}

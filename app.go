@@ -142,3 +142,7 @@ func (a *App) CreateZone(zoneName string, floorID int) (int, error) {
 func (a *App) GetFloorsMetadata() ([]db.FloorMetadata, error) {
 	return a.DB.GetFloorsMetadata()
 }
+
+func (a *App) GetZonesMetadata() ([]db.ZoneMetadata, error) {
+	return a.DB.GetZonesMetadata()
+}

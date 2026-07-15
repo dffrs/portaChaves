@@ -75,7 +75,15 @@ type DoorsByFloor struct {
 	ZoneName        string `json:"zoneName"`
 }
 
-type KeysByFloor struct {
+type DoorsByZone struct {
+	DoorID          int    `json:"doorID"`
+	DoorName        string `json:"doorName"`
+	DoorDescription string `json:"doorDescription"`
+	FloorID         int    `json:"floorID"`
+	FloorName       string `json:"floorName"`
+}
+
+type Keys struct {
 	KeyID          int    `json:"keyID"`
 	KeyName        string `json:"keyName"`
 	KeyDescription string `json:"keyDescription"`
@@ -91,8 +99,19 @@ type FloorMetadata struct {
 	NumberOfDoors       int            `json:"numberOfDoors"`
 	Zones               []Zone         `json:"zones"`
 	NumberOfZones       int            `json:"numberOfZones"`
-	Keys                []KeysByFloor  `json:"keys"`
+	Keys                []Keys         `json:"keys"`
 	KeyQuantityForFloor int            `json:"keysQuantityForFloor"`
+}
+
+type ZoneMetadata struct {
+	ZoneID             int           `json:"zoneID"`
+	ZoneName           string        `json:"zoneName"`
+	Doors              []DoorsByZone `json:"doors"`
+	NumberOfDoors      int           `json:"numberOfDoors"`
+	Floors             []Floor       `json:"floors"`
+	NumberOfFloors     int           `json:"numberOfFloors"`
+	Keys               []Keys        `json:"keys"`
+	KeyQuantityForZone int           `json:"keysQuantityForZone"`
 }
 
 func New(dbPath string) (*Database, error) {
