@@ -12,7 +12,7 @@ export const columns = [
   },
   {
     key: "numberOfZones",
-    title: "# Zonas",
+    title: "Zonas",
     width: "5ch",
     Renderer: ({ value }) => {
       return (
@@ -25,7 +25,7 @@ export const columns = [
   },
   {
     key: "numberOfDoors",
-    title: "# Portas",
+    title: "Portas",
     width: "5ch",
     Renderer: ({ value }) => {
       return (
@@ -38,7 +38,7 @@ export const columns = [
   },
   {
     key: "keysQuantityForFloor",
-    title: "Qtd. Chaves",
+    title: "Chaves",
     width: "5ch",
     Renderer: ({ value }) => {
       return (
