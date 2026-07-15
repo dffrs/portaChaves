@@ -1,7 +1,7 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
-import { DoorClosed, Key, MapPin, Pencil } from "lucide-react";
-import { Badge, Button, Card, Status } from "../../components";
+import { Archive, DoorClosed, Key, MapPin, Pencil } from "lucide-react";
+import { Badge, Button, Card } from "../../components";
 
 export const Summary: FunctionComponent<{
   row: db.FloorMetadata;
@@ -120,7 +120,8 @@ export const Summary: FunctionComponent<{
                       className="d-flex y-center g-sm font-sm ink-dim"
                       style={{ paddingTop: "var(--spacing-sm)" }}
                     >
-                      <Status variant="icon" value={key.keyStatus} />
+                      <Archive size={15} />
+                      <p>{key.lockerName}</p>
                     </span>
                   </Card>
                 </li>

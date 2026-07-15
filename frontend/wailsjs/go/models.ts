@@ -44,7 +44,7 @@ export namespace db {
 	    keyName: string;
 	    keyDescription: string;
 	    keyQuantity: number;
-	    keyStatus: string;
+	    lockerName: string;
 	    keyStatusNote: string;
 	
 	    static createFrom(source: any = {}) {
@@ -57,7 +57,7 @@ export namespace db {
 	        this.keyName = source["keyName"];
 	        this.keyDescription = source["keyDescription"];
 	        this.keyQuantity = source["keyQuantity"];
-	        this.keyStatus = source["keyStatus"];
+	        this.lockerName = source["lockerName"];
 	        this.keyStatusNote = source["keyStatusNote"];
 	    }
 	}

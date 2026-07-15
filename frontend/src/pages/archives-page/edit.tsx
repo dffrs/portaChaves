@@ -30,7 +30,10 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
       const description = String(values[EDIT_PAYLOAD.ARCHIVE_DESC]);
 
       EditLocker(archiveID, name, description).then(
-        () => (invalidateKey("getArchivesWithKeys", "getKeys"), onClose()),
+        () => (
+          invalidateKey("getArchivesWithKeys", "getKeys", "getFloorsMetadata"),
+          onClose()
+        ),
       );
     },
     [onClose, archiveToEdit],

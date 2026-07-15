@@ -141,7 +141,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
     k.id,
     k.name,
     k.description,
-    s.name,
+    l.name,
     k.status_note,
     k.quantity
   FROM 
@@ -149,7 +149,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
   LEFT JOIN 
 		"key" AS k ON k.door_id = d.id
   LEFT JOIN 
-		status AS s ON s.id = k.status_id
+		locker AS l ON l.id = k.locker_id
   WHERE 
 		d.floor_id = ?
   ORDER BY 
@@ -166,9 +166,9 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
 
 	for rows.Next() {
 		var keyID, qty sql.NullInt64
-		var keyName, keyDescription, statusName, statusNote sql.NullString
+		var keyName, keyDescription, lockerName, statusNote sql.NullString
 
-		if err := rows.Scan(&keyID, &keyName, &keyDescription, &statusName, &statusNote, &qty); err != nil {
+		if err := rows.Scan(&keyID, &keyName, &keyDescription, &lockerName, &statusNote, &qty); err != nil {
 			return nil, 0, err
 		}
 
@@ -177,7 +177,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
 				KeyID:          int(keyID.Int64),
 				KeyName:        keyName.String,
 				KeyDescription: keyDescription.String,
-				KeyStatus:      statusName.String,
+				LockerName:     lockerName.String,
 				KeyStatusNote:  statusNote.String,
 				KeyQuantity:    int(qty.Int64),
 			})
