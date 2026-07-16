@@ -1,6 +1,10 @@
 package db
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+	"time"
+)
 
 func (d *Database) EditKey(keyID, doorID, lockerID int, statusName, statusNote string) error {
 	status, err := validateStatus(statusName)
@@ -162,9 +166,84 @@ func (d *Database) EditFloor(floorID int, floorName string) error {
 }
 
 func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
-	// TODO: implement — update zone name and floor_zone link
-	_ = zoneID
-	_ = zoneName
-	_ = floorIDs
+	// TODO: before reassigning zones -> floors, make sure we won't have orphan doors
+
+	zoneName, err := trimRequired(zoneName)
+	if err != nil {
+		return fmt.Errorf("zone name: %w", err)
+	}
+
+	if len(floorIDs) == 0 {
+		return fmt.Errorf("floorIDs: %w", ErrEmpty)
+	}
+
+	removeDuplicatesMut(&floorIDs)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	tx, err := d.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("begin editZone transaction: %w", err)
+	}
+	defer tx.Rollback()
+
+	if err := d.ensureIDExistsTx(tx, "zone", "zone", zoneID); err != nil {
+		return err
+	}
+
+	query := `
+	UPDATE zone 
+	SET
+		name = ?
+	WHERE
+		id = ?;
+	`
+
+	result, err := tx.ExecContext(ctx, query, zoneName, zoneID)
+	if err != nil {
+		if isUniqueConstraint(err) {
+			return fmt.Errorf("zone name: %w", ErrDuplicates)
+		}
+		return fmt.Errorf("failed to update zone: %w", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		return fmt.Errorf("zone: %w", err)
+	}
+
+	query = `
+		DELETE FROM
+			floor_zone
+		WHERE
+			zone_id = ?
+		`
+
+	_, err = tx.ExecContext(ctx, query, zoneID)
+	if err != nil {
+		return fmt.Errorf("deleting floor-zone: %w", err)
+	}
+
+	for _, floorID := range floorIDs {
+		if err := d.ensureIDExistsTx(tx, "floor", "floor", floorID); err != nil {
+			return err
+		}
+
+		query = `INSERT INTO floor_zone(floor_id, zone_id) VALUES(?, ?)`
+		result, err = tx.ExecContext(ctx, query, floorID, zoneID)
+		if err != nil {
+			return fmt.Errorf("failed to create a new floor-zone: %w", err)
+		}
+
+		if err := rowsUpdated(result); err != nil {
+			return fmt.Errorf("floor-zone: %w", err)
+		}
+
+	}
+
+	if err := tx.Commit(); err != nil {
+		return fmt.Errorf("commit editZone transaction: %w", err)
+	}
+
 	return nil
 }
