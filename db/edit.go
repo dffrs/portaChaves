@@ -212,6 +212,10 @@ func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
 		return fmt.Errorf("zone: %w", err)
 	}
 
+	if err := d.ensureZoneFloorsRemovableTx(ctx, tx, zoneID, floorIDs); err != nil {
+		return err
+	}
+
 	query = `
 		DELETE FROM
 			floor_zone

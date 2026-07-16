@@ -2,6 +2,7 @@ package db
 
 import (
 	"cmp"
+	"context"
 	"database/sql"
 	"errors"
 	"fmt"
@@ -22,6 +23,7 @@ var (
 	ErrNotFound      = errors.New("not found")
 	ErrDuplicates    = errors.New("already exists")
 	ErrEmpty         = errors.New("empty arg")
+	ErrInUse         = errors.New("in use")
 )
 
 func trimOptional(s string) string {
@@ -116,6 +118,36 @@ func (d *Database) ensureFloorZone(floorID, zoneID int) error {
 	}
 
 	return err
+}
+
+func (d *Database) ensureZoneFloorsRemovableTx(ctx context.Context, tx *sql.Tx, zoneID int, floorIDs []int) error {
+	placeholders := strings.Repeat("?,", len(floorIDs))
+	placeholders = placeholders[:len(placeholders)-1] // to remove the last ","
+
+	query := fmt.Sprintf(`
+	SELECT COUNT(*)
+	FROM
+		door as d
+	WHERE
+		d.zone_id = ? AND d.floor_id NOT IN (%s)
+	`, placeholders)
+
+	ids := []any{zoneID}
+	for _, fIDs := range floorIDs {
+		ids = append(ids, fIDs)
+	}
+
+	var numberOfdoors int
+	err := tx.QueryRowContext(ctx, query, ids...).Scan(&numberOfdoors)
+	if err != nil {
+		return err
+	}
+
+	if numberOfdoors > 0 {
+		return fmt.Errorf("zone: %w", ErrInUse)
+	}
+
+	return nil
 }
 
 func isUniqueConstraint(err error) bool {
