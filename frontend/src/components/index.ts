@@ -5,6 +5,7 @@ export * from "./card.tsx";
 export * from "./sidebar.tsx";
 export * from "./badge.tsx";
 export * from "./popover";
+export * from "./toast";
 export * from "./table.tsx";
 export * from "./page-button.tsx";
 export * from "./page-summary.tsx";
