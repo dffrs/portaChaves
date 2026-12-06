@@ -44,31 +44,30 @@ const Toast: FunctionComponent<PropsWithChildren<ToastProps>> = ({
 
   const onAnimationEnd: AnimationEventHandler<HTMLSpanElement> =
     useCallback(() => {
-      if (id == undefined) return;
+      if (id == null) return;
 
       onClose(id);
     }, [id, onClose]);
 
   return (
     <span
+      className="toast"
       data-timeout={timer}
       // this is a fix for electron, since it does not recognize --timeout: attr(data-timeout ms, 5000);
       style={{ "--timeout": timer + "ms" } as React.CSSProperties}
-      className="bg-pop rounded-xl p-2 shadow-md flex flex-col items-start shrink-wrapper border-2 border-solid border-secondary"
       onAnimationEnd={onAnimationEnd}
     >
-      <span ref={timerRef} className="h-1 w-full rounded-xl shrink" />
-      <span className="flex items-center">
+      <span ref={timerRef} className="toast-timer" />
+      <span className="toast-division">
         <Button
           id={String(id)}
-          variant="main"
+          variant="secondary"
+          className="ink-error base-error"
           onClick={id ? () => onClose(id) : () => null}
         >
-          <X className="ink-dim" />
+          <X size={18} />
         </Button>
-        <span className="max-w-[30ch] overflow-ellipsis whitespace-nowrap overflow-clip mr-4">
-          {children}
-        </span>
+        <span className="toast-text">{children}</span>
       </span>
     </span>
   );
@@ -100,7 +99,7 @@ export const ToastProvider: FunctionComponent<PropsWithChildren> = ({
   return (
     <ToastContext value={useMemo(() => ({ open, close }), [open, close])}>
       {children}
-      <ul className="absolute bottom-10 left-[50%] max-h-96 py-0 flex flex-col gap-y-2 overflow-hidden z-50">
+      <ul className="toast-container">
         {toasts?.map(({ title, id, ...rest }) => {
           return (
             <li key={id}>

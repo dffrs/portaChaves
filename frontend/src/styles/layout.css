@@ -1,3 +1,7 @@
+.p-absolute {
+  position: absolute;
+}
+
 .w-full {
   width: 100%;
 }
