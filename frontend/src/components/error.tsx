@@ -9,8 +9,8 @@ export const Error: FunctionComponent<{
 
   return (
     <div className={className}>
-      <span className="w-full d-flex y-center base-error g-sm p-sm ink-error borr-md">
-        <CircleX size={15}></CircleX>
+      <span className="w-full d-flex y-center base-error g-sm p-sm ink-error borr-md weight-md">
+        <CircleX size={18}></CircleX>
         <p className="font-sm">{error}</p>
       </span>
     </div>
