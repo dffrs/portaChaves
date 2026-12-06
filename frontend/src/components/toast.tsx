@@ -18,7 +18,7 @@ type ToastType = "error";
 type Toast = {
   id?: string | number;
   title: string;
-  type: ToastType;
+  type?: ToastType;
   timer?: number;
 };
 
@@ -85,7 +85,7 @@ export const ToastProvider: FunctionComponent<PropsWithChildren> = ({
         {
           id: id ?? crypto.randomUUID(),
           title,
-          type,
+          type: type ?? "error",
           timer: timer ?? TIMEOUT,
         },
       ];

@@ -1,5 +1,6 @@
 export * from "./constants.ts";
 export * from "./deep-equal.ts";
+export * from "./translateError.ts";
 
 type ClassValue =
   | string

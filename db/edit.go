@@ -2,6 +2,7 @@ package db
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 )
@@ -166,15 +167,13 @@ func (d *Database) EditFloor(floorID int, floorName string) error {
 }
 
 func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
-	// TODO: before reassigning zones -> floors, make sure we won't have orphan doors
-
 	zoneName, err := trimRequired(zoneName)
 	if err != nil {
-		return fmt.Errorf("zone name: %w", err)
+		return NewDBError(CodeEditZoneNameRequired, "zone name is required", err)
 	}
 
 	if len(floorIDs) == 0 {
-		return fmt.Errorf("floorIDs: %w", ErrEmpty)
+		return NewDBError(CodeEditZoneFloorsRequired, "at least one floor is required", ErrEmpty)
 	}
 
 	removeDuplicatesMut(&floorIDs)
@@ -184,12 +183,15 @@ func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
 
 	tx, err := d.DB.BeginTx(ctx, nil)
 	if err != nil {
-		return fmt.Errorf("begin editZone transaction: %w", err)
+		return NewDBError(CodeEditZoneUnexpected, "failed to begin edit zone transaction", err)
 	}
 	defer tx.Rollback()
 
 	if err := d.ensureIDExistsTx(tx, "zone", "zone", zoneID); err != nil {
-		return err
+		if errors.Is(err, ErrInvalidID) || errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeEditZoneZoneNotFound, "zone not found", err)
+		}
+		return NewDBError(CodeEditZoneUnexpected, "failed to verify zone", err)
 	}
 
 	query := `
@@ -203,17 +205,23 @@ func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
 	result, err := tx.ExecContext(ctx, query, zoneName, zoneID)
 	if err != nil {
 		if isUniqueConstraint(err) {
-			return fmt.Errorf("zone name: %w", ErrDuplicates)
+			return NewDBError(CodeEditZoneNameDuplicate, "zone name already exists", ErrDuplicates)
 		}
-		return fmt.Errorf("failed to update zone: %w", err)
+		return NewDBError(CodeEditZoneUnexpected, "failed to update zone", err)
 	}
 
 	if err := rowsUpdated(result); err != nil {
-		return fmt.Errorf("zone: %w", err)
+		if errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeEditZoneZoneNotFound, "zone not found", err)
+		}
+		return NewDBError(CodeEditZoneUnexpected, "failed to update zone", err)
 	}
 
 	if err := d.ensureZoneFloorsRemovableTx(ctx, tx, zoneID, floorIDs); err != nil {
-		return err
+		if errors.Is(err, ErrInUse) {
+			return NewDBError(CodeEditZoneInUse, "zone is in use", err)
+		}
+		return NewDBError(CodeEditZoneUnexpected, "failed to check if zone is in use", err)
 	}
 
 	query = `
@@ -225,28 +233,31 @@ func (d *Database) EditZone(zoneID int, zoneName string, floorIDs []int) error {
 
 	_, err = tx.ExecContext(ctx, query, zoneID)
 	if err != nil {
-		return fmt.Errorf("deleting floor-zone: %w", err)
+		return NewDBError(CodeEditZoneUnexpected, "failed to delete zone floors", err)
 	}
 
 	for _, floorID := range floorIDs {
 		if err := d.ensureIDExistsTx(tx, "floor", "floor", floorID); err != nil {
-			return err
+			if errors.Is(err, ErrInvalidID) || errors.Is(err, ErrNotFound) {
+				return NewDBError(CodeEditZoneFloorNotFound, "floor not found", err)
+			}
+			return NewDBError(CodeEditZoneUnexpected, "failed to verify floor", err)
 		}
 
 		query = `INSERT INTO floor_zone(floor_id, zone_id) VALUES(?, ?)`
 		result, err = tx.ExecContext(ctx, query, floorID, zoneID)
 		if err != nil {
-			return fmt.Errorf("failed to create a new floor-zone: %w", err)
+			return NewDBError(CodeEditZoneUnexpected, "failed to add floor to zone", err)
 		}
 
 		if err := rowsUpdated(result); err != nil {
-			return fmt.Errorf("floor-zone: %w", err)
+			return NewDBError(CodeEditZoneUnexpected, "failed to add floor to zone", err)
 		}
 
 	}
 
 	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("commit editZone transaction: %w", err)
+		return NewDBError(CodeEditZoneUnexpected, "failed to commit edit zone transaction", err)
 	}
 
 	return nil

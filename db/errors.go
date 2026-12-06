@@ -1,11 +1,25 @@
 package db
 
-import "fmt"
+import "encoding/json"
+
+// Error codes are grouped by the user action that can produce them so the
+// frontend can show a specific message for each failure.
+//
+// EditZone: 101-199
+const (
+	CodeEditZoneNameRequired   = 101
+	CodeEditZoneFloorsRequired = 102
+	CodeEditZoneZoneNotFound   = 103
+	CodeEditZoneFloorNotFound  = 104
+	CodeEditZoneNameDuplicate  = 105
+	CodeEditZoneInUse          = 106
+	CodeEditZoneUnexpected     = 199
+)
 
 type DBError struct {
-	Code   int    `json:"name"`
+	Code   int    `json:"code"`
 	Reason string `json:"reason"`
-	Err    error  `json:"error"`
+	Err    error  `json:"-"`
 }
 
 func NewDBError(code int, reason string, err error) *DBError {
@@ -13,7 +27,18 @@ func NewDBError(code int, reason string, err error) *DBError {
 }
 
 func (dbE *DBError) Error() string {
-	return fmt.Sprintf("[code:%d]: %s", dbE.Code, dbE.Reason)
+	payload, err := json.Marshal(struct {
+		Code   int    `json:"code"`
+		Reason string `json:"reason"`
+	}{
+		Code:   dbE.Code,
+		Reason: dbE.Reason,
+	})
+	if err != nil {
+		return `{"code":0,"reason":"unknown error"}`
+	}
+
+	return string(payload)
 }
 
 func (dbE *DBError) Unwrap() error {

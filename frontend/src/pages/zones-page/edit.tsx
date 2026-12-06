@@ -2,8 +2,9 @@ import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { EditZone, GetFloors } from "../../../wailsjs/go/main/App";
-import { Button, Select } from "../../components";
+import { Button, Select, useToast } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   zoneToEdit: db.ZoneMetadata;
@@ -17,6 +18,7 @@ const EDIT_PAYLOAD = {
 
 export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
   const { formRef, isDirty, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
@@ -32,19 +34,21 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
       const selectedFloorIDs =
         formData.getAll(EDIT_PAYLOAD.FLOOR_ID)?.map(Number) ?? [];
 
-      EditZone(zoneToEdit.zoneID, name, selectedFloorIDs).then(() => {
-        invalidateKey(
-          "getZonesMetadata",
-          "getZonesByFloor",
-          "getFloorsMetadata",
-          "numberOfZones",
-          "getDoors",
-          "getKeys",
-        );
-        onClose();
-      });
+      EditZone(zoneToEdit.zoneID, name, selectedFloorIDs)
+        .then(() => {
+          invalidateKey(
+            "getZonesMetadata",
+            "getZonesByFloor",
+            "getFloorsMetadata",
+            "numberOfZones",
+            "getDoors",
+            "getKeys",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose, zoneToEdit.zoneID],
+    [onClose, show, zoneToEdit.zoneID],
   );
 
   return (
