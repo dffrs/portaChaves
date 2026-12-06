@@ -8,6 +8,32 @@ const ERROR_TRANS: Record<number, string> = {
   105: "Já existe uma zona com esse nome.",
   106: "Zona em uso.",
   199: "Não foi possível editar a zona. Tente novamente.",
+
+  // EditKey
+  201: "Estado inválido.",
+  202: "Chave não encontrada.",
+  203: "Porta não encontrada.",
+  204: "Armário não encontrado.",
+  205: "Estado não encontrado.",
+  299: "Não foi possível editar a chave. Tente novamente.",
+
+  // EditDoor
+  301: "Porta não encontrada.",
+  302: "Piso não encontrado.",
+  303: "Zona não encontrada.",
+  399: "Não foi possível editar a porta. Tente novamente.",
+
+  // EditLocker
+  401: "O nome do armário é obrigatório.",
+  402: "Armário não encontrado.",
+  403: "Já existe um armário com esse nome.",
+  499: "Não foi possível editar o armário. Tente novamente.",
+
+  // EditFloor
+  501: "O nome do piso é obrigatório.",
+  502: "Piso não encontrado.",
+  503: "Já existe um piso com esse nome.",
+  599: "Não foi possível editar o piso. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";

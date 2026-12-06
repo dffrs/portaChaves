@@ -1,6 +1,6 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
-import { Button, Select, Status } from "../../components";
+import { Button, Select, Status, useToast } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import {
   GetArchivesWithKeys,
@@ -8,6 +8,7 @@ import {
   EditKey,
 } from "../../../wailsjs/go/main/App";
 import { Save } from "lucide-react";
+import { translateError } from "../../util";
 
 const EDIT_PAYLOAD = {
   DOOR_ID: "doorID",
@@ -23,6 +24,7 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   const { formRef, isDirty } = useValidateForm();
+  const { show } = useToast();
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -47,19 +49,19 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
       const statusName = String(values[EDIT_PAYLOAD.STATUS_NAME]);
       const statusNote = String(values[EDIT_PAYLOAD.STATUS_NOTE]);
 
-      EditKey(keyID, doorID, lockerID, statusName, statusNote).then(
-        () => (
+      EditKey(keyID, doorID, lockerID, statusName, statusNote)
+        .then(() => {
           invalidateKey(
             "getKeys",
             "getDoors",
             "getArchivesWithKeys",
             "getKeysSummary",
-          ),
-          onClose()
-        ),
-      );
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose, keyToEdit],
+    [onClose, keyToEdit, show],
   );
 
   return (

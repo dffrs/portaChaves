@@ -10,9 +10,10 @@ import {
   EditDoor,
   GetZonesByFloor,
 } from "../../../wailsjs/go/main/App.js";
-import { Button, Select } from "../../components";
+import { Button, Select, useToast } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
+import { translateError } from "../../util";
 
 const EDIT_PAYLOAD = {
   DOOR_DESCRIPTION: "doorDescription",
@@ -27,6 +28,7 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const { formRef, isDirty, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
 
@@ -50,11 +52,14 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
       const floorID = Number(values[EDIT_PAYLOAD.FLOOR]);
       const zoneID = Number(values[EDIT_PAYLOAD.ZONE]);
 
-      EditDoor(doorID, doorDescription, floorID, zoneID).then(
-        () => (invalidateKey("getDoors"), onClose()),
-      );
+      EditDoor(doorID, doorDescription, floorID, zoneID)
+        .then(() => {
+          invalidateKey("getDoors");
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose, doorToEdit],
+    [onClose, doorToEdit, show],
   );
 
   return (

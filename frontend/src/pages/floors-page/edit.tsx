@@ -2,8 +2,9 @@ import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { EditFloor } from "../../../wailsjs/go/main/App";
-import { Button } from "../../components";
+import { Button, useToast } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   floorToEdit: db.FloorMetadata;
@@ -16,6 +17,7 @@ const EDIT_PAYLOAD = {
 
 export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
   const { formRef, isValid, isDirty } = useValidateForm();
+  const { show } = useToast();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -26,12 +28,19 @@ export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
 
       const name = String(values[EDIT_PAYLOAD.FLOOR_NAME]);
 
-      EditFloor(floorToEdit.floorID, name).then(() => {
-        invalidateKey("getFloorsMetadata", "getFloors", "getDoors", "getKeys");
-        onClose();
-      });
+      EditFloor(floorToEdit.floorID, name)
+        .then(() => {
+          invalidateKey(
+            "getFloorsMetadata",
+            "getFloors",
+            "getDoors",
+            "getKeys",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [floorToEdit.floorID, onClose],
+    [floorToEdit.floorID, onClose, show],
   );
 
   return (

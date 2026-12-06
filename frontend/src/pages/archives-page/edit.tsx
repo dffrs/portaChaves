@@ -1,9 +1,10 @@
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { db } from "../../../wailsjs/go/models";
 import { EditLocker } from "../../../wailsjs/go/main/App.js";
-import { Button } from "../../components";
+import { Button, useToast } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
+import { translateError } from "../../util";
 
 const EDIT_PAYLOAD = {
   ARCHIVE_NAME: "name",
@@ -17,6 +18,7 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
   const { formRef, isDirty } = useValidateForm();
+  const { show } = useToast();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -29,14 +31,18 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
       const name = String(values[EDIT_PAYLOAD.ARCHIVE_NAME]);
       const description = String(values[EDIT_PAYLOAD.ARCHIVE_DESC]);
 
-      EditLocker(archiveID, name, description).then(
-        () => (
-          invalidateKey("getArchivesWithKeys", "getKeys", "getFloorsMetadata"),
-          onClose()
-        ),
-      );
+      EditLocker(archiveID, name, description)
+        .then(() => {
+          invalidateKey(
+            "getArchivesWithKeys",
+            "getKeys",
+            "getFloorsMetadata",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose, archiveToEdit],
+    [onClose, archiveToEdit, show],
   );
 
   return (
