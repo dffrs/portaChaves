@@ -23,10 +23,10 @@ type Toast = {
 };
 
 const ToastContext = createContext<{
-  open: (args: Toast) => void;
+  show: (args: Toast) => void;
   close: (toDeleteId: NonNullable<Toast["id"]>) => void;
 }>({
-  open: () => null,
+  show: () => null,
   close: () => null,
 });
 
@@ -78,7 +78,7 @@ export const ToastProvider: FunctionComponent<PropsWithChildren> = ({
 }) => {
   const [toasts, setToasts] = useState<Toast[]>(() => []);
 
-  const open = useCallback(({ id, title, type, timer }: Toast) => {
+  const show = useCallback(({ id, title, type, timer }: Toast) => {
     setToasts((prev) => {
       return [
         ...prev,
@@ -97,7 +97,7 @@ export const ToastProvider: FunctionComponent<PropsWithChildren> = ({
   }, []);
 
   return (
-    <ToastContext value={useMemo(() => ({ open, close }), [open, close])}>
+    <ToastContext value={useMemo(() => ({ show, close }), [show, close])}>
       {children}
       <ul className="toast-container">
         {toasts?.map(({ title, id, ...rest }) => {
