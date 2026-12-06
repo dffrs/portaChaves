@@ -1,5 +1,10 @@
 import { Save } from "lucide-react";
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models";
 import {
   CreateKey,
@@ -8,10 +13,10 @@ import {
 } from "../../../wailsjs/go/main/App";
 import {
   Button,
+  Error,
   Select,
   Status,
   KeyQuantityField,
-  useToast,
 } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { translateError } from "../../util";
@@ -31,7 +36,7 @@ type Props = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -66,6 +71,8 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
         statusNote,
       )
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getKeys",
             "getDoors",
@@ -75,9 +82,9 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, show],
+    [onClose],
   );
 
   return (
@@ -164,6 +171,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           }))}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

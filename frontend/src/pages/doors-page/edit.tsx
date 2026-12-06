@@ -10,7 +10,7 @@ import {
   EditDoor,
   GetZonesByFloor,
 } from "../../../wailsjs/go/main/App.js";
-import { Button, Select, useToast } from "../../components";
+import { Button, Error, Select } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
 import { translateError } from "../../util";
@@ -28,8 +28,8 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
   const { formRef, isDirty, isValid } = useValidateForm();
-  const { show } = useToast();
 
+  const [error, setError] = useState<string | null>(() => null);
   const [floorID, setFloorID] = useState(String(doorToEdit.floorID));
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
@@ -54,12 +54,14 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
 
       EditDoor(doorID, doorDescription, floorID, zoneID)
         .then(() => {
+          setError(null);
+
           invalidateKey("getDoors");
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, doorToEdit, show],
+    [onClose, doorToEdit],
   );
 
   return (
@@ -110,6 +112,7 @@ export const Edit: FunctionComponent<Props> = ({ doorToEdit, onClose }) => {
           }))}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

@@ -1,8 +1,13 @@
 import { Save } from "lucide-react";
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { EditFloor } from "../../../wailsjs/go/main/App";
-import { Button, useToast } from "../../components";
+import { Button, Error } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
 import { translateError } from "../../util";
 
@@ -17,7 +22,7 @@ const EDIT_PAYLOAD = {
 
 export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
   const { formRef, isValid, isDirty } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -30,6 +35,8 @@ export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
 
       EditFloor(floorToEdit.floorID, name)
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getFloorsMetadata",
             "getFloors",
@@ -38,9 +45,9 @@ export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [floorToEdit.floorID, onClose, show],
+    [floorToEdit.floorID, onClose],
   );
 
   return (
@@ -63,6 +70,7 @@ export const Edit: FunctionComponent<Props> = ({ floorToEdit, onClose }) => {
           required
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

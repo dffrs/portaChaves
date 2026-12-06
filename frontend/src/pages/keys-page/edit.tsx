@@ -1,6 +1,11 @@
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models";
-import { Button, Select, Status, useToast } from "../../components";
+import { Button, Error, Select, Status } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import {
   GetArchivesWithKeys,
@@ -24,7 +29,7 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
   const { formRef, isDirty } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -51,6 +56,8 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
 
       EditKey(keyID, doorID, lockerID, statusName, statusNote)
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getKeys",
             "getDoors",
@@ -59,9 +66,9 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, keyToEdit, show],
+    [onClose, keyToEdit],
   );
 
   return (
@@ -123,6 +130,7 @@ export const Edit: FunctionComponent<Props> = ({ keyToEdit, onClose }) => {
           }))}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

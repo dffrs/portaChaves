@@ -14,3 +14,4 @@ export * from "./status.tsx";
 export * from "./dialog";
 export * from "./select.tsx";
 export * from "./keyQuantityField.tsx";
+export * from "./error.tsx";

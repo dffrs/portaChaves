@@ -1,7 +1,12 @@
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models";
 import { EditLocker } from "../../../wailsjs/go/main/App.js";
-import { Button, useToast } from "../../components";
+import { Button, Error } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
 import { Save } from "lucide-react";
 import { translateError } from "../../util";
@@ -18,7 +23,7 @@ type Props = {
 
 export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
   const { formRef, isDirty } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -33,6 +38,8 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
 
       EditLocker(archiveID, name, description)
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getArchivesWithKeys",
             "getKeys",
@@ -40,9 +47,9 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, archiveToEdit, show],
+    [onClose, archiveToEdit],
   );
 
   return (
@@ -75,6 +82,7 @@ export const Edit: FunctionComponent<Props> = ({ archiveToEdit, onClose }) => {
           defaultValue={archiveToEdit.description}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

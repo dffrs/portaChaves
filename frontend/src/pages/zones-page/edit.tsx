@@ -1,8 +1,13 @@
 import { Save } from "lucide-react";
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { db } from "../../../wailsjs/go/models.ts";
 import { EditZone, GetFloors } from "../../../wailsjs/go/main/App";
-import { Button, Select, useToast } from "../../components";
+import { Button, Error, Select } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { translateError } from "../../util";
 
@@ -18,7 +23,7 @@ const EDIT_PAYLOAD = {
 
 export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
   const { formRef, isDirty, isValid } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
@@ -36,6 +41,8 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
 
       EditZone(zoneToEdit.zoneID, name, selectedFloorIDs)
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getZonesMetadata",
             "getZonesByFloor",
@@ -46,9 +53,9 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, show, zoneToEdit.zoneID],
+    [onClose, zoneToEdit.zoneID],
   );
 
   return (
@@ -87,6 +94,7 @@ export const Edit: FunctionComponent<Props> = ({ zoneToEdit, onClose }) => {
           }))}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{

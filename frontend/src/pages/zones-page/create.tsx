@@ -1,7 +1,12 @@
 import { Save } from "lucide-react";
-import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
+import {
+  FunctionComponent,
+  SubmitEventHandler,
+  useCallback,
+  useState,
+} from "react";
 import { CreateZone, GetFloors } from "../../../wailsjs/go/main/App";
-import { Button, Select, useToast } from "../../components";
+import { Button, Error, Select } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
 import { translateError } from "../../util";
 
@@ -16,7 +21,7 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
-  const { show } = useToast();
+  const [error, setError] = useState<string | null>(() => null);
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
@@ -32,6 +37,8 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
 
       CreateZone(name, floorID)
         .then(() => {
+          setError(null);
+
           invalidateKey(
             "getZonesMetadata",
             "getZonesByFloor",
@@ -41,9 +48,9 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           );
           onClose();
         })
-        .catch((err) => show({ title: translateError(err) }));
+        .catch((err) => setError(translateError(err)));
     },
-    [onClose, show],
+    [onClose],
   );
 
   return (
@@ -78,6 +85,7 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
           }))}
         />
       </div>
+      <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
         className="d-flex y-center x-space-between g-sm w-full"
         style={{
