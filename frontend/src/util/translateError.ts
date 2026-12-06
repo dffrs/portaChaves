@@ -34,6 +34,37 @@ const ERROR_TRANS: Record<number, string> = {
   502: "Piso não encontrado.",
   503: "Já existe um piso com esse nome.",
   599: "Não foi possível editar o piso. Tente novamente.",
+
+  // CreateZone
+  601: "O nome da zona é obrigatório.",
+  602: "Piso não encontrado.",
+  603: "Já existe uma zona com esse nome.",
+  699: "Não foi possível criar a zona. Tente novamente.",
+
+  // CreateKey
+  701: "O nome da chave é obrigatório.",
+  702: "Porta não encontrada.",
+  703: "Armário não encontrado.",
+  704: "Estado inválido.",
+  705: "Estado não encontrado.",
+  799: "Não foi possível criar a chave. Tente novamente.",
+
+  // CreateDoor
+  801: "O nome da porta é obrigatório.",
+  802: "Já existe uma porta com esse nome.",
+  803: "Piso não encontrado.",
+  804: "Zona não encontrada.",
+  899: "Não foi possível criar a porta. Tente novamente.",
+
+  // CreateLocker
+  901: "O nome do armário é obrigatório.",
+  902: "Já existe um armário com esse nome.",
+  999: "Não foi possível criar o armário. Tente novamente.",
+
+  // CreateFloor
+  1001: "O nome do piso é obrigatório.",
+  1002: "Já existe um piso com esse nome.",
+  1099: "Não foi possível criar o piso. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";

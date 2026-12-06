@@ -1,8 +1,9 @@
 import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { CreateLocker } from "../../../wailsjs/go/main/App";
-import { Button } from "../../components";
+import { Button, useToast } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   onClose: () => void;
@@ -15,6 +16,7 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -26,14 +28,14 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const name = String(values[CREATE_PAYLOAD.ARCHIVE_NAME]);
       const description = String(values[CREATE_PAYLOAD.ARCHIVE_DESC]);
 
-      CreateLocker(name, description).then(
-        () => (
-          invalidateKey("getArchivesWithKeys", "numberOfLockers"),
-          onClose()
-        ),
-      );
+      CreateLocker(name, description)
+        .then(() => {
+          invalidateKey("getArchivesWithKeys", "numberOfLockers");
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose],
+    [onClose, show],
   );
 
   return (

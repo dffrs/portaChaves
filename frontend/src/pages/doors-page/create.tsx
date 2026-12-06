@@ -10,8 +10,9 @@ import {
   GetFloors,
   GetZonesByFloor,
 } from "../../../wailsjs/go/main/App";
-import { Button, Select } from "../../components";
+import { Button, Select, useToast } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   onClose: () => void;
@@ -26,6 +27,7 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const [fID, setFID] = useState(() => "");
 
@@ -49,13 +51,14 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const floorID = Number(values[CREATE_PAYLOAD.FLOOR_ID]);
       const zoneID = Number(values[CREATE_PAYLOAD.ZONE_ID]);
 
-      CreateDoor(name, description, floorID, zoneID).then(() => {
-        invalidateKey("getDoors", "getFloors", "numberOfDoors");
-
-        onClose();
-      });
+      CreateDoor(name, description, floorID, zoneID)
+        .then(() => {
+          invalidateKey("getDoors", "getFloors", "numberOfDoors");
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose],
+    [onClose, show],
   );
 
   return (

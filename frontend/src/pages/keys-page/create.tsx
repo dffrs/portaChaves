@@ -6,8 +6,15 @@ import {
   GetArchivesWithKeys,
   GetDoors,
 } from "../../../wailsjs/go/main/App";
-import { Button, Select, Status, KeyQuantityField } from "../../components";
+import {
+  Button,
+  Select,
+  Status,
+  KeyQuantityField,
+  useToast,
+} from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 const CREATE_PAYLOAD = {
   KEY_NAME: "keyName",
@@ -24,6 +31,7 @@ type Props = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const archives = useQuery({
     fn: GetArchivesWithKeys,
@@ -56,18 +64,20 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
         lockerID,
         statusName,
         statusNote,
-      ).then(() => {
-        invalidateKey(
-          "getKeys",
-          "getDoors",
-          "getArchivesWithKeys",
-          "getKeysSummary",
-          "numberOfKeys",
-        );
-        onClose();
-      });
+      )
+        .then(() => {
+          invalidateKey(
+            "getKeys",
+            "getDoors",
+            "getArchivesWithKeys",
+            "getKeysSummary",
+            "numberOfKeys",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose],
+    [onClose, show],
   );
 
   return (

@@ -39,6 +39,37 @@ const (
 	CodeEditFloorNotFound      = 502
 	CodeEditFloorNameDuplicate = 503
 	CodeEditFloorUnexpected    = 599
+
+	// CreateZone: 601-699
+	CodeCreateZoneNameRequired  = 601
+	CodeCreateZoneFloorNotFound = 602
+	CodeCreateZoneNameDuplicate = 603
+	CodeCreateZoneUnexpected    = 699
+
+	// CreateKey: 701-799
+	CodeCreateKeyNameRequired   = 701
+	CodeCreateKeyDoorNotFound   = 702
+	CodeCreateKeyLockerNotFound = 703
+	CodeCreateKeyInvalidStatus  = 704
+	CodeCreateKeyStatusNotFound = 705
+	CodeCreateKeyUnexpected     = 799
+
+	// CreateDoor: 801-899
+	CodeCreateDoorNameRequired  = 801
+	CodeCreateDoorNameDuplicate = 802
+	CodeCreateDoorFloorNotFound = 803
+	CodeCreateDoorZoneNotFound  = 804
+	CodeCreateDoorUnexpected    = 899
+
+	// CreateLocker: 901-999
+	CodeCreateLockerNameRequired  = 901
+	CodeCreateLockerNameDuplicate = 902
+	CodeCreateLockerUnexpected    = 999
+
+	// CreateFloor: 1001-1099
+	CodeCreateFloorNameRequired  = 1001
+	CodeCreateFloorNameDuplicate = 1002
+	CodeCreateFloorUnexpected    = 1099
 )
 
 type DBError struct {

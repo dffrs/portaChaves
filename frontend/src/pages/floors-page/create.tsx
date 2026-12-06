@@ -1,8 +1,9 @@
 import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { CreateFloor } from "../../../wailsjs/go/main/App";
-import { Button } from "../../components";
+import { Button, useToast } from "../../components";
 import { invalidateKey, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   onClose: () => void;
@@ -14,6 +15,7 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const onSubmit: SubmitEventHandler<HTMLFormElement> = useCallback(
     (ev) => {
@@ -24,12 +26,18 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
 
       const name = String(values[CREATE_PAYLOAD.FLOOR_NAME]);
 
-      CreateFloor(name).then(() => {
-        invalidateKey("getFloorsMetadata", "getFloors", "numberOfFloors");
-        onClose();
-      });
+      CreateFloor(name)
+        .then(() => {
+          invalidateKey(
+            "getFloorsMetadata",
+            "getFloors",
+            "numberOfFloors",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose],
+    [onClose, show],
   );
 
   return (

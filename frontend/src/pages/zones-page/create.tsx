@@ -1,8 +1,9 @@
 import { Save } from "lucide-react";
 import { FunctionComponent, SubmitEventHandler, useCallback } from "react";
 import { CreateZone, GetFloors } from "../../../wailsjs/go/main/App";
-import { Button, Select } from "../../components";
+import { Button, Select, useToast } from "../../components";
 import { invalidateKey, useQuery, useValidateForm } from "../../hooks";
+import { translateError } from "../../util";
 
 type Props = {
   onClose: () => void;
@@ -15,6 +16,7 @@ const CREATE_PAYLOAD = {
 
 export const Create: FunctionComponent<Props> = ({ onClose }) => {
   const { formRef, isValid } = useValidateForm();
+  const { show } = useToast();
 
   const floors = useQuery({ fn: GetFloors, key: "getFloors" });
 
@@ -28,18 +30,20 @@ export const Create: FunctionComponent<Props> = ({ onClose }) => {
       const name = String(values[CREATE_PAYLOAD.ZONE_NAME]);
       const floorID = Number(values[CREATE_PAYLOAD.FLOOR_ID]);
 
-      CreateZone(name, floorID).then(() => {
-        invalidateKey(
-          "getZonesMetadata",
-          "getZonesByFloor",
-          "getFloorsMetadata",
-          "getDoors",
-          "numberOfZones",
-        );
-        onClose();
-      });
+      CreateZone(name, floorID)
+        .then(() => {
+          invalidateKey(
+            "getZonesMetadata",
+            "getZonesByFloor",
+            "getFloorsMetadata",
+            "getDoors",
+            "numberOfZones",
+          );
+          onClose();
+        })
+        .catch((err) => show({ title: translateError(err) }));
     },
-    [onClose],
+    [onClose, show],
   );
 
   return (

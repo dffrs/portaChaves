@@ -201,9 +201,9 @@ Lookup table seeded with `success`, `warning`, `error`.
    normal (different lockers/statuses). Don't add a unique constraint.
 5. **Counts are row counts, not copy counts.** `GetNumberOfKeys` and
    `GetKeysSummary` count `key` rows; use `SUM(quantity)` for physical copies.
-6. **`CreateKey` quirks** (`db/create.go`): a missing locker returns `(0, nil)`
-   instead of the error, and `key.description` is always inserted as `NULL`
-   (the function doesn't accept a description even though the column exists).
+6. **`CreateKey` quirk** (`db/create.go`): `key.description` is always inserted
+   as `NULL` (the function doesn't accept a description even though the column
+   exists).
 7. **DB location**: `os.UserConfigDir()/portaChaves/portachaves.db`, e.g.
    `~/.config/portaChaves/portachaves.db` on Linux.
 
