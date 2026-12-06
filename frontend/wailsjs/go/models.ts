@@ -1,9 +1,9 @@
 export namespace db {
 	
 	export enum Status {
+	    Error = "error",
 	    Success = "success",
 	    Warning = "warning",
-	    Error = "error",
 	}
 	export class DoorsByFloor {
 	    doorID: number;
