@@ -70,6 +70,11 @@ const (
 	CodeCreateFloorNameRequired  = 1001
 	CodeCreateFloorNameDuplicate = 1002
 	CodeCreateFloorUnexpected    = 1099
+
+	// DeleteFlor: 1101-1199
+	CodeDeleteFloorNotFound    = 1101
+	CodeDeleteFloorKeyNotFound = 1102
+	CodeDeleteFloorUnexpected  = 1199
 )
 
 type DBError struct {

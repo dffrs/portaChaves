@@ -154,3 +154,7 @@ func (a *App) GetFloorsMetadata() ([]db.FloorMetadata, error) {
 func (a *App) GetZonesMetadata() ([]db.ZoneMetadata, error) {
 	return a.DB.GetZonesMetadata()
 }
+
+func (a *App) DeleteFloor(floorID int) error {
+	return a.DB.DeleteFloor(floorID)
+}
