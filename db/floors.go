@@ -15,7 +15,7 @@ func (d *Database) GetFloors() ([]Floor, error) {
 		floor as f;
 	`
 
-	var result []Floor
+	result := make([]Floor, 0)
 	rows, err := d.DB.Query(query)
 	if err != nil {
 		return nil, err
