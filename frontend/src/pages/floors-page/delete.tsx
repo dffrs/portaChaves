@@ -52,11 +52,11 @@ export const Delete: FunctionComponent<Props> = ({
     >
       <div className="d-flex flex-column g-sm y-start p-sm w-full">
         <p>
-          Remover {floorToDelete.floorName} ira{" "}
-          <span className="weight-md">apagar todas as chaves & portas</span>{" "}
+          Remover <span className="weight-md">{floorToDelete.floorName}</span>{" "}
+          irá <span className="weight-md">apagar todas as chaves e portas</span>{" "}
           pertencentes a este piso.
         </p>
-        <p className="weight-md">Continuar ?</p>
+        <p className="weight-md">Tem a certeza de que pretende continuar?</p>
       </div>
       <Error error={error} className="d-flex flex-column g-sm y-start w-full" />
       <div
