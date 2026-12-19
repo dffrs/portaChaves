@@ -9,6 +9,11 @@ import (
 	"portaChaves/db"
 )
 
+// Version is the release tag, set at build time with
+// -ldflags "-X app.Version=<tag>".
+// Untagged builds keep "dev".
+var Version = "dev"
+
 type App struct {
 	ctx context.Context
 	DB  *db.Database
@@ -32,8 +37,10 @@ func (a *App) startup(ctx context.Context) {
 		log.Fatalf("failed to initialize database: %v", err)
 	}
 
-	if err := database.Seed(); err != nil {
-		log.Fatalf("failed to seed database: %v", err)
+	if Version == "dev" {
+		if err := database.Seed(); err != nil {
+			log.Fatalf("failed to seed database: %v", err)
+		}
 	}
 
 	a.DB = database
