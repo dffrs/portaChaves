@@ -211,8 +211,8 @@ portaChaves/
 
 ## Documentation
 
-- [User manual (HTML)](manual/user-manual.html)
-- [User manual (PDF)](manual/user-manual.pdf)
+- [User manual (HTML)](manual/user-manual-en.html)
+- [User manual (PDF)](manual/user-manual-en.pdf)
 - [Database model](DATABASE.md)
 
 `DATABASE.md` describes the database tables, relationships, constraints and the queries used by the application.
