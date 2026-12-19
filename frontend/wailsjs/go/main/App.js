@@ -34,6 +34,10 @@ export function DeleteKey(arg1) {
   return window['go']['main']['App']['DeleteKey'](arg1);
 }
 
+export function DeleteLocker(arg1) {
+  return window['go']['main']['App']['DeleteLocker'](arg1);
+}
+
 export function DeleteZone(arg1) {
   return window['go']['main']['App']['DeleteZone'](arg1);
 }

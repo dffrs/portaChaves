@@ -170,3 +170,7 @@ func (a *App) DeleteKey(keyID int) error {
 func (a *App) DeleteZone(zoneID int) error {
 	return a.DB.DeleteZone(zoneID)
 }
+
+func (a *App) DeleteLocker(lockerID int) error {
+	return a.DB.DeleteLocker(lockerID)
+}

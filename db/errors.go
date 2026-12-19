@@ -90,6 +90,11 @@ const (
 	CodeDeleteZoneNotFound   = 1401
 	CodeDeleteZoneGone       = 1402
 	CodeDeleteZoneUnexpected = 1499
+
+	// DeleteLocker: 1501-1599
+	CodeDeleteLockerNotFound   = 1501
+	CodeDeleteLockerGone       = 1502
+	CodeDeleteLockerUnexpected = 1599
 )
 
 type DBError struct {

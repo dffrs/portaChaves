@@ -1,8 +1,9 @@
 import { FunctionComponent } from "react";
 import { Card, Status, Button, useDialog } from "../../components";
 import { db } from "../../../wailsjs/go/models";
-import { Pencil } from "lucide-react";
+import { Pencil, Trash } from "lucide-react";
 import { Edit } from "./edit.tsx";
+import { Delete } from "./delete.tsx";
 
 type Props = {
   archive: db.LockerKey;
@@ -65,7 +66,7 @@ export const Summary: FunctionComponent<Props> = ({
         </span>
       </div>
       <div
-        className="d-flex y-center x-center g-md p-sm w-full"
+        className="d-flex y-center x-space-between g-md p-sm w-full"
         style={{
           borderTop: "var(--color-base-dim) 1px solid",
           margin: "0",
@@ -83,7 +84,21 @@ export const Summary: FunctionComponent<Props> = ({
           }
         >
           <Pencil />
-          <p>Editar este armário</p>
+          <p>Editar</p>
+        </Button>
+        <Button
+          variant="secondary"
+          className="font-sm ink-error base-error"
+          onClick={() =>
+            open({
+              title: "Apagar " + archive.name,
+              content: <Delete lockerToDelete={archive} onClose={onClose} />,
+              icon: <Trash />,
+            })
+          }
+        >
+          <Trash />
+          <p>Apagar</p>
         </Button>
       </div>
     </div>

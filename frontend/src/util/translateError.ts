@@ -85,6 +85,11 @@ const ERROR_TRANS: Record<number, string> = {
   1401: "Zona não encontrada.",
   1402: "A zona já não existe.",
   1499: "Não foi possível eliminar a zona. Tente novamente.",
+
+  // DeleteLocker
+  1501: "Armário não encontrado.",
+  1502: "O armário já não existe.",
+  1599: "Não foi possível eliminar o armário. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";

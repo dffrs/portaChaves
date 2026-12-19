@@ -97,3 +97,27 @@ func (d *Database) DeleteZone(zoneID int) error {
 
 	return nil
 }
+
+func (d *Database) DeleteLocker(lockerID int) error {
+	if err := d.ensureIDExists("locker", "locker", lockerID); err != nil {
+		if errors.Is(err, ErrInvalidID) || errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteLockerNotFound, "locker not found", err)
+		}
+		return NewDBError(CodeDeleteLockerUnexpected, "failed to verify locker", err)
+	}
+
+	query := `DELETE FROM locker WHERE id = ?`
+	result, err := d.DB.Exec(query, lockerID)
+	if err != nil {
+		return NewDBError(CodeDeleteLockerUnexpected, "failed to delete", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		if errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteLockerGone, "locker not found", err)
+		}
+		return NewDBError(CodeDeleteLockerUnexpected, "failed to delete", err)
+	}
+
+	return nil
+}

@@ -18,6 +18,8 @@ export function DeleteFloor(arg1:number):Promise<void>;
 
 export function DeleteKey(arg1:number):Promise<void>;
 
+export function DeleteLocker(arg1:number):Promise<void>;
+
 export function DeleteZone(arg1:number):Promise<void>;
 
 export function EditDoor(arg1:number,arg2:string,arg3:number,arg4:number):Promise<void>;
