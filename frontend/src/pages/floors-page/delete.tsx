@@ -35,10 +35,13 @@ export const Delete: FunctionComponent<Props> = ({
             "getFloors",
             "getDoors",
             "getKeys",
+            "getZonesMetadata",
+            "numberOfFloors",
+            "numberOfDoors",
+            "numberOfKeys",
           );
           onClose();
         })
-        // TODO: Update translate error
         .catch((err) => setError(translateError(err)));
     },
     [floorToDelete.floorID, onClose],

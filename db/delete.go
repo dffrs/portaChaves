@@ -18,7 +18,7 @@ func (d *Database) DeleteFloor(floorID int) error {
 
 	if err := rowsUpdated(result); err != nil {
 		if errors.Is(err, ErrNotFound) {
-			return NewDBError(CodeDeleteFloorKeyNotFound, "floor not found", err)
+			return NewDBError(CodeDeleteFloorGone, "floor not found", err)
 		}
 		return NewDBError(CodeDeleteFloorUnexpected, "failed to delete", err)
 	}

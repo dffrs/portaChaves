@@ -65,6 +65,11 @@ const ERROR_TRANS: Record<number, string> = {
   1001: "O nome do piso é obrigatório.",
   1002: "Já existe um piso com esse nome.",
   1099: "Não foi possível criar o piso. Tente novamente.",
+
+  // DeleteFloor
+  1101: "Piso não encontrado.",
+  1102: "O piso já não existe.",
+  1199: "Não foi possível eliminar o piso. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";
