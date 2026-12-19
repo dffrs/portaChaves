@@ -16,6 +16,8 @@ export function DeleteDoor(arg1:number):Promise<void>;
 
 export function DeleteFloor(arg1:number):Promise<void>;
 
+export function DeleteKey(arg1:number):Promise<void>;
+
 export function EditDoor(arg1:number,arg2:string,arg3:number,arg4:number):Promise<void>;
 
 export function EditFloor(arg1:number,arg2:string):Promise<void>;

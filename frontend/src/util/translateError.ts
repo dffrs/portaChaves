@@ -75,6 +75,11 @@ const ERROR_TRANS: Record<number, string> = {
   1201: "Porta não encontrada.",
   1202: "A porta já não existe.",
   1299: "Não foi possível eliminar a porta. Tente novamente.",
+
+  // DeleteKey
+  1301: "Chave não encontrada.",
+  1302: "A chave já não existe.",
+  1399: "Não foi possível eliminar a chave. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";

@@ -80,6 +80,11 @@ const (
 	CodeDeleteDoorNotFound   = 1201
 	CodeDeleteDoorGone       = 1202
 	CodeDeleteDoorUnexpected = 1299
+
+	// DeleteKey: 1301-1399
+	CodeDeleteKeyNotFound   = 1301
+	CodeDeleteKeyGone       = 1302
+	CodeDeleteKeyUnexpected = 1399
 )
 
 type DBError struct {

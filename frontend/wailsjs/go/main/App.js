@@ -30,6 +30,10 @@ export function DeleteFloor(arg1) {
   return window['go']['main']['App']['DeleteFloor'](arg1);
 }
 
+export function DeleteKey(arg1) {
+  return window['go']['main']['App']['DeleteKey'](arg1);
+}
+
 export function EditDoor(arg1, arg2, arg3, arg4) {
   return window['go']['main']['App']['EditDoor'](arg1, arg2, arg3, arg4);
 }

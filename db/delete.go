@@ -49,3 +49,27 @@ func (d *Database) DeleteDoor(doorID int) error {
 
 	return nil
 }
+
+func (d *Database) DeleteKey(keyID int) error {
+	if err := d.ensureIDExists("key", "key", keyID); err != nil {
+		if errors.Is(err, ErrInvalidID) || errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteKeyNotFound, "key not found", err)
+		}
+		return NewDBError(CodeDeleteKeyUnexpected, "failed to verify key", err)
+	}
+
+	query := `DELETE FROM key WHERE id = ?`
+	result, err := d.DB.Exec(query, keyID)
+	if err != nil {
+		return NewDBError(CodeDeleteKeyUnexpected, "failed to delete", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		if errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteKeyGone, "key not found", err)
+		}
+		return NewDBError(CodeDeleteKeyUnexpected, "failed to delete", err)
+	}
+
+	return nil
+}

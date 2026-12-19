@@ -162,3 +162,7 @@ func (a *App) DeleteFloor(floorID int) error {
 func (a *App) DeleteDoor(doorID int) error {
 	return a.DB.DeleteDoor(doorID)
 }
+
+func (a *App) DeleteKey(keyID int) error {
+	return a.DB.DeleteKey(keyID)
+}
