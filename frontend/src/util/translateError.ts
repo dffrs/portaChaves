@@ -80,6 +80,11 @@ const ERROR_TRANS: Record<number, string> = {
   1301: "Chave não encontrada.",
   1302: "A chave já não existe.",
   1399: "Não foi possível eliminar a chave. Tente novamente.",
+
+  // DeleteZone
+  1401: "Zona não encontrada.",
+  1402: "A zona já não existe.",
+  1499: "Não foi possível eliminar a zona. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";

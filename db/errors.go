@@ -85,6 +85,11 @@ const (
 	CodeDeleteKeyNotFound   = 1301
 	CodeDeleteKeyGone       = 1302
 	CodeDeleteKeyUnexpected = 1399
+
+	// DeleteZone: 1401-1499
+	CodeDeleteZoneNotFound   = 1401
+	CodeDeleteZoneGone       = 1402
+	CodeDeleteZoneUnexpected = 1499
 )
 
 type DBError struct {

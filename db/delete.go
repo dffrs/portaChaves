@@ -73,3 +73,27 @@ func (d *Database) DeleteKey(keyID int) error {
 
 	return nil
 }
+
+func (d *Database) DeleteZone(zoneID int) error {
+	if err := d.ensureIDExists("zone", "zone", zoneID); err != nil {
+		if errors.Is(err, ErrInvalidID) || errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteZoneNotFound, "zone not found", err)
+		}
+		return NewDBError(CodeDeleteZoneUnexpected, "failed to verify zone", err)
+	}
+
+	query := `DELETE FROM zone WHERE id = ?`
+	result, err := d.DB.Exec(query, zoneID)
+	if err != nil {
+		return NewDBError(CodeDeleteZoneUnexpected, "failed to delete", err)
+	}
+
+	if err := rowsUpdated(result); err != nil {
+		if errors.Is(err, ErrNotFound) {
+			return NewDBError(CodeDeleteZoneGone, "zone not found", err)
+		}
+		return NewDBError(CodeDeleteZoneUnexpected, "failed to delete", err)
+	}
+
+	return nil
+}

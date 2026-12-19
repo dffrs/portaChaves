@@ -166,3 +166,7 @@ func (a *App) DeleteDoor(doorID int) error {
 func (a *App) DeleteKey(keyID int) error {
 	return a.DB.DeleteKey(keyID)
 }
+
+func (a *App) DeleteZone(zoneID int) error {
+	return a.DB.DeleteZone(zoneID)
+}
