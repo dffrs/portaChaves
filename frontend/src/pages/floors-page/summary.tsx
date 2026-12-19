@@ -1,8 +1,9 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Archive, DoorClosed, Key, MapPin, Pencil } from "lucide-react";
+import { Archive, DoorClosed, Key, MapPin, Pencil, Trash } from "lucide-react";
 import { Badge, Button, Card, useDialog } from "../../components";
 import { Edit } from "./edit.tsx";
+import { Delete } from "./delete.tsx";
 
 export const Summary: FunctionComponent<{
   row: db.FloorMetadata;
@@ -139,7 +140,7 @@ export const Summary: FunctionComponent<{
         </span>
       </div>
       <div
-        className="d-flex y-center x-center g-md p-sm w-full"
+        className="d-flex y-center x-space-between p-sm w-full"
         style={{
           borderTop: "var(--color-base-dim) 1px solid",
           margin: "0",
@@ -147,7 +148,7 @@ export const Summary: FunctionComponent<{
       >
         <Button
           variant="secondary"
-          className="font-sm ink-muted"
+          className="ink-muted base-dim"
           onClick={() =>
             open({
               title: "A Editar " + row.floorName,
@@ -157,7 +158,19 @@ export const Summary: FunctionComponent<{
           }
         >
           <Pencil />
-          <p>Editar este piso</p>
+        </Button>
+        <Button
+          variant="secondary"
+          className="ink-error base-error"
+          onClick={() =>
+            open({
+              title: "Apagar " + row.floorName,
+              content: <Delete floorToDelete={row} onClose={onClose} />,
+              icon: <Trash />,
+            })
+          }
+        >
+          <Trash />
         </Button>
       </div>
     </div>
