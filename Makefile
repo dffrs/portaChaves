@@ -6,4 +6,4 @@ dev:
 	wails dev
 
 build:
-	wails build -ldflags "-X app.Version=$(VERSION)"
+	wails build -ldflags "-X main.Version=$(VERSION)"

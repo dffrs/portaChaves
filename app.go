@@ -10,7 +10,7 @@ import (
 )
 
 // Version is the release tag, set at build time with
-// -ldflags "-X app.Version=<tag>".
+// -ldflags "-X main.Version=<tag>".
 // Untagged builds keep "dev".
 var Version = "dev"
 
