@@ -60,20 +60,22 @@ jobs:
       - name: Prepare artifact name
         run: |
           safe_version="${RELEASE_VERSION//\//-}"
+          echo "SAFE_VERSION=${safe_version}" >> "$GITHUB_ENV"
           echo "ARTIFACT_NAME=portaChaves-${{ runner.os }}-${safe_version}" >> "$GITHUB_ENV"
 
       - name: Package Linux binary
         if: runner.os == 'Linux'
         run: |
           mkdir -p dist
-          cp build/bin/portaChaves dist/portaChaves-linux-amd64
+          zip -j "dist/portaChaves-${SAFE_VERSION}-linux-amd64.zip" \
+            build/bin/portaChaves
 
       - name: Package macOS app bundle
         if: runner.os == 'macOS'
         run: |
           mkdir -p dist
           ditto -c -k --keepParent build/bin/portaChaves.app \
-            dist/portaChaves-macos.zip
+            "dist/portaChaves-${SAFE_VERSION}-macos.zip"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
