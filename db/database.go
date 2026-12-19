@@ -201,6 +201,8 @@ func (d *Database) migrate() error {
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		name TEXT NOT NULL UNIQUE
 	);
+
+	INSERT INTO status (name) VALUES ("success"), ("warning"), ("error");
 	`
 	_, err := d.DB.Exec(schema)
 	return err
