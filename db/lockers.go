@@ -52,7 +52,7 @@ func (d *Database) GetArchivesWithKeys() ([]LockerKey, error) {
 		return nil, err
 	}
 
-	var data []LockerKey
+	data := make([]LockerKey, 0)
 	for _, lk := range lockerMap {
 		data = append(data, *lk)
 	}
