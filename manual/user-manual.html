@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Utilizador | portaChaves</title>
+<style>
+  :root {
+    --ink: #1f2d38;
+    --muted: #5c6f7b;
+    --accent: #2b7a78;
+    --line: #d8e2e6;
+    --soft: #f4f8f9;
+    --warn: #9d3b26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 26px 70px;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 22px; margin-bottom: 34px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+  .intro { color: var(--muted); margin: 14px 0 0; }
+  h2 { font-size: 1.32rem; margin: 44px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; color: #285a67; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  strong { color: #153c4d; }
+  .tag {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+  nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px; }
+  nav h2 { margin: 0 0 10px; border: 0; padding: 0; font-size: 1.1rem; }
+  nav ol { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  .note { border-left: 3px solid var(--accent); background: var(--soft); padding: 12px 16px; margin: 16px 0; }
+  .note.warn { border-left-color: var(--warn); background: #fdf5f2; }
+  .note p:last-child { margin-bottom: 0; }
+  .green { color: #2f7043; font-weight: 600; }
+  .yellow { color: #946400; font-weight: 600; }
+  .red { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 11pt; }
+    h2, h3, table, .note, li { break-inside: avoid; }
+    nav { break-after: page; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Manual do Utilizador</h1>
+  <div class="subtitle">portaChaves</div>
+  <p class="intro">Este manual explica como consultar e gerir chaves, portas, pisos, zonas e armários.</p>
+</header>
+
+<nav aria-label="Índice">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#o-que-e">O que é o portaChaves</a></li>
+    <li><a href="#ecra">Conhecer o ecrã</a></li>
+    <li><a href="#ligacoes">Como se relacionam as informações</a></li>
+    <li><a href="#estados">Estados das chaves</a></li>
+    <li><a href="#chaves">Chaves: consultar, criar, editar e apagar</a></li>
+    <li><a href="#portas">Portas</a></li>
+    <li><a href="#pisos">Pisos</a></li>
+    <li><a href="#zonas">Zonas</a></li>
+    <li><a href="#armarios">Armários</a></li>
+    <li><a href="#pesquisar">Pesquisar informações</a></li>
+    <li><a href="#apagar">O que acontece quando apaga um registo</a></li>
+    <li><a href="#erros">Mensagens de erro</a></li>
+    <li><a href="#faq">Perguntas frequentes</a></li>
+  </ol>
+</nav>
+
+<section id="o-que-e">
+  <h2>1. O que é o portaChaves</h2>
+  <p>O portaChaves é uma aplicação para gerir os registos de chaves e a respetiva localização.</p>
+  <p>Com a aplicação, pode consultar:</p>
+  <ul>
+    <li>as chaves registadas e o número de cópias de cada uma;</li>
+    <li>as portas que cada chave permite abrir;</li>
+    <li>o piso e a zona onde se encontra cada porta;</li>
+    <li>o armário onde cada chave está guardada;</li>
+    <li>o estado de cada chave, para saber se está disponível, se requer atenção ou se está ausente.</li>
+  </ul>
+  <p>Em cada secção, pode consultar, criar, editar e apagar registos. Também pode pesquisar para encontrar rapidamente a informação de que precisa.</p>
+  <div class="note">
+    <p><strong>A utilização é simples.</strong> Selecione as opções com o rato e preencha os campos apresentados no ecrã.</p>
+  </div>
+</section>
+
+<section id="ecra">
+  <h2>2. Conhecer o ecrã</h2>
+
+  <h3>Menu lateral</h3>
+  <p>Do lado esquerdo da janela encontra o nome da aplicação e o menu principal, com cinco secções:</p>
+  <ul>
+    <li><strong>Chaves</strong></li>
+    <li><strong>Portas</strong></li>
+    <li><strong>Pisos</strong></li>
+    <li><strong>Zonas</strong></li>
+    <li><strong>Armários</strong></li>
+  </ul>
+  <p>Junto ao nome de cada secção aparece um número. Esse número indica quantos registos existem nessa secção. Por exemplo, se junto a <strong>Portas</strong> aparecer <span class="tag">8</span>, existem oito portas registadas.</p>
+  <p>Mais abaixo encontra o <strong>RESUMO</strong>, que apresenta o número de chaves em cada um dos seguintes estados:</p>
+  <table>
+    <tr><th>Estado</th><th>Cor</th><th>Significado</th></tr>
+    <tr><td>Ausentes</td><td class="red">Vermelho</td><td>Chaves que não se encontram no local onde deveriam estar.</td></tr>
+    <tr><td>Com obs.</td><td class="yellow">Amarelo</td><td>Chaves cujo estado requer atenção ou verificação.</td></tr>
+    <tr><td>Disponíveis</td><td class="green">Verde</td><td>Chaves que estão disponíveis para utilização.</td></tr>
+  </table>
+
+  <h3>Área principal</h3>
+  <p>Na parte superior aparece o nome da secção que está a consultar, por exemplo, <strong>Chaves</strong>. Ao lado surge um contador, como <span class="tag">3 de 10</span>. Neste exemplo, estão visíveis três registos, num total de dez.</p>
+  <p>Do lado direito encontra:</p>
+  <ul>
+    <li>o botão <strong>+</strong>, que permite criar um novo registo;</li>
+    <li>a caixa <strong>Pesquisar...</strong>, que permite filtrar os registos apresentados.</li>
+  </ul>
+  <p>A restante área apresenta os registos numa tabela. Na secção <strong>Armários</strong>, os registos são apresentados em cartões.</p>
+  <div class="note">
+    <p>Se aparecerem três pontos (<span class="tag">...</span>) enquanto a aplicação está a abrir, aguarde alguns instantes. A aplicação está a carregar os dados.</p>
+  </div>
+</section>
+
+<section id="ligacoes">
+  <h2>3. Como se relacionam as informações</h2>
+  <p>Os registos estão ligados entre si da seguinte forma:</p>
+  <div class="note">
+    <ul>
+      <li>Um <strong>piso</strong> pode ter várias <strong>zonas</strong>.</li>
+      <li>Uma <strong>zona</strong> pode ter várias <strong>portas</strong>.</li>
+      <li>Uma <strong>porta</strong> pode estar associada a várias <strong>chaves</strong>.</li>
+      <li>Cada registo de <strong>chave</strong> identifica o armário onde a chave está guardada e o respetivo estado.</li>
+    </ul>
+  </div>
+  <p>Por exemplo, a porta de uma sala de reuniões pode estar associada ao <strong>Piso 1</strong> e à <strong>Zona C</strong>. Uma chave dessa porta pode estar guardada no <strong>Armário principal</strong> e ter o estado <span class="green">Disponível</span>.</p>
+  <p>Uma porta pode ter vários registos de chave. Isso permite, por exemplo, registar cópias guardadas em armários diferentes. O campo <strong>Quantidade</strong> indica o número de cópias abrangidas por cada registo.</p>
+  <p>Ao selecionar uma linha da tabela, abre-se um painel lateral com os detalhes do registo. Nesse painel, pode escolher <strong>Editar</strong> ou <strong>Apagar</strong>. Para fechar o painel, clique no <strong>X</strong>, no canto superior direito.</p>
+</section>
+
+<section id="estados">
+  <h2>4. Estados das chaves</h2>
+  <p>Cada registo de chave tem um estado que indica a situação da chave.</p>
+  <table>
+    <tr><th>Estado</th><th>Cor</th><th>Significado</th></tr>
+    <tr><td>Disponível</td><td class="green">Verde</td><td>A chave está guardada no local indicado e pode ser utilizada.</td></tr>
+    <tr><td>Observação</td><td class="yellow">Amarelo</td><td>A situação da chave requer atenção. Pode indicar o motivo no campo <strong>Mais info.</strong></td></tr>
+    <tr><td>Ausente</td><td class="red">Vermelho</td><td>A chave não se encontra no local onde deveria estar.</td></tr>
+  </table>
+  <p>Estes estados também são apresentados no <strong>RESUMO</strong>. Pode ainda utilizá-los na pesquisa. Por exemplo, se escrever <span class="tag">Ausente</span> na caixa de pesquisa da secção <strong>Chaves</strong>, serão apresentados os registos que correspondem a esse estado.</p>
+</section>
+
+<section id="chaves">
+  <h2>5. Chaves: consultar, criar, editar e apagar</h2>
+
+  <h3>Consultar as chaves</h3>
+  <p>Na secção <strong>Chaves</strong>, a tabela apresenta as colunas <strong>Chave Nº</strong>, <strong>Porta</strong>, <strong>Armário</strong>, <strong>Qtd.</strong> e <strong>Estado</strong>. O identificador da chave é apresentado com o símbolo <span class="tag">#</span> antes do número.</p>
+  <p>Selecione uma linha para abrir o painel de detalhes. Aí pode consultar:</p>
+  <ul>
+    <li><strong>Estado</strong>: o nome e a cor do estado atual;</li>
+    <li><strong>Porta que Abre</strong>: o nome e a descrição da porta, bem como o respetivo piso e zona;</li>
+    <li><strong>Localização</strong>: o armário onde a chave está guardada;</li>
+    <li><strong>Quantidade</strong>: o número de cópias registadas.</li>
+  </ul>
+
+  <h3>Criar uma chave</h3>
+  <ol>
+    <li>Selecione <strong>Chaves</strong> no menu lateral.</li>
+    <li>Clique no botão <strong>+</strong>, no topo da janela. Será apresentada a janela <strong>Criar Chave</strong>.</li>
+    <li>No campo <strong>Nome</strong>, introduza o nome da chave.</li>
+    <li>Em <strong>Estado</strong>, selecione <span class="green">Disponível</span>, <span class="yellow">Observação</span> ou <span class="red">Ausente</span>. Por predefinição, está selecionado o estado <strong>Disponível</strong>.</li>
+    <li>Se necessário, introduza uma nota no campo <strong>Mais info.</strong>, por exemplo, «Chave em reparação».</li>
+    <li>Em <strong>Quantidade</strong>, utilize os botões <strong>-</strong> e <strong>+</strong> para indicar o número de cópias. O valor mínimo é um.</li>
+    <li>Em <strong>Armário</strong>, selecione o local onde a chave ficará guardada.</li>
+    <li>Em <strong>Porta que Abre</strong>, selecione a porta a que a chave está associada.</li>
+    <li>Clique em <strong>Criar</strong> para guardar o registo.</li>
+  </ol>
+  <p>O botão <strong>Criar</strong> permanece desativado enquanto existirem campos obrigatórios por preencher. Para fechar a janela sem criar o registo, clique em <strong>Cancelar</strong> ou no <strong>X</strong>.</p>
+
+  <h3>Editar uma chave</h3>
+  <ol>
+    <li>Selecione a linha da chave que pretende alterar.</li>
+    <li>No painel de detalhes, clique em <strong>Editar</strong>.</li>
+    <li>Altere os campos pretendidos: <strong>Estado</strong>, <strong>Mais info.</strong>, <strong>Armário</strong> ou <strong>Porta que Abre</strong>.</li>
+    <li>Clique em <strong>Guardar</strong> para aplicar as alterações.</li>
+  </ol>
+  <p>O botão <strong>Guardar</strong> só fica ativo depois de alterar pelo menos um campo.</p>
+  <div class="note warn">
+    <p><strong>Não é possível alterar o nome nem a quantidade de uma chave.</strong> Para utilizar outro nome ou registar uma quantidade diferente, apague o registo atual e crie um novo com os dados corretos.</p>
+  </div>
+
+  <h3>Apagar uma chave</h3>
+  <p>No painel de detalhes da chave, clique em <strong>Apagar</strong>. A aplicação pede confirmação e indica que o registo será eliminado permanentemente.</p>
+  <p>Clique em <strong>Sim</strong> para confirmar ou em <strong>Cancelar</strong> para manter o registo. Esta operação apaga apenas a chave selecionada.</p>
+</section>
+
+<section id="portas">
+  <h2>6. Portas</h2>
+  <p>Cada porta está associada a um piso e a uma zona. As chaves que lhe estão associadas permitem abrir essa porta.</p>
+
+  <h3>Consultar portas</h3>
+  <p>A tabela apresenta as colunas <strong>Porta</strong>, <strong>Descrição</strong>, <strong>Piso</strong>, <strong>Zona</strong> e <strong>Chaves</strong>. A última coluna indica o número total de cópias de chave associadas à porta.</p>
+  <p>Ao selecionar uma linha, abre-se um painel lateral com a descrição, o piso, a zona, o total de chaves e a lista das chaves associadas, incluindo o armário onde cada uma está guardada. Se a porta não tiver descrição, é apresentada a indicação <span class="tag">Sem info.</span>. Se não tiver chaves associadas, aparece <span class="tag">sem chaves</span>.</p>
+
+  <h3>Criar uma porta</h3>
+  <ol>
+    <li>Selecione <strong>Portas</strong> no menu lateral.</li>
+    <li>Clique no botão <strong>+</strong>. Será apresentada a janela <strong>Criar Porta</strong>.</li>
+    <li>Introduza o <strong>Nome</strong> da porta.</li>
+    <li>Se necessário, preencha o campo <strong>Descrição</strong>, por exemplo, «Porta principal».</li>
+    <li>Selecione o <strong>Piso</strong> a que a porta pertence.</li>
+    <li>Depois de selecionar o piso, escolha a <strong>Zona</strong>. As zonas disponíveis dependem do piso selecionado.</li>
+    <li>Clique em <strong>Criar</strong>.</li>
+  </ol>
+
+  <h3>Editar uma porta</h3>
+  <p>Selecione a porta na tabela e clique em <strong>Editar</strong>, no painel de detalhes. Pode alterar a <strong>Descrição</strong>, o <strong>Piso</strong> e a <strong>Zona</strong>. Clique em <strong>Guardar</strong> para aplicar as alterações. O nome da porta não pode ser alterado.</p>
+
+  <h3>Apagar uma porta</h3>
+  <p>No painel de detalhes da porta, clique em <strong>Apagar</strong>. Antes de continuar, a aplicação informa que todas as chaves associadas a essa porta também serão apagadas.</p>
+  <div class="note warn">
+    <p><strong>Esta operação também elimina as chaves associadas à porta.</strong> Confirme apenas se pretende apagar esses registos. Caso contrário, clique em <strong>Cancelar</strong>.</p>
+  </div>
+</section>
+
+<section id="pisos">
+  <h2>7. Pisos</h2>
+  <p>Um piso representa um nível do edifício, como <span class="tag">Piso 0</span> ou <span class="tag">Piso -1</span>.</p>
+
+  <h3>Consultar pisos</h3>
+  <p>A tabela apresenta as colunas <strong>Piso</strong>, <strong>Zonas</strong>, <strong>Portas</strong> e <strong>Chaves</strong>. As três últimas indicam quantos registos de cada tipo estão associados ao piso.</p>
+  <p>Ao selecionar um piso, o painel lateral apresenta o total de zonas, portas e chaves, bem como as respetivas listas. Quando não existem registos de um determinado tipo, a lista indica «sem zonas», «sem portas» ou «sem chaves».</p>
+
+  <h3>Criar ou editar um piso</h3>
+  <ol>
+    <li>Selecione <strong>Pisos</strong> no menu lateral.</li>
+    <li>Para criar um piso, clique em <strong>+</strong>. Para editar um piso existente, selecione a respetiva linha e clique em <strong>Editar</strong>.</li>
+    <li>Preencha o campo <strong>Nome</strong>, por exemplo, <span class="tag">Piso 0</span>.</li>
+    <li>Clique em <strong>Criar</strong> ou em <strong>Guardar</strong>, conforme a operação.</li>
+  </ol>
+  <p>Não é permitido criar dois pisos com o mesmo nome.</p>
+
+  <h3>Apagar um piso</h3>
+  <p>No painel de detalhes do piso, clique em <strong>Apagar</strong>. A aplicação informa que serão eliminados o piso, todas as portas associadas e as chaves dessas portas.</p>
+  <div class="note warn">
+    <p><strong>Tenha especial atenção antes de apagar um piso.</strong> Esta operação também elimina as portas e as chaves associadas. Se não pretende eliminar esses registos, clique em <strong>Cancelar</strong>.</p>
+  </div>
+</section>
+
+<section id="zonas">
+  <h2>8. Zonas</h2>
+  <p>Uma zona identifica uma área do edifício, como <span class="tag">Zona A</span>. Pode estar associada a um ou mais pisos.</p>
+
+  <h3>Consultar zonas</h3>
+  <p>A tabela apresenta as colunas <strong>Zona</strong>, <strong>Pisos</strong>, <strong>Portas</strong> e <strong>Chaves</strong>. A coluna <strong>Pisos</strong> indica a quantos pisos a zona está associada.</p>
+  <p>Ao selecionar uma zona, o painel lateral apresenta o total de pisos, portas e chaves, bem como as respetivas listas.</p>
+
+  <h3>Criar uma zona</h3>
+  <ol>
+    <li>Selecione <strong>Zonas</strong> no menu lateral.</li>
+    <li>Clique no botão <strong>+</strong>. Será apresentada a janela <strong>Criar Zona</strong>.</li>
+    <li>Introduza o <strong>Nome</strong> da zona, por exemplo, <span class="tag">Zona A</span>.</li>
+    <li>Selecione o <strong>Piso</strong> a que a zona ficará associada.</li>
+    <li>Clique em <strong>Criar</strong>.</li>
+  </ol>
+
+  <h3>Editar uma zona</h3>
+  <ol>
+    <li>Selecione a zona na tabela e clique em <strong>Editar</strong>.</li>
+    <li>Altere o <strong>Nome</strong>, se necessário.</li>
+    <li>No campo <strong>Piso</strong>, pode selecionar vários pisos. Confirme que todos os pisos que pretende manter associados à zona estão selecionados. Ao abrir a edição, a aplicação apresenta inicialmente apenas o primeiro piso selecionado.</li>
+    <li>Clique em <strong>Guardar</strong>.</li>
+  </ol>
+  <div class="note">
+    <p><strong>Não consegue guardar as alterações?</strong> Não é possível desassociar da zona um piso que ainda tenha portas associadas a essa zona. Altere primeiro a zona dessas portas e tente novamente.</p>
+  </div>
+
+  <h3>Apagar uma zona</h3>
+  <p>No painel de detalhes da zona, clique em <strong>Apagar</strong>. A aplicação informa que serão eliminadas todas as portas associadas à zona e as respetivas chaves.</p>
+  <p>Os pisos associados à zona não são apagados. Apenas deixam de estar associados à zona eliminada.</p>
+</section>
+
+<section id="armarios">
+  <h2>9. Armários</h2>
+  <p>Os armários, também designados por chaveiros, são os locais onde as chaves ficam guardadas.</p>
+
+  <h3>Consultar armários</h3>
+  <p>Ao contrário das restantes secções, os armários são apresentados em cartões, em vez de numa tabela. Cada cartão mostra o nome do armário, a descrição e o número de chaves associadas, por exemplo, <span class="tag">3 chaves</span>. Quando não existe descrição, aparece <span class="tag">Sem info.</span>.</p>
+  <p>Selecione um cartão para consultar a descrição, o total de chaves e a lista das chaves associadas. Cada chave é apresentada com um indicador da cor correspondente ao seu estado. A indicação «3 presentes», por exemplo, representa três chaves registadas nesse armário.</p>
+
+  <h3>Criar um armário</h3>
+  <ol>
+    <li>Selecione <strong>Armários</strong> no menu lateral.</li>
+    <li>Clique no botão <strong>+</strong>. Será apresentada a janela <strong>Criar Armário</strong>.</li>
+    <li>Introduza o <strong>Nome</strong> do armário, por exemplo, «Armário principal».</li>
+    <li>Se necessário, preencha a <strong>Descrição</strong>, por exemplo, «Localizado junto à receção».</li>
+    <li>Clique em <strong>Criar</strong>.</li>
+  </ol>
+
+  <h3>Editar ou apagar um armário</h3>
+  <p>Para editar um armário, selecione o respetivo cartão e clique em <strong>Editar</strong>. Pode alterar o nome e a descrição. No final, clique em <strong>Guardar</strong>.</p>
+  <p>Para apagar o armário, clique em <strong>Apagar</strong>. A aplicação informa que todas as chaves associadas a esse armário também serão eliminadas.</p>
+  <div class="note warn">
+    <p><strong>As chaves guardadas no armário também serão apagadas.</strong> Para as manter, edite cada registo de chave e associe-o a outro armário antes de apagar o armário atual.</p>
+  </div>
+</section>
+
+<section id="pesquisar">
+  <h2>10. Pesquisar informações</h2>
+  <p>Para encontrar um registo, escreva na caixa <strong>Pesquisar...</strong>, no topo da janela. A pesquisa abrange apenas a secção que está aberta.</p>
+  <p>À medida que escreve, a tabela ou os cartões são filtrados para apresentar apenas os registos correspondentes. O contador indica quantos resultados estão visíveis e quantos registos existem no total. Por exemplo, <span class="tag">2 de 10</span> significa que foram encontrados dois resultados, num total de dez registos.</p>
+  <table>
+    <tr><th>Secção</th><th>Informações pesquisadas</th></tr>
+    <tr><td>Chaves</td><td>Nome da chave, descrição da porta, armário, quantidade e estado, por exemplo, «Ausente».</td></tr>
+    <tr><td>Portas</td><td>Nome e descrição da porta, piso, zona e número de chaves.</td></tr>
+    <tr><td>Pisos</td><td>Nome do piso e números de zonas, portas e chaves.</td></tr>
+    <tr><td>Zonas</td><td>Nome da zona e números de pisos, portas e chaves.</td></tr>
+    <tr><td>Armários</td><td>Nome e descrição do armário.</td></tr>
+  </table>
+  <p>A pesquisa não distingue letras maiúsculas de minúsculas. Não precisa, por isso, de escrever os termos exatamente como aparecem no ecrã.</p>
+  <p>Se não existirem resultados correspondentes, aparece a mensagem <strong>Nenhum resultado encontrado</strong>. Para voltar a ver todos os registos, limpe o conteúdo da caixa de pesquisa. Quando muda de secção, a pesquisa é limpa automaticamente.</p>
+</section>
+
+<section id="apagar">
+  <h2>11. O que acontece quando apaga um registo</h2>
+  <p>As eliminações são permanentes e não podem ser anuladas. Antes de confirmar, verifique que registos serão afetados:</p>
+  <table>
+    <tr><th>Registo eliminado</th><th>O que também é eliminado</th></tr>
+    <tr><td>Uma chave</td><td>Apenas o registo dessa chave.</td></tr>
+    <tr><td>Uma porta</td><td>Todas as chaves associadas a essa porta.</td></tr>
+    <tr><td>Um piso</td><td>As portas associadas a esse piso e as chaves dessas portas.</td></tr>
+    <tr><td>Uma zona</td><td>As portas associadas a essa zona e as respetivas chaves. Os pisos não são eliminados.</td></tr>
+    <tr><td>Um armário</td><td>Todas as chaves associadas a esse armário.</td></tr>
+  </table>
+  <p>Antes de concluir a operação, a aplicação apresenta uma janela de confirmação com o nome do registo e a pergunta <strong>«Tem a certeza de que pretende continuar?»</strong>. Clique em <strong>Cancelar</strong> para manter os registos ou em <strong>Sim</strong> para confirmar a eliminação.</p>
+  <div class="note warn">
+    <p><strong>Em caso de dúvida, escolha Cancelar.</strong> Pode rever os registos e voltar a tentar mais tarde.</p>
+  </div>
+</section>
+
+<section id="erros">
+  <h2>12. Mensagens de erro</h2>
+  <p>Se ocorrer um problema, a aplicação apresenta uma mensagem de erro, normalmente a vermelho. A tabela seguinte explica o que fazer em cada situação.</p>
+  <table>
+    <tr><th>Mensagem apresentada</th><th>O que deve fazer</th></tr>
+    <tr><td>«O nome da chave/porta/piso/zona/armário é obrigatório.»</td><td>Preencha o campo <strong>Nome</strong>.</td></tr>
+    <tr><td>«Já existe uma ... com esse nome.»</td><td>Escolha outro nome. Não é permitido criar dois registos do mesmo tipo com o mesmo nome.</td></tr>
+    <tr><td>«Piso não encontrado.», «Zona não encontrada.», «Porta não encontrada.» ou «Armário não encontrado.»</td><td>Volte a selecionar o elemento na lista. O registo selecionado poderá já não existir.</td></tr>
+    <tr><td>«Selecione pelo menos um piso.»</td><td>Selecione pelo menos um piso no campo <strong>Piso</strong> antes de guardar a zona.</td></tr>
+    <tr><td>«Zona em uso.»</td><td>Não é possível desassociar um piso da zona enquanto existirem portas desse piso associadas à zona.</td></tr>
+    <tr><td>«Estado inválido.» ou «Estado não encontrado.»</td><td>Selecione um dos estados disponíveis: Disponível, Observação ou Ausente.</td></tr>
+    <tr><td>«A chave/o piso/a porta/a zona/o armário já não existe.»</td><td>Feche a janela e volte a abrir o registo ou a secção. O elemento poderá ter sido apagado entretanto.</td></tr>
+    <tr><td>«Não foi possível ... Tente novamente.»</td><td>Tente novamente. Se o problema persistir, feche e volte a abrir a aplicação.</td></tr>
+    <tr><td>«Ocorreu um erro inesperado. Tente novamente.»</td><td>Tente novamente. Se o erro continuar a aparecer, reinicie a aplicação.</td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>13. Perguntas frequentes</h2>
+
+  <h3>As minhas alterações ficam guardadas?</h3>
+  <p>Sim. As alterações ficam guardadas no computador e continuam disponíveis quando voltar a abrir a aplicação.</p>
+
+  <h3>Posso alterar o nome ou a quantidade de uma chave?</h3>
+  <p>Não. Na edição de uma chave, só pode alterar o estado, a nota, o armário e a porta associada. Para utilizar outro nome ou uma quantidade diferente, apague o registo atual e crie um novo.</p>
+
+  <h3>Posso alterar o nome de uma porta?</h3>
+  <p>Não. Pode alterar a descrição, o piso e a zona, mas não o nome. Para utilizar outro nome, tem de apagar a porta e criar outra. Tenha em conta que, ao apagar a porta, também elimina as chaves associadas.</p>
+
+  <h3>Porque não consigo selecionar uma zona?</h3>
+  <p>Tem de selecionar primeiro o <strong>Piso</strong>. A lista de zonas disponíveis depende do piso selecionado.</p>
+
+  <h3>O que significa «presentes»?</h3>
+  <p>Indica o número de chaves registadas nesse armário.</p>
+
+  <h3>O que significa «Sem info.»?</h3>
+  <p>Significa que não foi introduzida uma descrição para esse registo.</p>
+
+  <h3>Como fecho uma janela?</h3>
+  <p>Clique no <strong>X</strong>, no canto superior direito, ou no botão <strong>Cancelar</strong>, quando estiver disponível.</p>
+
+  <h3>Como fecho o painel de detalhes?</h3>
+  <p>Clique no <strong>X</strong>, no canto superior direito do painel.</p>
+
+  <div class="note">
+    <p><strong>Em resumo:</strong> selecione uma secção no menu lateral. Utilize o botão <strong>+</strong> para criar um registo ou selecione uma linha ou um cartão para consultar os detalhes. A partir daí, pode escolher <strong>Editar</strong> ou <strong>Apagar</strong>. Lembre-se de clicar em <strong>Guardar</strong> para aplicar alterações e de confirmar a eliminação apenas depois de verificar os registos afetados.</p>
+  </div>
+</section>
+
+<footer>portaChaves | Manual do Utilizador</footer>
+
+</body>
+</html>
