@@ -202,7 +202,7 @@ func (d *Database) migrate() error {
 		name TEXT NOT NULL UNIQUE
 	);
 
-	INSERT INTO status (name) VALUES ("success"), ("warning"), ("error");
+	INSERT OR IGNORE INTO status (name) VALUES ("success"), ("warning"), ("error");
 	`
 	_, err := d.DB.Exec(schema)
 	return err
