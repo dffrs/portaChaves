@@ -19,7 +19,7 @@ func (d *Database) GetDoors() ([]ResultForDoorsPage, error) {
   ORDER BY d.name;
 	`
 
-	var results []ResultForDoorsPage
+	results := make([]ResultForDoorsPage, 0)
 	rows, err := d.DB.Query(query)
 	if err != nil {
 		return nil, err
