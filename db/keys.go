@@ -17,7 +17,7 @@ func (d *Database) GetKeys() ([]ResultForKeysPage, error) {
 		k.name;
 	`
 
-	var results []ResultForKeysPage
+	results := make([]ResultForKeysPage, 0)
 
 	rows, err := d.DB.Query(query)
 	if err != nil {
