@@ -50,8 +50,8 @@ export const Delete: FunctionComponent<Props> = ({
       onSubmit={onSubmit}
       className="d-flex flex-column y-start g-md p-sm ink-muted w-full overflow-hidden"
     >
-      <div className="d-flex flex-column g-sm y-start p-sm w-full">
-        <p>
+      <div className="d-flex flex-column g-sm y-start p-sm w-full text-start">
+        <p className="text-left">
           Remover <span className="weight-md">{floorToDelete.floorName}</span>{" "}
           irá <span className="weight-md">apagar todas as chaves e portas</span>{" "}
           pertencentes a este piso.
