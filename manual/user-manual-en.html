@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Manual | portaChaves</title>
+<style>
+  :root {
+    --ink: #1f2d38;
+    --muted: #5c6f7b;
+    --accent: #2b7a78;
+    --line: #d8e2e6;
+    --soft: #f4f8f9;
+    --warn: #9d3b26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 26px 70px;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 22px; margin-bottom: 34px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+  .intro { color: var(--muted); margin: 14px 0 0; }
+  h2 { font-size: 1.32rem; margin: 44px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; color: #285a67; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  strong { color: #153c4d; }
+  .tag {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+  nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px; }
+  nav h2 { margin: 0 0 10px; border: 0; padding: 0; font-size: 1.1rem; }
+  nav ol { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  .note { border-left: 3px solid var(--accent); background: var(--soft); padding: 12px 16px; margin: 16px 0; }
+  .note.warn { border-left-color: var(--warn); background: #fdf5f2; }
+  .note p:last-child { margin-bottom: 0; }
+  .green { color: #2f7043; font-weight: 600; }
+  .yellow { color: #946400; font-weight: 600; }
+  .red { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 11pt; }
+    h2, h3, table, .note, li { break-inside: avoid; }
+    nav { break-after: page; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>User Manual</h1>
+  <div class="subtitle">portaChaves</div>
+  <p class="intro">This manual explains how to view and manage keys, doors, floors, zones and key cabinets.</p>
+</header>
+
+<div class="note">
+  <p><strong>About the interface:</strong> The application interface is currently in Portuguese. This guide uses English descriptions and includes the Portuguese labels shown in the application, followed by their English meanings where useful.</p>
+</div>
+
+<nav aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#o-que-e">What is portaChaves?</a></li>
+    <li><a href="#ecra">Getting to know the interface</a></li>
+    <li><a href="#ligacoes">How the information is related</a></li>
+    <li><a href="#estados">Key statuses</a></li>
+    <li><a href="#chaves">Keys: view, create, edit and delete</a></li>
+    <li><a href="#portas">Doors</a></li>
+    <li><a href="#pisos">Floors</a></li>
+    <li><a href="#zonas">Zones</a></li>
+    <li><a href="#armarios">Key cabinets</a></li>
+    <li><a href="#pesquisar">Searching for information</a></li>
+    <li><a href="#apagar">What happens when you delete a record</a></li>
+    <li><a href="#erros">Error messages</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
+<section id="o-que-e">
+  <h2>1. What is portaChaves?</h2>
+  <p>portaChaves is an application for managing key records and keeping track of where keys are stored.</p>
+  <p>With the application, you can find out:</p>
+  <ul>
+    <li>which keys are registered and how many copies exist of each one;</li>
+    <li>which doors each key opens;</li>
+    <li>the floor and zone where each door is located;</li>
+    <li>the cabinet where each key is stored;</li>
+    <li>the status of each key, so you can see whether it is available, needs attention or is missing.</li>
+  </ul>
+  <p>In each section, you can view, create, edit and delete records. You can also search for information to find what you need quickly.</p>
+  <div class="note">
+    <p><strong>The application is straightforward to use.</strong> Select options with your mouse and fill in the fields displayed on screen.</p>
+  </div>
+</section>
+
+<section id="ecra">
+  <h2>2. Getting to know the interface</h2>
+
+  <h3>Side menu</h3>
+  <p>The left-hand side of the window displays the application name and the main menu, which contains five sections:</p>
+  <ul>
+    <li><strong>Chaves</strong> (Keys)</li>
+    <li><strong>Portas</strong> (Doors)</li>
+    <li><strong>Pisos</strong> (Floors)</li>
+    <li><strong>Zonas</strong> (Zones)</li>
+    <li><strong>Armários</strong> (Key cabinets)</li>
+  </ul>
+  <p>A number appears next to each section. It indicates how many records that section contains. For example, if <strong>Portas</strong> (Doors) shows <span class="tag">8</span>, there are eight doors registered.</p>
+  <p>Further down, the <strong>RESUMO</strong> (Summary) area shows the number of keys in each of the following statuses:</p>
+  <table>
+    <tr><th>Status shown in the app</th><th>Colour</th><th>Meaning</th></tr>
+    <tr><td>Ausentes (Missing)</td><td class="red">Red</td><td>Keys that are not where they are expected to be.</td></tr>
+    <tr><td>Com obs. (Needs attention)</td><td class="yellow">Yellow</td><td>Keys whose status requires attention or checking.</td></tr>
+    <tr><td>Disponíveis (Available)</td><td class="green">Green</td><td>Keys that are available for use.</td></tr>
+  </table>
+
+  <h3>Main area</h3>
+  <p>The top of the main area displays the name of the section you are viewing, for example, <strong>Chaves</strong> (Keys). Next to it, a counter appears, such as <span class="tag">3 de 10</span> (3 of 10). In this example, three records are visible out of a total of ten.</p>
+  <p>On the right-hand side, you will find:</p>
+  <ul>
+    <li>the <strong>+</strong> button, which creates a new record;</li>
+    <li>the <strong>Pesquisar...</strong> (Search...) box, which filters the records shown.</li>
+  </ul>
+  <p>The rest of the area displays records in a table. In the <strong>Armários</strong> (Key cabinets) section, records are displayed as cards.</p>
+  <div class="note">
+    <p>If three dots (<span class="tag">...</span>) appear while the application is opening, wait a moment. The application is loading the data.</p>
+  </div>
+</section>
+
+<section id="ligacoes">
+  <h2>3. How the information is related</h2>
+  <p>Records are connected to one another as follows:</p>
+  <div class="note">
+    <ul>
+      <li>A <strong>floor</strong> can contain several <strong>zones</strong>.</li>
+      <li>A <strong>zone</strong> can contain several <strong>doors</strong>.</li>
+      <li>A <strong>door</strong> can be associated with several <strong>key records</strong>.</li>
+      <li>Each <strong>key record</strong> identifies the cabinet where the key is stored and its current status.</li>
+    </ul>
+  </div>
+  <p>For example, the door to a meeting room may be assigned to <strong>Piso 1</strong> (Floor 1) and <strong>Zona C</strong> (Zone C). A key for that door may be stored in the <strong>Armário principal</strong> (Main cabinet) and have the status <span class="green">Disponível</span> (Available).</p>
+  <p>A door can have several key records. This makes it possible to register copies stored in different cabinets. The <strong>Quantidade</strong> (Quantity) field indicates how many copies are covered by each record.</p>
+  <p>Selecting a row in a table opens a side panel with the record details. From this panel, you can choose <strong>Editar</strong> (Edit) or <strong>Apagar</strong> (Delete). To close the panel, click the <strong>X</strong> in the top-right corner.</p>
+</section>
+
+<section id="estados">
+  <h2>4. Key statuses</h2>
+  <p>Each key record has a status that indicates the current situation of the key.</p>
+  <table>
+    <tr><th>Status shown in the app</th><th>Colour</th><th>Meaning</th></tr>
+    <tr><td>Disponível (Available)</td><td class="green">Green</td><td>The key is stored in the stated location and is ready to use.</td></tr>
+    <tr><td>Observação (Needs attention)</td><td class="yellow">Yellow</td><td>The key requires attention. You can add the reason in the <strong>Mais info.</strong> (Additional info) field.</td></tr>
+    <tr><td>Ausente (Missing)</td><td class="red">Red</td><td>The key is not where it is expected to be.</td></tr>
+  </table>
+  <p>These statuses are also displayed in the <strong>RESUMO</strong> (Summary) area and can be used in searches. For example, entering <span class="tag">Ausente</span> (Missing) in the search box in the <strong>Chaves</strong> (Keys) section displays records with that status.</p>
+</section>
+
+<section id="chaves">
+  <h2>5. Keys: view, create, edit and delete</h2>
+
+  <h3>Viewing keys</h3>
+  <p>In the <strong>Chaves</strong> (Keys) section, the table contains the columns <strong>Chave Nº</strong> (Key No.), <strong>Porta</strong> (Door), <strong>Armário</strong> (Cabinet), <strong>Qtd.</strong> (Qty.) and <strong>Estado</strong> (Status). Each key identifier is preceded by the <span class="tag">#</span> symbol.</p>
+  <p>Select a row to open the details panel. It contains the following information:</p>
+  <ul>
+    <li><strong>Estado</strong> (Status): the name and colour of the current status;</li>
+    <li><strong>Porta que Abre</strong> (Door it opens): the door name and description, together with its floor and zone;</li>
+    <li><strong>Localização</strong> (Location): the cabinet where the key is stored;</li>
+    <li><strong>Quantidade</strong> (Quantity): the number of copies registered.</li>
+  </ul>
+
+  <h3>Creating a key record</h3>
+  <ol>
+    <li>Select <strong>Chaves</strong> (Keys) from the side menu.</li>
+    <li>Click the <strong>+</strong> button at the top of the window. The <strong>Criar Chave</strong> (Create Key) window will open.</li>
+    <li>Enter the key name in the <strong>Nome</strong> (Name) field.</li>
+    <li>Under <strong>Estado</strong> (Status), select <span class="green">Disponível</span> (Available), <span class="yellow">Observação</span> (Needs attention) or <span class="red">Ausente</span> (Missing). <strong>Disponível</strong> (Available) is selected by default.</li>
+    <li>If needed, add a note in the <strong>Mais info.</strong> (Additional info) field, for example, "Key being repaired".</li>
+    <li>Under <strong>Quantidade</strong> (Quantity), use the <strong>-</strong> and <strong>+</strong> buttons to set the number of copies. The minimum value is one.</li>
+    <li>Under <strong>Armário</strong> (Cabinet), select where the key will be stored.</li>
+    <li>Under <strong>Porta que Abre</strong> (Door it opens), select the door associated with the key.</li>
+    <li>Click <strong>Criar</strong> (Create) to save the record.</li>
+  </ol>
+  <p>The <strong>Criar</strong> (Create) button remains disabled while any required fields are empty. To close the window without creating a record, click <strong>Cancelar</strong> (Cancel) or the <strong>X</strong>.</p>
+
+  <h3>Editing a key record</h3>
+  <ol>
+    <li>Select the row for the key you want to change.</li>
+    <li>In the details panel, click <strong>Editar</strong> (Edit).</li>
+    <li>Change the fields you need: <strong>Estado</strong> (Status), <strong>Mais info.</strong> (Additional info), <strong>Armário</strong> (Cabinet) or <strong>Porta que Abre</strong> (Door it opens).</li>
+    <li>Click <strong>Guardar</strong> (Save) to apply the changes.</li>
+  </ol>
+  <p>The <strong>Guardar</strong> (Save) button is only enabled after at least one field has been changed.</p>
+  <div class="note warn">
+    <p><strong>You cannot change a key record's name or quantity.</strong> To use a different name or register a different quantity, delete the existing record and create a new one with the correct details.</p>
+  </div>
+
+  <h3>Deleting a key record</h3>
+  <p>In the key details panel, click <strong>Apagar</strong> (Delete). The application asks you to confirm the action and states that the record will be permanently deleted.</p>
+  <p>Click <strong>Sim</strong> (Yes) to confirm or <strong>Cancelar</strong> (Cancel) to keep the record. Only the selected key record is deleted.</p>
+</section>
+
+<section id="portas">
+  <h2>6. Doors</h2>
+  <p>Each door is assigned to a floor and a zone. The keys associated with it can be used to open that door.</p>
+
+  <h3>Viewing doors</h3>
+  <p>The table contains the columns <strong>Porta</strong> (Door), <strong>Descrição</strong> (Description), <strong>Piso</strong> (Floor), <strong>Zona</strong> (Zone) and <strong>Chaves</strong> (Keys). The last column shows the total number of key copies associated with the door.</p>
+  <p>Selecting a row opens a side panel with the description, floor, zone, total number of keys and list of associated keys, including the cabinet where each key is stored. If a door has no description, <span class="tag">Sem info.</span> (No info) is displayed. If it has no associated keys, the panel displays <span class="tag">sem chaves</span> (no keys).</p>
+
+  <h3>Creating a door</h3>
+  <ol>
+    <li>Select <strong>Portas</strong> (Doors) from the side menu.</li>
+    <li>Click the <strong>+</strong> button. The <strong>Criar Porta</strong> (Create Door) window will open.</li>
+    <li>Enter the door's <strong>Nome</strong> (Name).</li>
+    <li>If needed, fill in the <strong>Descrição</strong> (Description) field, for example, "Main entrance".</li>
+    <li>Select the <strong>Piso</strong> (Floor) to which the door belongs.</li>
+    <li>After selecting the floor, choose the <strong>Zona</strong> (Zone). The available zones depend on the selected floor.</li>
+    <li>Click <strong>Criar</strong> (Create).</li>
+  </ol>
+
+  <h3>Editing a door</h3>
+  <p>Select the door in the table and click <strong>Editar</strong> (Edit) in the details panel. You can change the <strong>Descrição</strong> (Description), <strong>Piso</strong> (Floor) and <strong>Zona</strong> (Zone). Click <strong>Guardar</strong> (Save) to apply the changes. The door name cannot be changed.</p>
+
+  <h3>Deleting a door</h3>
+  <p>In the door details panel, click <strong>Apagar</strong> (Delete). Before proceeding, the application informs you that all keys associated with that door will also be deleted.</p>
+  <div class="note warn">
+    <p><strong>This action also deletes the keys associated with the door.</strong> Confirm only if you intend to delete those records. Otherwise, click <strong>Cancelar</strong> (Cancel).</p>
+  </div>
+</section>
+
+<section id="pisos">
+  <h2>7. Floors</h2>
+  <p>A floor represents a level of the building, such as <span class="tag">Piso 0</span> (Floor 0) or <span class="tag">Piso -1</span> (Floor -1).</p>
+
+  <h3>Viewing floors</h3>
+  <p>The table contains the columns <strong>Piso</strong> (Floor), <strong>Zonas</strong> (Zones), <strong>Portas</strong> (Doors) and <strong>Chaves</strong> (Keys). The last three columns show how many records of each type are associated with the floor.</p>
+  <p>Selecting a floor opens a side panel showing the total number of zones, doors and keys, along with their respective lists. If there are no records of a particular type, the list displays "sem zonas" (no zones), "sem portas" (no doors) or "sem chaves" (no keys).</p>
+
+  <h3>Creating or editing a floor</h3>
+  <ol>
+    <li>Select <strong>Pisos</strong> (Floors) from the side menu.</li>
+    <li>To create a floor, click <strong>+</strong>. To edit an existing floor, select its row and click <strong>Editar</strong> (Edit).</li>
+    <li>Fill in the <strong>Nome</strong> (Name) field, for example, <span class="tag">Piso 0</span>.</li>
+    <li>Click <strong>Criar</strong> (Create) or <strong>Guardar</strong> (Save), depending on the operation.</li>
+  </ol>
+  <p>Two floors cannot have the same name.</p>
+
+  <h3>Deleting a floor</h3>
+  <p>In the floor details panel, click <strong>Apagar</strong> (Delete). The application informs you that the floor, all doors associated with it and the keys associated with those doors will be deleted.</p>
+  <div class="note warn">
+    <p><strong>Take particular care before deleting a floor.</strong> This action also deletes its associated doors and keys. If you do not want to delete those records, click <strong>Cancelar</strong> (Cancel).</p>
+  </div>
+</section>
+
+<section id="zonas">
+  <h2>8. Zones</h2>
+  <p>A zone identifies an area of the building, such as <span class="tag">Zona A</span> (Zone A). A zone can be associated with one or more floors.</p>
+
+  <h3>Viewing zones</h3>
+  <p>The table contains the columns <strong>Zona</strong> (Zone), <strong>Pisos</strong> (Floors), <strong>Portas</strong> (Doors) and <strong>Chaves</strong> (Keys). The <strong>Pisos</strong> (Floors) column indicates how many floors the zone is associated with.</p>
+  <p>Selecting a zone opens a side panel showing the total number of floors, doors and keys, along with their respective lists.</p>
+
+  <h3>Creating a zone</h3>
+  <ol>
+    <li>Select <strong>Zonas</strong> (Zones) from the side menu.</li>
+    <li>Click the <strong>+</strong> button. The <strong>Criar Zona</strong> (Create Zone) window will open.</li>
+    <li>Enter the zone <strong>Nome</strong> (Name), for example, <span class="tag">Zona A</span>.</li>
+    <li>Select the <strong>Piso</strong> (Floor) to associate with the zone.</li>
+    <li>Click <strong>Criar</strong> (Create).</li>
+  </ol>
+
+  <h3>Editing a zone</h3>
+  <ol>
+    <li>Select the zone in the table and click <strong>Editar</strong> (Edit).</li>
+    <li>Change the <strong>Nome</strong> (Name), if needed.</li>
+    <li>In the <strong>Piso</strong> (Floor) field, you can select multiple floors. Make sure that every floor you want to keep associated with the zone is selected. When the edit form opens, only the first selected floor is initially shown as selected.</li>
+    <li>Click <strong>Guardar</strong> (Save).</li>
+  </ol>
+  <div class="note">
+    <p><strong>Unable to save your changes?</strong> You cannot remove a floor from a zone while doors on that floor are still associated with that zone. First change the zone assigned to those doors, then try again.</p>
+  </div>
+
+  <h3>Deleting a zone</h3>
+  <p>In the zone details panel, click <strong>Apagar</strong> (Delete). The application informs you that all doors associated with the zone and their respective keys will also be deleted.</p>
+  <p>The floors associated with the zone are not deleted. They are simply no longer associated with the deleted zone.</p>
+</section>
+
+<section id="armarios">
+  <h2>9. Key cabinets</h2>
+  <p>Key cabinets, also referred to as key boxes, are the locations where keys are stored.</p>
+
+  <h3>Viewing key cabinets</h3>
+  <p>Unlike the other sections, key cabinets are displayed as cards rather than in a table. Each card shows the cabinet name, its description and the number of associated keys, for example, <span class="tag">3 chaves</span> (3 keys). If no description has been added, <span class="tag">Sem info.</span> (No info) is displayed.</p>
+  <p>Select a card to view the description, total number of keys and list of associated keys. Each key has a status indicator shown in the corresponding colour. For example, "3 presentes" (3 present) means that three keys are registered in that cabinet.</p>
+
+  <h3>Creating a key cabinet</h3>
+  <ol>
+    <li>Select <strong>Armários</strong> (Key cabinets) from the side menu.</li>
+    <li>Click the <strong>+</strong> button. The <strong>Criar Armário</strong> (Create Cabinet) window will open.</li>
+    <li>Enter the cabinet <strong>Nome</strong> (Name), for example, "Armário principal" (Main cabinet).</li>
+    <li>If needed, fill in the <strong>Descrição</strong> (Description), for example, "Located next to reception".</li>
+    <li>Click <strong>Criar</strong> (Create).</li>
+  </ol>
+
+  <h3>Editing or deleting a key cabinet</h3>
+  <p>To edit a cabinet, select its card and click <strong>Editar</strong> (Edit). You can change its name and description. When you are finished, click <strong>Guardar</strong> (Save).</p>
+  <p>To delete a cabinet, click <strong>Apagar</strong> (Delete). The application informs you that all keys associated with that cabinet will also be deleted.</p>
+  <div class="note warn">
+    <p><strong>Keys stored in the cabinet will also be deleted.</strong> To keep them, edit each key record and assign it to another cabinet before deleting the current one.</p>
+  </div>
+</section>
+
+<section id="pesquisar">
+  <h2>10. Searching for information</h2>
+  <p>To find a record, type in the <strong>Pesquisar...</strong> (Search...) box at the top of the window. The search only applies to the section currently open.</p>
+  <p>As you type, the table or cards are filtered to show only matching records. The counter indicates how many results are visible and how many records exist in total. For example, <span class="tag">2 de 10</span> (2 of 10) means that two results were found out of ten records.</p>
+  <table>
+    <tr><th>Section</th><th>Information included in the search</th></tr>
+    <tr><td>Keys</td><td>Key name, door description, cabinet, quantity and status, for example, "Ausente" (Missing).</td></tr>
+    <tr><td>Doors</td><td>Door name and description, floor, zone and number of keys.</td></tr>
+    <tr><td>Floors</td><td>Floor name and the numbers of associated zones, doors and keys.</td></tr>
+    <tr><td>Zones</td><td>Zone name and the numbers of associated floors, doors and keys.</td></tr>
+    <tr><td>Key cabinets</td><td>Cabinet name and description.</td></tr>
+  </table>
+  <p>The search is not case-sensitive, so you do not need to match uppercase and lowercase letters exactly.</p>
+  <p>If there are no matching records, the message <strong>Nenhum resultado encontrado</strong> (No results found) is displayed. To show all records again, clear the search box. The search is also cleared automatically when you switch sections.</p>
+</section>
+
+<section id="apagar">
+  <h2>11. What happens when you delete a record</h2>
+  <p>Deletions are permanent and cannot be undone. Before confirming, check which records will be affected:</p>
+  <table>
+    <tr><th>Record deleted</th><th>What is also deleted</th></tr>
+    <tr><td>A key record</td><td>Only the selected key record.</td></tr>
+    <tr><td>A door</td><td>All key records associated with that door.</td></tr>
+    <tr><td>A floor</td><td>The doors associated with that floor and the keys associated with those doors.</td></tr>
+    <tr><td>A zone</td><td>The doors associated with that zone and their respective keys. The floors are not deleted.</td></tr>
+    <tr><td>A key cabinet</td><td>All key records associated with that cabinet.</td></tr>
+  </table>
+  <p>Before completing the operation, the application displays a confirmation window with the record name and asks <strong>"Tem a certeza de que pretende continuar?"</strong> (Are you sure you want to continue?). Click <strong>Cancelar</strong> (Cancel) to keep the records or <strong>Sim</strong> (Yes) to confirm the deletion.</p>
+  <div class="note warn">
+    <p><strong>If you are unsure, choose Cancel.</strong> You can review the records and try again later.</p>
+  </div>
+</section>
+
+<section id="erros">
+  <h2>12. Error messages</h2>
+  <p>If a problem occurs, the application displays an error message, usually in red. The table below explains what each message means and what you should do.</p>
+  <table>
+    <tr><th>Message shown in the app</th><th>What you should do</th></tr>
+    <tr><td>"O nome da chave/porta/piso/zona/armário é obrigatório." (The key/door/floor/zone/cabinet name is required.)</td><td>Fill in the <strong>Nome</strong> (Name) field.</td></tr>
+    <tr><td>"Já existe uma ... com esse nome." (An item with that name already exists.)</td><td>Choose a different name. Two records of the same type cannot have the same name.</td></tr>
+    <tr><td>"Piso não encontrado." (Floor not found), "Zona não encontrada." (Zone not found), "Porta não encontrada." (Door not found) or "Armário não encontrado." (Cabinet not found)</td><td>Select the item from the list again. The selected record may no longer exist.</td></tr>
+    <tr><td>"Selecione pelo menos um piso." (Select at least one floor.)</td><td>Select at least one floor in the <strong>Piso</strong> (Floor) field before saving the zone.</td></tr>
+    <tr><td>"Zona em uso." (Zone in use.)</td><td>You cannot remove a floor from a zone while doors on that floor are still associated with the zone.</td></tr>
+    <tr><td>"Estado inválido." (Invalid status) or "Estado não encontrado." (Status not found)</td><td>Select one of the available statuses: Disponível (Available), Observação (Needs attention) or Ausente (Missing).</td></tr>
+    <tr><td>"A chave/o piso/a porta/a zona/o armário já não existe." (The key/floor/door/zone/cabinet no longer exists.)</td><td>Close the window and reopen the record or section. The item may have been deleted in the meantime.</td></tr>
+    <tr><td>"Não foi possível ... Tente novamente." (Could not ... Try again.)</td><td>Try again. If the problem persists, close and reopen the application.</td></tr>
+    <tr><td>"Ocorreu um erro inesperado. Tente novamente." (An unexpected error occurred. Try again.)</td><td>Try again. If the error continues, restart the application.</td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>13. Frequently asked questions</h2>
+
+  <h3>Are my changes saved?</h3>
+  <p>Yes. Changes are saved on your computer and will still be available the next time you open the application.</p>
+
+  <h3>Can I change a key's name or quantity?</h3>
+  <p>No. When editing a key record, you can only change its status, note, cabinet and associated door. To use a different name or quantity, delete the current record and create a new one.</p>
+
+  <h3>Can I change a door's name?</h3>
+  <p>No. You can change its description, floor and zone, but not its name. To use a different name, you must delete the door and create a new one. Keep in mind that deleting the door also deletes its associated keys.</p>
+
+  <h3>Why can't I select a zone?</h3>
+  <p>You must select the <strong>Piso</strong> (Floor) first. The list of available zones depends on the selected floor.</p>
+
+  <h3>What does "presentes" mean?</h3>
+  <p>It indicates the number of keys registered in that cabinet.</p>
+
+  <h3>What does "Sem info." mean?</h3>
+  <p>It means that no description has been entered for that record.</p>
+
+  <h3>How do I close a window?</h3>
+  <p>Click the <strong>X</strong> in the top-right corner or click <strong>Cancelar</strong> (Cancel), when available.</p>
+
+  <h3>How do I close the details panel?</h3>
+  <p>Click the <strong>X</strong> in the top-right corner of the panel.</p>
+
+  <div class="note">
+    <p><strong>In summary:</strong> Select a section from the side menu. Use the <strong>+</strong> button to create a record, or select a row or card to view its details. From there, choose <strong>Editar</strong> (Edit) or <strong>Apagar</strong> (Delete). Remember to click <strong>Guardar</strong> (Save) to apply changes, and only confirm a deletion after checking which records will be affected.</p>
+  </div>
+</section>
+
+<footer>portaChaves | User Manual</footer>
+
+</body>
+</html>
