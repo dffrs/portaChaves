@@ -64,7 +64,7 @@ func (d *Database) getDoorsForFloor(ctx context.Context, tx *sql.Tx, floorID int
 	}
 	defer rows.Close()
 
-	doors = []DoorsByFloor{}
+	doors = make([]DoorsByFloor, 0)
 
 	for rows.Next() {
 		var doorID, zoneID sql.NullInt64
@@ -113,7 +113,7 @@ func (d *Database) getZonesForFloor(ctx context.Context, tx *sql.Tx, floorID int
 	}
 	defer rows.Close()
 
-	zones = []Zone{}
+	zones = make([]Zone, 0)
 
 	for rows.Next() {
 		var zoneID sql.NullInt64
@@ -162,7 +162,7 @@ func (d *Database) getKeysForFloor(ctx context.Context, tx *sql.Tx, floorID int)
 	}
 	defer rows.Close()
 
-	keys = []Keys{}
+	keys = make([]Keys, 0)
 
 	for rows.Next() {
 		var keyID, qty sql.NullInt64
@@ -221,8 +221,7 @@ func (d *Database) GetFloorsMetadata() ([]FloorMetadata, error) {
 	}
 	defer rows.Close()
 
-	metadata := []FloorMetadata{}
-
+	metadata := make([]FloorMetadata, 0)
 	for rows.Next() {
 		var floorID int
 		var floorName string
