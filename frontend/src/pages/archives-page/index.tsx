@@ -84,7 +84,7 @@ export const ArchivesPage: FunctionComponent<{
                 </p>
               </Badge>
             </div>
-            <div className="w-full d-flex x-start slideIn">
+            <div className="w-full d-flex x-start slideIn text-start">
               <span className="d-flex x-start y-start flex-column g-sm">
                 <p className="ink weight-lg font-md">{name}</p>
                 <p className="ink-dim type-sm weight-sm">
