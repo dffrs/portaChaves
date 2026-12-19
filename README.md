@@ -185,6 +185,7 @@ portaChaves/
 │   ├── floors.go           # Floor queries and summaries
 │   ├── keys.go             # Key queries
 │   ├── lockers.go          # Cabinet queries
+│   ├── seed.go            # Development database seed data
 │   ├── stats.go            # Record counts and key status summary
 │   ├── status.go           # Key status definitions
 │   ├── validation.go       # Input and relationship validation
@@ -201,8 +202,10 @@ portaChaves/
 │   └── vite.config.ts      # Vite configuration
 ├── build/                  # Platform-specific application and installer assets
 ├── manual/
-│   ├── user-manual.html    # User manual in HTML format
-│   └── user-manual.pdf     # User manual in PDF format
+│   ├── user-manual-en.html # English user manual in HTML format
+│   ├── user-manual-en.pdf  # English user manual in PDF format
+│   ├── user-manual-pt.html # Portuguese user manual in HTML format
+│   └── user-manual-pt.pdf  # Portuguese user manual in PDF format
 ├── DATABASE.md             # Database schema and relationship documentation
 ├── go.mod                  # Go module and dependencies
 ├── go.sum                  # Go dependency checksums
