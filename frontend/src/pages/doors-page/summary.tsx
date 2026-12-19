@@ -1,8 +1,9 @@
 import { FunctionComponent } from "react";
 import { db } from "../../../wailsjs/go/models.ts";
-import { Archive, Building2, Key, MapPin, Pencil } from "lucide-react";
+import { Archive, Building2, Key, MapPin, Pencil, Trash } from "lucide-react";
 import { Badge, Button, Card, useDialog } from "../../components";
 import { Edit } from "./edit.tsx";
+import { Delete } from "./delete.tsx";
 
 export const Summary: FunctionComponent<{
   row: db.ResultForDoorsPage;
@@ -89,7 +90,7 @@ export const Summary: FunctionComponent<{
         </span>
       </div>
       <div
-        className="d-flex y-center x-center g-md p-sm w-full"
+        className="d-flex y-center x-space-between g-md p-sm w-full"
         style={{
           borderTop: "var(--color-base-dim) 1px solid",
           margin: "0",
@@ -107,7 +108,21 @@ export const Summary: FunctionComponent<{
           }
         >
           <Pencil />
-          <p>Editar esta porta</p>
+          <p>Editar</p>
+        </Button>
+        <Button
+          variant="secondary"
+          className="font-sm ink-error base-error"
+          onClick={() =>
+            open({
+              title: "Apagar " + row.doorName,
+              content: <Delete doorToDelete={row} onClose={onClose} />,
+              icon: <Trash />,
+            })
+          }
+        >
+          <Trash />
+          <p>Apagar</p>
         </Button>
       </div>
     </div>

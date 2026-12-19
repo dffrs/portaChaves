@@ -148,7 +148,7 @@ export const Summary: FunctionComponent<{
       >
         <Button
           variant="secondary"
-          className="ink-muted base-dim"
+          className="ink-muted"
           onClick={() =>
             open({
               title: "A Editar " + row.floorName,
@@ -158,6 +158,7 @@ export const Summary: FunctionComponent<{
           }
         >
           <Pencil />
+          <p>Editar</p>
         </Button>
         <Button
           variant="secondary"
@@ -171,6 +172,7 @@ export const Summary: FunctionComponent<{
           }
         >
           <Trash />
+          <p>Apagar</p>
         </Button>
       </div>
     </div>

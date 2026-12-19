@@ -22,6 +22,10 @@ export function CreateZone(arg1, arg2) {
   return window['go']['main']['App']['CreateZone'](arg1, arg2);
 }
 
+export function DeleteDoor(arg1) {
+  return window['go']['main']['App']['DeleteDoor'](arg1);
+}
+
 export function DeleteFloor(arg1) {
   return window['go']['main']['App']['DeleteFloor'](arg1);
 }

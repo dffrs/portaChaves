@@ -70,6 +70,11 @@ const ERROR_TRANS: Record<number, string> = {
   1101: "Piso não encontrado.",
   1102: "O piso já não existe.",
   1199: "Não foi possível eliminar o piso. Tente novamente.",
+
+  // DeleteDoor
+  1201: "Porta não encontrada.",
+  1202: "A porta já não existe.",
+  1299: "Não foi possível eliminar a porta. Tente novamente.",
 };
 
 const UNKNOWN_ERROR = "Ocorreu um erro inesperado. Tente novamente.";
