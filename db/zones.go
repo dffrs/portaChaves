@@ -61,7 +61,7 @@ func (d *Database) GetZones() ([]Zone, error) {
 		zone as z;
 	`
 
-	var result []Zone
+	result := make([]Zone, 0)
 	rows, err := d.DB.Query(query)
 	if err != nil {
 		return nil, err
