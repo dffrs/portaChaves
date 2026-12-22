@@ -1,8 +1,8 @@
-# portaChaves
+# keychain
 
 A desktop application for managing keys and their locations within a building.
 
-portaChaves keeps information about keys, doors, floors, zones and key cabinets in one place. It helps users identify which keys open each door, how many copies exist, where those copies are stored and whether a key is available or needs attention.
+keychain keeps information about keys, doors, floors, zones and key cabinets in one place. It helps users identify which keys open each door, how many copies exist, where those copies are stored and whether a key is available or needs attention.
 
 ## Features
 
@@ -105,8 +105,8 @@ Make sure the Go `bin` directory is available in your `PATH` so that the `wails`
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/dffrs/portaChaves.git
-cd portaChaves
+git clone https://github.com/dffrs/keychain.git
+cd keychain
 ```
 
 ### 2. Download Go dependencies
@@ -159,12 +159,12 @@ The frontend has the following npm scripts. Run them from the `frontend/` direct
 
 ## Data storage
 
-portaChaves uses a local SQLite database. The database file is named `portachaves.db` and is stored in the user's configuration directory, inside a `portaChaves` folder.
+keychain uses a local SQLite database. The database file is named `portachaves.db` and is stored in the user's configuration directory, inside a `keychain` folder.
 
 The application resolves the location using Go's `os.UserConfigDir()` function:
 
 ```text
-<UserConfigDir>/portaChaves/portachaves.db
+<UserConfigDir>/keychain/portachaves.db
 ```
 
 No external database server is required.
@@ -172,7 +172,7 @@ No external database server is required.
 ## Project structure
 
 ```text
-portaChaves/
+keychain/
 ├── app.go                  # Application lifecycle and methods exposed to the frontend
 ├── main.go                 # Wails application entry point and configuration
 ├── db/                     # SQLite connection, schema and database operations
