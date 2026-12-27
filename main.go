@@ -19,7 +19,7 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:     "portaChaves",
+		Title:     "Porta Chaves",
 		Width:     1200,
 		Height:    900,
 		MinWidth:  1024,
